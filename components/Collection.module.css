@@ -598,15 +598,24 @@
 }
 
 /* ═══════════════════════════════════════════
-   3. CONCISE SIZE COMPARISON MATRIX
+   3. ANIMATED SIZE CLARITY COMPARATOR
    ═══════════════════════════════════════════ */
-.compare {padding:clamp(50px,6vw,78px) 0;background:radial-gradient(ellipse at 18% 0%,rgba(221,184,118,.07),transparent 32%),linear-gradient(180deg,#0a1c13,#07170f);border-block:1px solid var(--hairline)}
+.compare {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(56px, 6.5vw, 86px) 0;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(221, 184, 118, 0.08), transparent 38%),
+    radial-gradient(ellipse at 82% 100%, rgba(241, 139, 38, 0.06), transparent 42%),
+    linear-gradient(180deg, #091a12, #06130c);
+  border-block: 1px solid var(--hairline);
+}
 .compareIntro {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: clamp(24px, 5vw, 64px);
   align-items: end;
-  margin-bottom: clamp(22px, 3vw, 32px);
+  margin-bottom: clamp(28px, 3.6vw, 42px);
 }
 .compareIntro h2,
 .naturalCopy h2,
@@ -624,49 +633,314 @@
   color: var(--gold);
   font-style: italic;
 }
-.compareIntro > p {
-  margin: 0 0 6px;
+.compareIntroAside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.compareIntroAside > p {
+  margin: 0;
   color: var(--muted);
   font-size: 15px;
-  line-height: 1.78;
+  line-height: 1.72;
+}
+.compareSwitch {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid rgba(221, 184, 118, 0.22);
+  border-radius: 999px;
+  background: rgba(4, 15, 9, 0.72);
+  backdrop-filter: blur(10px);
+}
+.compareSwitchBtn {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 18px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+.compareSwitchBtn:hover {
+  color: var(--ivory);
+}
+.compareSwitchActive {
+  background: linear-gradient(125deg, #edd096, #ddb876 55%, #c89b4f);
+  color: #07130e;
+  box-shadow: 0 6px 18px rgba(221, 184, 118, 0.24);
+}
+.compareSwitchActive:hover {
+  color: #07130e;
 }
 
+.comparisonStage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 28px);
+}
+.comparisonPanel {
+  position: relative;
+  min-width: 0;
+  padding: clamp(26px, 2.8vw, 36px);
+  border: 1px solid rgba(221, 184, 118, 0.16);
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(16, 42, 27, 0.72), rgba(5, 17, 11, 0.92));
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease,
+    box-shadow 0.45s ease,
+    background 0.45s ease;
+}
+.comparisonPanel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 22% 28%, rgba(241, 139, 38, 0.12), transparent 54%);
+  opacity: 0.35;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+.comparisonPanelActive {
+  transform: translateY(-4px);
+  border-color: rgba(221, 184, 118, 0.46);
+  background: linear-gradient(155deg, rgba(21, 54, 35, 0.88), rgba(6, 20, 13, 0.96));
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.42), 0 0 40px rgba(221, 184, 118, 0.08);
+}
+.comparisonPanelActive::before {
+  opacity: 1;
+}
+.comparisonSweep {
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(245, 234, 209, 0.055), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.comparisonPanel:hover .comparisonSweep,
+.comparisonPanelActive .comparisonSweep {
+  left: 140%;
+}
+
+.comparisonTopline {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.comparisonIndex {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--gold);
+}
+.comparisonTag {
+  padding: 5px 12px;
+  border: 1px solid rgba(221, 184, 118, 0.22);
+  border-radius: 999px;
+  background: rgba(221, 184, 118, 0.06);
+  color: #e4c489;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.comparisonBody {
+  position: relative;
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+  margin: 24px 0 26px;
+}
+.orbShowcase {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+}
+.orbRingOuter,
+.orbRingInner {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(221, 184, 118, 0.24);
+  pointer-events: none;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease;
+}
+.orbRingOuter {
+  inset: 2px;
+  animation: orbitSpin 26s linear infinite;
+}
+.orbRingInner {
+  inset: 16px;
+  border-style: solid;
+  border-color: rgba(241, 139, 38, 0.2);
+  animation: orbitPulse 3.6s ease-in-out infinite;
+}
+.comparisonPanelActive .orbRingOuter {
+  border-color: rgba(221, 184, 118, 0.48);
+  transform: scale(1.05);
+}
+.comparisonPanelActive .orbRingInner {
+  border-color: rgba(241, 139, 38, 0.44);
+}
 .fruitOrbLarge,
 .fruitOrbClassic {
+  position: relative;
   display: inline-block;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffd473, #f18b26 72%, #9f3808);
-  flex-shrink: 0;
+  background: radial-gradient(circle at 32% 28%, #ffe18f, #f18b26 62%, #8e2f06 100%);
+  box-shadow: 0 12px 28px rgba(241, 139, 38, 0.35), inset -4px -6px 12px rgba(90, 24, 0, 0.45);
+  animation: orbFloat 4.2s ease-in-out infinite;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .fruitOrbLarge {
-  width: 22px;
-  height: 22px;
+  width: 54px;
+  height: 54px;
 }
 .fruitOrbClassic {
-  width: 15px;
-  height: 15px;
+  width: 38px;
+  height: 38px;
+  animation-delay: -1.4s;
+}
+.comparisonPanelActive .fruitOrbLarge,
+.comparisonPanelActive .fruitOrbClassic {
+  transform: scale(1.08);
 }
 
-.comparisonCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px);max-width:960px;margin:0 auto}
-.comparisonCard{position:relative;min-width:0;padding:clamp(23px,2.4vw,30px);overflow:hidden;border:1px solid rgba(221,184,118,.22);border-radius:16px;background:linear-gradient(135deg,rgba(18,49,31,.9),rgba(6,20,13,.96));box-shadow:0 18px 44px rgba(0,0,0,.22),inset 0 1px rgba(255,241,211,.035);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
-.comparisonCard:before{content:'';position:absolute;right:-54px;bottom:-86px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(224,167,74,.11),transparent 66%);pointer-events:none}
-.comparisonCard:after{content:'';position:absolute;top:-1px;left:28px;width:70px;height:2px;background:linear-gradient(90deg,#d99f46,#f0cb83,transparent);pointer-events:none}
-.comparisonCard:hover{transform:translateY(-3px);border-color:rgba(221,184,118,.42);box-shadow:0 24px 52px rgba(0,0,0,.3),inset 0 1px rgba(255,241,211,.05)}
-.comparisonTopline{position:relative;display:flex;justify-content:space-between;gap:18px;color:#d9b46e;font-size:8px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-.comparisonTopline span:first-child{font-family:var(--font-serif);font-size:14px;letter-spacing:0}
-.comparisonCard header{position:relative;display:flex;align-items:center;gap:13px;margin:22px 0 19px}
-.comparisonCard header p{margin:0 0 5px;color:#aeb9af;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.comparisonCard h3{margin:0;font-family:var(--font-serif);font-size:clamp(38px,3.8vw,50px);font-weight:400;line-height:.92;letter-spacing:-.045em;color:var(--ivory)}
-.comparisonCard dl{position:relative;margin:0;border-top:1px solid rgba(221,184,118,.2)}
-.comparisonCard dl>div{display:grid;grid-template-columns:minmax(105px,.7fr) minmax(0,1.3fr);gap:16px;padding:13px 0;border-bottom:1px solid rgba(221,184,118,.14)}
-.comparisonCard dt{color:var(--gold);font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-.comparisonCard dd{margin:0;color:var(--cream);font-size:13px;line-height:1.45}
-.comparisonCard dd span{display:block;margin-top:2px;color:var(--muted);font-size:11px}
-.comparisonCard footer{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding-top:17px}
-.comparisonCard footer strong{color:#edc77f;font-size:19px;line-height:1.1}.comparisonCard footer strong span{display:block;margin-top:4px;color:var(--muted);font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.comparisonCard footer strong del{display:block;margin-bottom:4px;color:#818a80;font-size:12px;font-weight:500;text-decoration-color:#d9923d;text-decoration-thickness:1px}
-.comparisonCard footer a{display:inline-flex;align-items:center;gap:8px;padding-bottom:5px;border-bottom:1px solid rgba(221,184,118,.46);color:var(--ivory);font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.comparisonCard footer a:hover{color:var(--gold)}
+.comparisonKicker {
+  display: block;
+  color: #a9b5aa;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+.comparisonTitleWrap h3 {
+  margin: 6px 0 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 3.6vw, 48px);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  color: var(--ivory);
+}
+.comparisonTitleWrap p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.caliberMeter {
+  position: relative;
+  padding: 14px 0 18px;
+  border-top: 1px solid rgba(221, 184, 118, 0.14);
+  border-bottom: 1px solid rgba(221, 184, 118, 0.14);
+}
+.caliberMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 10px;
+}
+.caliberMeta span {
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.caliberMeta strong {
+  color: var(--ivory);
+  font-weight: 500;
+}
+.caliberTrack {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+.caliberFill {
+  display: block;
+  width: var(--caliber);
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b87e32, #ddb876, #f5dca4);
+  transform-origin: left center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+.comparisonPanelActive .caliberFill {
+  filter: brightness(1.12);
+}
+
+.comparisonFoot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+}
+.comparisonPrice {
+  display: flex;
+  flex-direction: column;
+}
+.comparisonPrice del {
+  color: #7d877d;
+  font-size: 12px;
+  text-decoration-color: #d9923d;
+}
+.comparisonPrice strong {
+  color: #f3cf93;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+.comparisonPrice span {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes orbitPulse {
+  0%, 100% { transform: scale(1); opacity: 0.65; }
+  50% { transform: scale(1.07); opacity: 1; }
+}
+@keyframes orbFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbRingOuter,
+  .orbRingInner,
+  .fruitOrbLarge,
+  .fruitOrbClassic {
+    animation: none;
+  }
+  .comparisonSweep {
+    display: none;
+  }
+}
 
 /* ═══════════════════════════════════════════
    4. NATURAL ORCHARD PROOF
@@ -881,7 +1155,10 @@
     background: repeating-linear-gradient(0deg, rgba(221, 184, 118, 0.16) 0 7px, rgba(221, 184, 118, 0.58) 7px 13px, transparent 13px 24px);
     background-size: 1px 48px;
   }
-  .comparisonCards {grid-template-columns:minmax(0,1fr);max-width:560px}
+  .comparisonStage { grid-template-columns: minmax(0, 1fr); }
+  .comparisonBody { grid-template-columns: 82px minmax(0, 1fr); gap: 16px; margin: 18px 0 20px; }
+  .orbShowcase { width: 82px; height: 82px; }
+  .comparisonFoot { flex-wrap: wrap; align-items: center; }
   .naturalVisualWrap {
     padding-bottom: 0;
     display: grid;

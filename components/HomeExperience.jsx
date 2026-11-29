@@ -24,7 +24,7 @@ function Hero(){
       <div className="hero-buttons"><a className="btn btn-solid" href="#collection">Explore Collection <Icon name="arrow" size={20}/></a><Link className="btn btn-outline" href="/our-story">Our Story <Icon name="arrow" size={20}/></Link></div>
     </div></div>
     <a className="hero-scroll" href="#the-experience"><span className="scroll-circle"><Icon name="arrowDown" size={17}/></span><span>SCROLL TO EXPERIENCE</span><i/></a>
-    <div className="hero-side-label">NATURE, BEAUTIFULLY DELIVERED <span>01 / 05</span></div>
+
     <div className="hero-frame-number" aria-hidden="true">01</div>
   </section>;
 }
@@ -60,7 +60,7 @@ function ArtSection(){
 }
 
 function StoryTeaser(){
- return <section className="story-teaser"><div className="shell story-teaser-layout"><div><span className="eyebrow">05 / THE PEOPLE</span><h2>Two minds.<br/><em>One vision.</em></h2><p>Every remarkable journey begins with people who believe in it. Meet the two founders shaping Mr. Kinoow from a simple idea into a meaningful experience.</p><Link className="btn btn-outline" href="/our-story#founders">Meet Founders</Link></div><div className="story-teaser-visual"><span className="story-ghost-text">OUR STORY</span><div className="founder-tiles">{siteConfig.founders.map((p,i)=><div className="founder-tile" key={i}><div className="founder-portrait">{p.image?<img src={p.image} alt={p.name} loading="lazy" decoding="async" {...portraitAttributes(p.image, "(max-width: 760px) 42vw, 24vw")}/>:<><span className="founder-monogram">{p.initials}</span><span className="founder-photo-label">PORTRAIT COMING SOON</span></>}</div><div className="founder-tile-caption"><span className="founder-tile-name">{p.name}</span><span className="founder-tile-role">{p.role}</span><a className="founder-tile-portfolio" href={p.portfolio} target="_blank" rel="noopener noreferrer">Portfolio</a></div></div>)}</div></div></div></section>
+ return <section className="story-teaser"><div className="shell story-teaser-layout"><div><span className="eyebrow">05 / THE PEOPLE</span><h2>Two minds.<br/><em>One vision.</em></h2><p>Every remarkable journey begins with people who believe in it. Meet the two founders shaping Mr. Kinoow from a simple idea into a meaningful experience.</p><Link className="btn btn-outline" href="/our-story#founders">Meet Founders</Link></div><div className="story-teaser-visual"><span className="story-ghost-text">OUR STORY</span><div className="founder-tiles">{siteConfig.founders.map((p,i)=><div className="founder-tile" key={i}><div className="founder-portrait">{p.image?<img src={p.image} alt={p.name} loading="lazy" decoding="async" {...portraitAttributes(p.image, "(max-width: 760px) 42vw, 24vw")}/>:<><span className="founder-monogram">{p.initials}</span><span className="founder-photo-label">PORTRAIT COMING SOON</span></>}</div><div className="founder-tile-caption"><span className="founder-tile-name">{p.name}</span><span className="founder-tile-role">{p.role}</span><a className="founder-tile-portfolio" href={p.portfolio} target="_blank" rel="noopener noreferrer">See Portfolio</a></div></div>)}</div></div></div></section>
 }
 
 function Closing(){

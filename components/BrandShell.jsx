@@ -36,8 +36,7 @@ export function Header({ count = 0, onOpenCart = () => {}, story = false, catalo
     </div>
     <div className="nav-inner shell">
       <Link href="/" aria-label="Mr. Kinoow home" className="wordmark">
-        <img src="/images/brand/mr-kinoow-mark.webp" width="120" height="120" alt="" className="brand-logo brand-logo-header" />
-        <span className="nav-brand-copy"><strong>Mr. Kinoow</strong><small>Sargodha Farms</small></span>
+        <img src="/images/brand/mr-kinoow-logo.webp" width="148" height="74" alt="Mr. Kinoow" className="brand-logo brand-logo-header" />
       </Link>
       <nav id="primary-navigation" className={`nav-links ${mobileOpen ? 'mobile-active' : ''}`} aria-label="Primary navigation">
         <Link className={story ? 'nav-active' : ''} aria-current={story ? 'page' : undefined} href="/our-story" onClick={() => setMobileOpen(false)}>Our Story</Link>

@@ -22,10 +22,11 @@ export default function CartDrawer({ open, setOpen, cart, setCart }) {
 
   const entries = siteConfig.products.filter(p => cart[p.id] > 0).map(p => ({ ...p, qty: cart[p.id] }));
   const total = entries.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const advancePayment = siteConfig.checkout.advancePayment;
+  const count = entries.reduce((sum, item) => sum + item.qty, 0);
+  const advancePerBox = siteConfig.checkout.advancePayment;
+  const advancePayment = advancePerBox * count;
   const remainingBalance = Math.max(0, total - advancePayment);
   const savings = entries.reduce((sum, item) => sum + Math.max(0, (item.compareAtPrice || item.price) - item.price) * item.qty, 0);
-  const count = entries.reduce((sum, item) => sum + item.qty, 0);
   const orderText = generateWhatsAppOrderMessage(entries, total, { customer, orderId: invoiceId });
   const phone = (siteConfig.whatsapp || '').replace(/\D/g, '');
   const whatsappUrl = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(orderText)}` : '';
@@ -88,50 +89,78 @@ export default function CartDrawer({ open, setOpen, cart, setCart }) {
 
       <div className="cart-content">
         {!count ? <div className="cart-empty">
-          <Icon name="shopping" size={44} /><h3>A little empty in here.</h3><p>Discover the taste of sunshine. Your next favourite box is waiting.</p>
-          <button className="btn btn-solid" type="button" onClick={() => { setOpen(false); document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' }); }}>Explore the collection</button>
+          <Icon name="shopping" size={40} /><h3>Your harvest bag is empty.</h3><p>Select a box from our Sargodha orchard to begin your order.</p>
+          <button className="btn btn-solid" type="button" onClick={() => { setOpen(false); document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' }); }}>Explore Collection</button>
         </div> : step === 'bag' ? <>
           <div className="cart-products">{entries.map(item => <article className="cart-item" key={item.id}>
-            <img src={item.image} alt="" width="120" height="100" loading="lazy" decoding="async" />
+            <div className="cart-item-thumb"><img src={item.image} alt="" width="120" height="100" loading="lazy" decoding="async" /></div>
             <div className="cart-item-meta">
-              <span className="cart-item-kicker">{item.weight} NET FRUIT</span><h3>{item.title}</h3>
-              <div className="cart-line-price"><del>{formatPrice(item.compareAtPrice)}</del><span>{formatPrice(item.price)} each</span></div>
-              <div className="stepper" aria-label={`Quantity for ${item.title}`}><button type="button" onClick={() => setQty(item.id, item.qty - 1)} aria-label={`Remove one ${item.weightLabel}`}><Icon name="minus" size={15} /></button><span aria-live="polite">{item.qty}</span><button type="button" onClick={() => setQty(item.id, item.qty + 1)} aria-label={`Add one ${item.weightLabel}`}><Icon name="plus" size={15} /></button></div>
+              <span className="cart-item-kicker">{item.weight} NET FRUIT</span>
+              <h3>{item.title}</h3>
+              <div className="cart-line-price">
+                {item.compareAtPrice > item.price && <del>{formatPrice(item.compareAtPrice)}</del>}
+                <span>{formatPrice(item.price)} / box</span>
+              </div>
+              <div className="stepper" aria-label={`Quantity for ${item.title}`}>
+                <button type="button" onClick={() => setQty(item.id, item.qty - 1)} aria-label={`Remove one ${item.weightLabel}`}><Icon name="minus" size={14} /></button>
+                <span aria-live="polite">{item.qty}</span>
+                <button type="button" onClick={() => setQty(item.id, item.qty + 1)} aria-label={`Add one ${item.weightLabel}`}><Icon name="plus" size={14} /></button>
+              </div>
             </div>
             <strong>{formatPrice(item.price * item.qty)}</strong>
           </article>)}</div>
-          <div className="cart-assurance-row"><span><Icon name="truck" size={15} /> Free Pakistan delivery</span><span><Icon name="check" size={14} /> Packing video included</span></div>
-          <div className="advance-policy"><span><Icon name="check" size={14} /></span><div><strong>{formatPrice(advancePayment)} advance required</strong><p>{siteConfig.checkout.confirmationPolicy}</p></div></div>
+          <div className="cart-perks">
+            <span><Icon name="truck" size={14} /> Free nationwide delivery</span>
+            <span><Icon name="check" size={13} /> Harvest &amp; packing video</span>
+          </div>
         </> : step === 'details' ? <form className="checkout-form" id="checkout-details" onSubmit={createBill}>
-          <div className="checkout-form-intro"><span className="checkout-secure-mark"><Icon name="check" size={14} /></span><div><h3>Where should we deliver?</h3><p>Enter the recipient details exactly as they should appear on the order.</p></div></div>
-          <label><span>Full name</span><input name="fullName" value={customer.fullName} onChange={updateCustomer} autoComplete="name" placeholder="Recipient's full name" required /></label>
+          <p className="checkout-lead">Enter recipient details for your orchard dispatch slip.</p>
+          <label><span>Full Name</span><input name="fullName" value={customer.fullName} onChange={updateCustomer} autoComplete="name" placeholder="Recipient's full name" required /></label>
           <div className="checkout-fields-row">
-            <label><span>Phone number</span><input name="phone" type="tel" value={customer.phone} onChange={updateCustomer} autoComplete="tel" inputMode="tel" placeholder="03XX XXXXXXX" minLength="7" required /></label>
+            <label><span>Phone Number</span><input name="phone" type="tel" value={customer.phone} onChange={updateCustomer} autoComplete="tel" inputMode="tel" placeholder="03XX XXXXXXX" minLength="7" required /></label>
             <label><span>City</span><input name="city" value={customer.city} onChange={updateCustomer} autoComplete="address-level2" placeholder="e.g. Lahore" required /></label>
           </div>
-          <label><span>Complete delivery address</span><textarea name="address" value={customer.address} onChange={updateCustomer} autoComplete="street-address" placeholder="House / street / area and nearby landmark" rows="3" required /></label>
-          <label><span>Order note <small>Optional</small></span><textarea name="notes" value={customer.notes} onChange={updateCustomer} placeholder="Gift note or delivery instruction" rows="2" /></label>
-          <div className="checkout-privacy"><Icon name="check" size={13} /><span>Your details are only added to the WhatsApp order message. Nothing is submitted online.</span></div>
+          <label><span>Delivery Address</span><textarea name="address" value={customer.address} onChange={updateCustomer} autoComplete="street-address" placeholder="House, street, area &amp; nearby landmark" rows="3" required /></label>
+          <label><span>Order Note <small>Optional</small></span><textarea name="notes" value={customer.notes} onChange={updateCustomer} placeholder="Gift note or delivery instruction" rows="2" /></label>
+          <div className="checkout-privacy"><Icon name="check" size={13} /><span>Details are formatted into your private WhatsApp order — nothing is stored online.</span></div>
         </form> : <div className="order-bill">
-          <div className="bill-status bill-status-pending"><span>!</span><div><small>PENDING ADVANCE PAYMENT</small><strong>{invoiceId}</strong></div></div>
-          <div className="bill-brand"><span>MR. KINOOW</span><small>From our farm to your doorstep</small></div>
-          <div className="bill-customer"><small>DELIVER TO</small><strong>{customer.fullName}</strong><span>{customer.phone} · {customer.city}</span><p>{customer.address}</p>{customer.notes && <em>Note: {customer.notes}</em>}</div>
-          <div className="bill-lines">{entries.map(item => <div key={item.id}><span><b>{item.qty} ×</b> {item.title}<small>{item.weight} box · {formatPrice(item.price)} each</small></span><strong>{formatPrice(item.price * item.qty)}</strong></div>)}</div>
+          <div className="bill-head">
+            <div><small>DISPATCH REFERENCE</small><strong>{invoiceId}</strong></div>
+            <span className="bill-badge">Advance {formatPrice(advancePayment)}</span>
+          </div>
+          <div className="bill-customer">
+            <small>RECIPIENT</small>
+            <strong>{customer.fullName}</strong>
+            <span>{customer.phone} · {customer.city}</span>
+            <p>{customer.address}</p>
+            {customer.notes && <em>“{customer.notes}”</em>}
+          </div>
+          <div className="bill-lines">{entries.map(item => <div key={item.id}><span><b>{item.qty} ×</b> {item.title}<small>{item.weight} net · {formatPrice(item.price)} each</small></span><strong>{formatPrice(item.price * item.qty)}</strong></div>)}</div>
           <div className="bill-totals">
-            <div><span>Subtotal</span><strong>{formatPrice(total)}</strong></div><div><span>Nationwide delivery</span><strong>Complimentary</strong></div>
-            {savings > 0 && <div className="bill-savings"><span>Your total saving</span><strong>{formatPrice(savings)}</strong></div>}
-            <div className="bill-grand-total"><span>Order total</span><strong>{formatPrice(total)}</strong></div>
-            <div className="bill-advance"><span>Advance required now</span><strong>{formatPrice(advancePayment)}</strong></div>
-            <div><span>Remaining balance</span><strong>{formatPrice(remainingBalance)}</strong></div>
+            <div><span>Subtotal</span><strong>{formatPrice(total)}</strong></div>
+            <div><span>Nationwide delivery</span><strong>Complimentary</strong></div>
+            {savings > 0 && <div className="bill-savings"><span>Seasonal saving</span><strong>−{formatPrice(savings)}</strong></div>}
+            <div className="bill-grand-total"><span>Order Total</span><strong>{formatPrice(total)}</strong></div>
+            <div className="bill-split">
+              <div><small>ADVANCE DUE NOW</small><strong>{formatPrice(advancePayment)}</strong></div>
+              <div><small>BALANCE ON DELIVERY</small><strong>{formatPrice(remainingBalance)}</strong></div>
+            </div>
           </div>
           <p className="bill-note">{siteConfig.checkout.confirmationPolicy}</p>
         </div>}
       </div>
 
       {count > 0 && <div className="cart-bottom">
-        {step === 'bag' && <><div className="cart-saving-row"><span>Seasonal saving</span><strong>You save {formatPrice(savings)}</strong></div><div className="total-row"><span>Order total</span><strong>{formatPrice(total)}</strong></div><div className="cart-advance-summary"><span>Required advance<small>Remaining balance: {formatPrice(remainingBalance)}</small></span><strong>{formatPrice(advancePayment)}</strong></div><button className="btn btn-solid checkout-btn" type="button" onClick={() => setStep('details')}>Continue to delivery</button><p className="helper-message">Pending until the advance payment is received and verified</p></>}
-        {step === 'details' && <div className="checkout-footer-actions"><button className="cart-back-button" type="button" onClick={() => setStep('bag')}>Back to bag</button><button className="btn btn-solid checkout-btn" type="submit" form="checkout-details">Review & create bill</button></div>}
-        {step === 'bill' && <>{whatsappUrl ? <a className="btn btn-solid checkout-btn whatsapp-checkout" href={whatsappUrl} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> Continue on WhatsApp</a> : <button className="btn btn-solid checkout-btn" type="button" onClick={copyOrder}>Copy order bill</button>}<div className="bill-footer-links"><button type="button" onClick={() => setStep('details')}>Edit details</button><button type="button" onClick={copyOrder}><Icon name={copied ? 'check' : 'copy'} size={13} /> {copied ? 'Bill copied' : 'Copy bill'}</button></div></>}
+        {step === 'bag' && <>
+          <div className="cart-summary-rows">
+            {savings > 0 && <div className="cart-saving-row"><span>Seasonal saving</span><strong>You save {formatPrice(savings)}</strong></div>}
+            <div className="total-row"><span>Order total</span><strong>{formatPrice(total)}</strong></div>
+            <div className="cart-advance-line"><span>Advance ({count} × {formatPrice(advancePerBox)}): <strong>{formatPrice(advancePayment)}</strong></span><span>Balance on delivery: {formatPrice(remainingBalance)}</span></div>
+          </div>
+          <button className="btn btn-solid checkout-btn" type="button" onClick={() => setStep('details')}>Continue to Delivery <Icon name="arrow" size={16} /></button>
+        </>}
+        {step === 'details' && <div className="checkout-footer-actions"><button className="cart-back-button" type="button" onClick={() => setStep('bag')}>← Back to bag</button><button className="btn btn-solid checkout-btn" type="submit" form="checkout-details">Review Order <Icon name="arrow" size={16} /></button></div>}
+        {step === 'bill' && <>{whatsappUrl ? <a className="btn btn-solid checkout-btn whatsapp-checkout" href={whatsappUrl} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={17} /> Send Order on WhatsApp</a> : <button className="btn btn-solid checkout-btn" type="button" onClick={copyOrder}>Copy order bill</button>}<div className="bill-footer-links"><button type="button" onClick={() => setStep('details')}>Edit details</button><button type="button" onClick={copyOrder}><Icon name={copied ? 'check' : 'copy'} size={13} /> {copied ? 'Copied' : 'Copy slip'}</button></div></>}
       </div>}
     </aside>
   </>;

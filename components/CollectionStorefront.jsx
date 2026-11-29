@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { Header, Footer } from './BrandShell';
 import CartDrawer from './CartDrawer';
@@ -11,6 +12,7 @@ import styles from './Collection.module.css';
 
 export default function CollectionStorefront({ content }) {
   const cart = useStorefrontCart();
+  const [activeTier, setActiveTier] = useState(0);
   const phone = (siteConfig.whatsapp || '').replace(/\D/g, '');
 
   return <>
@@ -74,7 +76,7 @@ export default function CollectionStorefront({ content }) {
       {/* ── 2. FLAGSHIP PRODUCT EXHIBITION (THE ONLY PRODUCT CARDS) ── */}
       <CollectionShowcase onAdd={cart.add} showHeading={false} />
 
-      {/* ── 3. CONCISE SIZE COMPARISON MATRIX (NO DUPLICATE PRODUCT CARDS) ── */}
+      {/* ── 3. ANIMATED SIZE CLARITY COMPARATOR ── */}
       <section className={styles.compare} id="compare" aria-labelledby="compare-title">
         <div className="shell">
           <div className={styles.compareIntro}>
@@ -85,27 +87,87 @@ export default function CollectionStorefront({ content }) {
                 <em>by fruit size.</em>
               </h2>
             </div>
-            <p>
-              Both selections grow in the same Punjab orchard under identical standards. Royal offers larger kinnows; Golden offers classic smaller kinnows, never a difference in sweetness, nutrition, or quality.
-            </p>
+            <div className={styles.compareIntroAside}>
+              <p>
+                Both selections grow in the same Sargodha orchard under identical standards—never a difference in sweetness, juice, or nutrition.
+              </p>
+              <div className={styles.compareSwitch} role="tablist" aria-label="Highlight kinnow size">
+                {['Royal · Larger', 'Golden · Classic'].map((label, idx) => (
+                  <button
+                    key={label}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTier === idx}
+                    className={`${styles.compareSwitchBtn} ${activeTier === idx ? styles.compareSwitchActive : ''}`}
+                    onClick={() => setActiveTier(idx)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <div className={styles.comparisonCards}>
+          <div className={styles.comparisonStage}>
             {siteConfig.products.map((product, i) => {
               const title = i ? 'Golden' : 'Royal';
-              const size = i ? 'Comparatively smaller kinnows' : 'Larger kinnows';
-              return <article className={styles.comparisonCard} key={product.id}>
-                <div className={styles.comparisonTopline}><span>0{i + 1}</span><span>Same orchard standard</span></div>
-                <header>
-                  <span className={i ? styles.fruitOrbClassic : styles.fruitOrbLarge} aria-hidden="true" />
-                  <div><p>The {title} selection</p><h3>{title}</h3></div>
-                </header>
-                <dl>
-                  <div><dt>Fruit size</dt><dd>{size}</dd></div>
-                  <div><dt>Net fruit weight</dt><dd>{product.weight} fruit <span>Packaging excluded</span></dd></div>
-                </dl>
-                <footer><strong><del>{formatPrice(product.compareAtPrice)}</del>{formatPrice(product.price)} <span>sale · per box</span></strong><Link href={`/products/${product.id}`}>View selection <Icon name="arrow" size={15}/></Link></footer>
-              </article>;
+              const tag = i ? 'Classic Caliber' : 'Generous Caliber';
+              const note = i
+                ? 'Classic everyday orchard size with the exact same sweetness and juice.'
+                : 'Generously sized, hand-picked fruit ideal for dining & gifting.';
+              const caliberPct = i ? '64%' : '90%';
+              const isActive = activeTier === i;
+              return (
+                <article
+                  key={product.id}
+                  className={`${styles.comparisonPanel} ${isActive ? styles.comparisonPanelActive : ''}`}
+                  onMouseEnter={() => setActiveTier(i)}
+                  onClick={() => setActiveTier(i)}
+                >
+                  <div className={styles.comparisonSweep} aria-hidden="true" />
+                  <div className={styles.comparisonTopline}>
+                    <span className={styles.comparisonIndex}>0{i + 1}</span>
+                    <span className={styles.comparisonTag}>{tag}</span>
+                  </div>
+
+                  <div className={styles.comparisonBody}>
+                    <div className={styles.orbShowcase} aria-hidden="true">
+                      <span className={styles.orbRingOuter} />
+                      <span className={styles.orbRingInner} />
+                      <span className={i ? styles.fruitOrbClassic : styles.fruitOrbLarge} />
+                    </div>
+                    <div className={styles.comparisonTitleWrap}>
+                      <span className={styles.comparisonKicker}>THE {title.toUpperCase()} SELECTION</span>
+                      <h3>{title}</h3>
+                      <p>{note}</p>
+                    </div>
+                  </div>
+
+                  <div className={styles.caliberMeter}>
+                    <div className={styles.caliberMeta}>
+                      <span>RELATIVE FRUIT CALIBER</span>
+                      <strong>{i ? 'Classic Size' : 'Larger Size'} · {product.weight} Net</strong>
+                    </div>
+                    <div className={styles.caliberTrack}>
+                      <span className={styles.caliberFill} style={{ '--caliber': caliberPct }} />
+                    </div>
+                  </div>
+
+                  <footer className={styles.comparisonFoot}>
+                    <div className={styles.comparisonPrice}>
+                      {product.compareAtPrice > product.price && <del>{formatPrice(product.compareAtPrice)}</del>}
+                      <strong>{formatPrice(product.price)}</strong>
+                      <span>Per 10 KG Box</span>
+                    </div>
+                    <Link
+                      href={`/products/${product.id}`}
+                      className={`btn ${isActive ? 'btn-solid' : 'btn-outline'}`}
+                    >
+                      View {title} <Icon name="arrow" size={14} />
+                    </Link>
+                  </footer>
+                </article>
+              );
             })}
           </div>
         </div>
