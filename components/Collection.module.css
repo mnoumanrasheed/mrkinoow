@@ -600,13 +600,13 @@
 /* ═══════════════════════════════════════════
    3. CONCISE SIZE COMPARISON MATRIX
    ═══════════════════════════════════════════ */
-.compare {padding:clamp(76px,9vw,132px) 0;background:radial-gradient(ellipse at 50% 0%,rgba(241,139,38,.08),transparent 40%),#091a12;border-block:1px solid var(--hairline)}
+.compare {padding:clamp(50px,6vw,78px) 0;background:radial-gradient(ellipse at 18% 0%,rgba(221,184,118,.07),transparent 32%),linear-gradient(180deg,#0a1c13,#07170f);border-block:1px solid var(--hairline)}
 .compareIntro {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(28px, 6vw, 84px);
+  gap: clamp(24px, 5vw, 64px);
   align-items: end;
-  margin-bottom: clamp(24px, 3.5vw, 38px);
+  margin-bottom: clamp(22px, 3vw, 32px);
 }
 .compareIntro h2,
 .naturalCopy h2,
@@ -647,24 +647,25 @@
   height: 15px;
 }
 
-.comparisonCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.5vw,34px);max-width:1040px;margin:0 auto}
-.comparisonCard{position:relative;min-width:0;padding:clamp(24px,3.2vw,42px);overflow:hidden;border:1px solid rgba(221,184,118,.25);border-radius:22px;background:linear-gradient(145deg,rgba(22,54,35,.92),rgba(6,19,12,.98));box-shadow:0 28px 62px rgba(0,0,0,.26);transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
-.comparisonCard:before{content:'';position:absolute;inset:auto -10% -42% 36%;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(241,139,38,.13),transparent 67%);pointer-events:none}
-.comparisonCard:hover{transform:translateY(-6px);border-color:rgba(221,184,118,.52);box-shadow:0 34px 74px rgba(0,0,0,.38)}
-.comparisonTopline{position:relative;display:flex;justify-content:space-between;gap:18px;color:var(--gold);font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
-.comparisonTopline span:first-child{font-family:var(--font-serif);font-size:16px;letter-spacing:0}
-.comparisonCard header{position:relative;display:flex;align-items:center;gap:15px;margin:clamp(32px,4vw,52px) 0 30px}
-.comparisonCard header p{margin:0 0 7px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
-.comparisonCard h3{margin:0;font-family:var(--font-serif);font-size:clamp(42px,4.4vw,62px);font-weight:400;line-height:.9;letter-spacing:-.05em;color:var(--ivory)}
+.comparisonCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px);max-width:960px;margin:0 auto}
+.comparisonCard{position:relative;min-width:0;padding:clamp(23px,2.4vw,30px);overflow:hidden;border:1px solid rgba(221,184,118,.22);border-radius:16px;background:linear-gradient(135deg,rgba(18,49,31,.9),rgba(6,20,13,.96));box-shadow:0 18px 44px rgba(0,0,0,.22),inset 0 1px rgba(255,241,211,.035);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.comparisonCard:before{content:'';position:absolute;right:-54px;bottom:-86px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(224,167,74,.11),transparent 66%);pointer-events:none}
+.comparisonCard:after{content:'';position:absolute;top:-1px;left:28px;width:70px;height:2px;background:linear-gradient(90deg,#d99f46,#f0cb83,transparent);pointer-events:none}
+.comparisonCard:hover{transform:translateY(-3px);border-color:rgba(221,184,118,.42);box-shadow:0 24px 52px rgba(0,0,0,.3),inset 0 1px rgba(255,241,211,.05)}
+.comparisonTopline{position:relative;display:flex;justify-content:space-between;gap:18px;color:#d9b46e;font-size:8px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.comparisonTopline span:first-child{font-family:var(--font-serif);font-size:14px;letter-spacing:0}
+.comparisonCard header{position:relative;display:flex;align-items:center;gap:13px;margin:22px 0 19px}
+.comparisonCard header p{margin:0 0 5px;color:#aeb9af;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.comparisonCard h3{margin:0;font-family:var(--font-serif);font-size:clamp(38px,3.8vw,50px);font-weight:400;line-height:.92;letter-spacing:-.045em;color:var(--ivory)}
 .comparisonCard dl{position:relative;margin:0;border-top:1px solid rgba(221,184,118,.2)}
-.comparisonCard dl>div{display:grid;grid-template-columns:minmax(110px,.7fr) minmax(0,1.3fr);gap:18px;padding:18px 0;border-bottom:1px solid rgba(221,184,118,.15)}
+.comparisonCard dl>div{display:grid;grid-template-columns:minmax(105px,.7fr) minmax(0,1.3fr);gap:16px;padding:13px 0;border-bottom:1px solid rgba(221,184,118,.14)}
 .comparisonCard dt{color:var(--gold);font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-.comparisonCard dd{margin:0;color:var(--cream);font-size:14px;line-height:1.55}
+.comparisonCard dd{margin:0;color:var(--cream);font-size:13px;line-height:1.45}
 .comparisonCard dd span{display:block;margin-top:2px;color:var(--muted);font-size:11px}
-.comparisonCard footer{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding-top:25px}
-.comparisonCard footer strong{color:var(--gold);font-size:20px;line-height:1.15}.comparisonCard footer strong span{display:block;margin-top:4px;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.comparisonCard footer{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding-top:17px}
+.comparisonCard footer strong{color:#edc77f;font-size:19px;line-height:1.1}.comparisonCard footer strong span{display:block;margin-top:4px;color:var(--muted);font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .comparisonCard footer strong del{display:block;margin-bottom:4px;color:#818a80;font-size:12px;font-weight:500;text-decoration-color:#d9923d;text-decoration-thickness:1px}
-.comparisonCard footer a{display:inline-flex;align-items:center;gap:10px;padding-bottom:7px;border-bottom:1px solid rgba(221,184,118,.52);color:var(--ivory);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.comparisonCard footer a{display:inline-flex;align-items:center;gap:8px;padding-bottom:5px;border-bottom:1px solid rgba(221,184,118,.46);color:var(--ivory);font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .comparisonCard footer a:hover{color:var(--gold)}
 
 /* ═══════════════════════════════════════════
