@@ -49,7 +49,7 @@ export default async function ProductPage({ params }) {
           <span className="eyebrow">{product.categoryEyebrow}</span>
           <h1>{product.title}</h1>
           <p className={styles.productLead}>{product.description}</p>
-          <div className={styles.productPrice}><span>Rs. {product.price.toLocaleString('en-PK')}</span><small>per 10 KG box</small></div>
+          <div className={styles.productPrice}><del>Rs. {product.compareAtPrice.toLocaleString('en-PK')}</del><span>Rs. {product.price.toLocaleString('en-PK')}</span><small>seasonal price · per 10 KG box</small></div>
           <div className={styles.productHighlights}>
             <div><span>Fruit selection</span><strong>{product.sizeDescription}</strong></div>
             <div><span>Net fruit weight</span><strong>10 KG</strong><small>Packaging excluded</small></div>
@@ -64,7 +64,7 @@ export default async function ProductPage({ params }) {
               Back to Collection <Icon name="arrow" size={14}/>
             </Link>
           </div>
-          <p className={styles.orderNote}>Free nationwide delivery via {siteConfig.courier.partner}. Availability is confirmed directly on WhatsApp.</p>
+          <p className={styles.orderNote}>Free nationwide delivery via {siteConfig.courier.partner}. A Rs. {siteConfig.checkout.advancePayment.toLocaleString('en-PK')} advance is required to confirm the order.</p>
         </div>
       </section>
 
@@ -89,7 +89,7 @@ export default async function ProductPage({ params }) {
         <ol>
           <li><span>01</span>Choose your box and open WhatsApp.</li>
           <li><span>02</span>Share your name, city, full delivery address and contact number.</li>
-          <li><span>03</span>Confirm availability and delivery details directly with Mr. Kinoow.</li>
+          <li><span>03</span>Pay the Rs. {siteConfig.checkout.advancePayment.toLocaleString('en-PK')} advance to confirm your order.</li>
         </ol>
         <Link className={styles.guideLink} href={`/${details.guide}`}>Read the {guideName.toLowerCase()} guide <Icon name="arrow" size={14}/></Link>
       </section>

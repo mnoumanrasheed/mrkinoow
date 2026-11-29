@@ -10,6 +10,37 @@
 .breadcrumbs a, .inlineLink, .sources a { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--gold); }
 .intro { padding-bottom: 48px; border-bottom: 1px solid var(--line); }
 .intro p { max-width: 750px; font-size: 17px; margin-bottom: 0; }
+.kinnowHero { position: relative; width: 100vw; min-height: 100svh; margin-top: -130px; margin-left: calc(50% - 50vw); overflow: hidden; isolation: isolate; background: #06110a; }
+.kinnowHeroImage { position: absolute; z-index: -3; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: saturate(.9) contrast(1.03); animation: kinnowHeroReveal 1.8s cubic-bezier(.2,.75,.2,1) both; }
+.kinnowHeroShade { position: absolute; z-index: -2; inset: 0; background: linear-gradient(90deg,rgba(3,13,8,.96) 0%,rgba(3,13,8,.84) 34%,rgba(3,13,8,.34) 63%,rgba(3,13,8,.18) 100%),linear-gradient(0deg,rgba(2,10,6,.92) 0%,transparent 32%,rgba(2,9,5,.35) 100%); }
+.kinnowHeroShade::after { position: absolute; inset: 0; background: radial-gradient(circle at 76% 36%,rgba(240,158,52,.18),transparent 28%); content: ''; animation: kinnowHeroGlow 5s ease-in-out infinite alternate; }
+.kinnowHeroInner { position: relative; display: flex; min-height: 100svh; flex-direction: column; justify-content: center; padding-top: 124px; padding-bottom: 130px; }
+.kinnowHero .breadcrumbs { position: absolute; top: 118px; left: 0; }
+.kinnowHero .breadcrumbs ol { margin: 0; }
+.kinnowHero .breadcrumbs a,.kinnowHero .breadcrumbs span { color: rgba(249,239,215,.76); }
+.kinnowHeroCopy { max-width: 850px; animation: kinnowCopyReveal 1s .25s both; }
+.kinnowHeroCopy h1 { max-width: 950px; margin: 24px 0; color: #fff5df; font-size: clamp(58px,7.4vw,116px); line-height: .91; letter-spacing: -.065em; text-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.kinnowHeroCopy h1 em { color: #efc783; }
+.kinnowHeroCopy>p { max-width: 620px; margin: 0; color: rgba(247,239,221,.88); font-size: 17px; line-height: 1.75; }
+.kinnowHeroActions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+.kinnowHeroActions a { min-height: 47px; padding-inline: 27px; }
+.kinnowFacts { position: absolute; right: 0; bottom: 39px; left: 0; display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid rgba(238,210,151,.25); border-bottom: 1px solid rgba(238,210,151,.12); background: rgba(3,14,8,.2); backdrop-filter: blur(8px); }
+.kinnowFacts>div { display: grid; gap: 5px; min-height: 74px; align-content: center; padding: 11px 24px; border-right: 1px solid rgba(238,210,151,.16); }
+.kinnowFacts>div:last-child { border-right: 0; }
+.kinnowFacts span { color: #ddb876; font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.kinnowFacts strong { color: #f8edda; font-size: 14px; font-weight: 500; }
+.kinnowScrollCue { position: absolute; bottom: 135px; left: 0; display: flex; align-items: center; gap: 13px; color: rgba(247,235,211,.76); font-size: 10px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+.kinnowScrollCue i { position: relative; display: block; width: 34px; height: 34px; border: 1px solid rgba(239,205,141,.55); border-radius: 50%; }
+.kinnowScrollCue i::after { position: absolute; top: 10px; left: 15px; width: 2px; height: 8px; border-radius: 3px; background: #e5bd76; content: ''; animation: kinnowScroll 1.7s ease-in-out infinite; }
+.kinnowEditorial { padding-top: clamp(80px,9vw,130px); scroll-margin-top: 70px; }
+.kinnowEditorial .sections section { position: relative; padding: 0 0 48px 30px; border-left: 1px solid rgba(221,184,118,.2); }
+.kinnowEditorial .sections section::before { position: absolute; top: 8px; left: -4px; width: 7px; height: 7px; border-radius: 50%; background: #ddb876; box-shadow: 0 0 0 5px rgba(221,184,118,.08); content: ''; }
+.kinnowEditorial .sections section+section { margin-top: 8px; }
+.kinnowEditorial .sections h2 { max-width: 630px; margin-top: 0; }
+@keyframes kinnowHeroReveal { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: scale(1); } }
+@keyframes kinnowCopyReveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes kinnowHeroGlow { from { opacity: .45; transform: translateX(-2%); } to { opacity: 1; transform: translateX(2%); } }
+@keyframes kinnowScroll { 0%,100% { opacity: .4; transform: translateY(0); } 50% { opacity: 1; transform: translateY(6px); } }
 .editorial { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); padding-block: 64px; }
 .sections section + section { margin-top: 50px; }
 .sections p { max-width: 70ch; margin-bottom: 0; }
@@ -58,6 +89,7 @@
 .productLead { max-width: 53ch; margin: 0; color: rgba(249, 239, 215, .82); }
 .productPrice { display: flex; flex-direction: column; gap: 3px; margin: 29px 0 24px; padding-bottom: 20px; border-bottom: 1px solid rgba(221, 184, 118, .28); }
 .productPrice span { color: var(--gold); font-family: var(--font-serif); font-size: clamp(30px, 3.1vw, 46px); line-height: 1; }
+.productPrice del { width: max-content; color: #899187; font-size: 15px; text-decoration-color: #d98c3a; text-decoration-thickness: 1px; }
 .productPrice small, .productHighlights span, .productHighlights small { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
 .productHighlights { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .productHighlights div { display: grid; gap: 7px; min-width: 0; }
@@ -85,6 +117,7 @@
 .orderingPanel li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--cream); font-size: 13px; line-height: 1.55; }
 .orderingPanel li span { color: var(--gold); font-family: var(--font-serif); }
 .guideLink { grid-column: 1 / -1; display: inline-flex; width: max-content; align-items: center; gap: 12px; padding-bottom: 7px; border-bottom: 1px solid var(--gold); color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-@media(max-width:900px) { .editorial { gap: 32px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } .card { padding: 20px; } .product { gap: 28px; } }
+@media(max-width:900px) { .editorial { gap: 32px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } .card { padding: 20px; } .product { gap: 28px; } .kinnowFacts>div { padding-inline: 14px; } }
 @media(max-width:900px) { .productHero, .productDetails { grid-template-columns: 1fr; } .productVisual { min-height: 430px; } .productSummary { padding-top: 44px; } .productDetails { gap: 32px; } .detailHeading h2 { max-width: 15ch; } }
-@media(max-width:760px) { .page { padding-top: 100px; padding-bottom: 60px; } .breadcrumbs ol { margin-bottom: 30px; } .intro { padding-bottom: 32px; } .editorial, .product { grid-template-columns: minmax(0, 1fr); } .editorial { padding-block: 40px; gap: 45px; } .product figure { max-width: 520px; } .product h1 { font-size: clamp(38px, 9vw, 60px); } .related > div { display: grid; gap: 8px; } .productHero { border-radius: 20px; } .productVisual { min-height: 350px; } .productVisualLabel { top: 20px; left: 20px; } .productVisual figcaption { bottom: 17px; left: 20px; } .productNumber { top: 17px; right: 19px; font-size: 86px; } .productSummary { padding: 32px 22px; } .productSummary h1 { font-size: clamp(40px, 12vw, 56px); } .productHighlights { grid-template-columns: 1fr; gap: 16px; } .assuranceRail { grid-template-columns: 1fr; margin-bottom: 58px; } .assuranceRail div { min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); } .assuranceRail div:last-child { border-bottom: 0; } .productDetails { padding-bottom: 58px; } .specificationList div { grid-template-columns: 1fr; gap: 6px; padding: 17px 0; } .orderingPanel { grid-template-columns: 1fr; gap: 28px; padding: 28px 22px; border-radius: 18px; } .guideLink { font-size: 10px; } }
+@media(max-width:760px) { .page { padding-top: 100px; padding-bottom: 60px; } .breadcrumbs ol { margin-bottom: 30px; } .intro { padding-bottom: 32px; } .editorial, .product { grid-template-columns: minmax(0, 1fr); } .editorial { padding-block: 40px; gap: 45px; } .kinnowHero { margin-top: -100px; min-height: 100svh; } .kinnowHeroImage { object-position: 66% center; } .kinnowHeroShade { background: linear-gradient(90deg,rgba(3,13,8,.94),rgba(3,13,8,.5)),linear-gradient(0deg,rgba(2,10,6,.95),transparent 45%,rgba(2,9,5,.48)); } .kinnowHeroInner { min-height: 100svh; padding-top: 118px; padding-bottom: 188px; } .kinnowHero .breadcrumbs { top: 94px; } .kinnowHeroCopy h1 { font-size: clamp(50px,14vw,78px); } .kinnowHeroCopy>p { font-size: 16px; } .kinnowScrollCue { display: none; } .kinnowFacts { bottom: 20px; grid-template-columns: 1fr 1fr; } .kinnowFacts>div { min-height: 62px; } .kinnowFacts>div:nth-child(2) { border-right: 0; } .kinnowFacts>div:nth-child(-n+2) { border-bottom: 1px solid rgba(238,210,151,.16); } .kinnowEditorial { padding-top: 72px; } .kinnowEditorial .sections section { padding-left: 22px; } .product figure { max-width: 520px; } .product h1 { font-size: clamp(38px, 9vw, 60px); } .related > div { display: grid; gap: 8px; } .productHero { border-radius: 20px; } .productVisual { min-height: 350px; } .productVisualLabel { top: 20px; left: 20px; } .productVisual figcaption { bottom: 17px; left: 20px; } .productNumber { top: 17px; right: 19px; font-size: 86px; } .productSummary { padding: 32px 22px; } .productSummary h1 { font-size: clamp(40px, 12vw, 56px); } .productHighlights { grid-template-columns: 1fr; gap: 16px; } .assuranceRail { grid-template-columns: 1fr; margin-bottom: 58px; } .assuranceRail div { min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); } .assuranceRail div:last-child { border-bottom: 0; } .productDetails { padding-bottom: 58px; } .specificationList div { grid-template-columns: 1fr; gap: 6px; padding: 17px 0; } .orderingPanel { grid-template-columns: 1fr; gap: 28px; padding: 28px 22px; border-radius: 18px; } .guideLink { font-size: 10px; } }
+@media(prefers-reduced-motion:reduce) { .kinnowHeroImage,.kinnowHeroCopy,.kinnowHeroShade::after,.kinnowScrollCue i::after { animation: none; } }

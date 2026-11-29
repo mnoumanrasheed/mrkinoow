@@ -19,10 +19,10 @@ const STANDARDS = [
     step: '02',
     title: 'Selected by fruit size',
     tag: 'ROYAL & GOLDEN',
-    text: 'Royal and Golden are picked from the exact same Punjab trees, carefully separated by fruit size alone, never varying in freshness or care.',
-    image: '/images/peel-reveal-premium.png',
-    alt: 'Freshly peeled ripe citrus revealing bright segments',
-    caption: 'Same orchard · Same freshness · Size-graded hand selection',
+    text: 'Royal and Golden are picked from the exact same Sargodha trees, carefully separated by fruit size alone, never varying in freshness or care.',
+    image: '/images/farm/kinnow-on-tree.webp',
+    alt: 'A naturally ripened kinnow photographed on our own Sargodha farm',
+    caption: 'Our Sargodha orchard · Same freshness · Size-graded by hand',
   },
   {
     id: 'weight',
@@ -40,9 +40,9 @@ const STANDARDS = [
     title: 'Visible preparation on WhatsApp',
     tag: 'ORDER PROOF',
     text: 'Before courier dispatch via Leopards Courier, we record and share a personal harvesting and packing reference video directly on WhatsApp.',
-    image: '/images/hero-fruit.webp',
-    alt: 'Dew-kissed fresh kinnow hanging on branch in warm studio light',
-    caption: 'WhatsApp Reference Video · Free Leopards Courier delivery',
+    image: '/images/farm/orchard-harvest.webp',
+    alt: 'Kinnows photographed on our own orchard tree in Sargodha',
+    caption: 'Our own orchard · WhatsApp reference video · Free delivery',
   },
 ];
 

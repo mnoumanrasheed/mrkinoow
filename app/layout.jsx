@@ -17,11 +17,11 @@ export const metadata = {
   },
   openGraph: {
     type: 'website', locale: 'en_PK', siteName: 'Mr. Kinoow',
-    ...(siteUrl ? { url: absoluteUrl('/'), images: [{ url: absoluteUrl('/images/mr-kinoow-social-preview.png'), width: 1200, height: 630, alt: 'Mr. Kinoow' }] } : {}),
+    ...(siteUrl ? { url: absoluteUrl('/'), images: [{ url: absoluteUrl('/images/brand/mr-kinoow-social-preview.png'), width: 1200, height: 630, alt: 'Mr. Kinoow' }] } : {}),
   },
   twitter: {
     card: 'summary_large_image',
-    ...(siteUrl ? { images: [absoluteUrl('/images/mr-kinoow-social-preview.png')] } : {}),
+    ...(siteUrl ? { images: [absoluteUrl('/images/brand/mr-kinoow-social-preview.png')] } : {}),
   },
 };
 

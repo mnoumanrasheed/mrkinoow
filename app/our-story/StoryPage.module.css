@@ -213,6 +213,272 @@
   border-top: 1px solid rgba(221, 184, 118, 0.2);
 }
 
+/* Mission and vision manifesto */
+.purpose {
+  position: relative;
+  padding: clamp(60px, 6vw, 86px) 0;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(35, 89, 57, 0.22), transparent 42%),
+    linear-gradient(115deg, rgba(9, 35, 22, 0.98), rgba(4, 15, 9, 0.99) 66%),
+    #07130e;
+  border-bottom: 1px solid var(--hairline);
+}
+.purpose::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(221, 184, 118, 0.026) calc(25% - 1px) 25%);
+  content: '';
+  pointer-events: none;
+}
+.purposeGlow {
+  position: absolute;
+  z-index: -1;
+  width: min(58vw, 760px);
+  height: min(58vw, 760px);
+  right: -18%;
+  top: -48%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(241, 139, 38, 0.12), transparent 68%);
+  filter: blur(24px);
+}
+.purposeWatermark {
+  position: absolute;
+  right: -0.04em;
+  top: -0.12em;
+  font-family: var(--font-serif);
+  font-size: clamp(96px, 18vw, 270px);
+  line-height: 1;
+  letter-spacing: -0.08em;
+  color: rgba(245, 234, 209, 0.018);
+  pointer-events: none;
+}
+.purposeShell {
+  position: relative;
+}
+.purposeIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.72fr);
+  grid-template-areas:
+    'label summary'
+    'headline summary';
+  align-items: start;
+  column-gap: clamp(42px, 7vw, 110px);
+  row-gap: 18px;
+  margin-bottom: clamp(30px, 3.5vw, 44px);
+}
+.purposeIntro .eyebrow {
+  grid-area: label;
+}
+.purposeIntro h2 {
+  grid-area: headline;
+  max-width: 760px;
+  margin: 0;
+  font-size: clamp(48px, 5.6vw, 78px);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+}
+.purposeIntro h2 em,
+.purposeCard h3 em {
+  color: var(--gold);
+  font-style: italic;
+}
+.purposeIntro > p {
+  grid-area: summary;
+  max-width: 480px;
+  margin: 34px 0 0;
+  padding: 4px 0 4px clamp(20px, 2.3vw, 34px);
+  border-left: 1px solid rgba(221, 184, 118, 0.42);
+  color: #c8cec2;
+  font-size: 16px;
+  line-height: 1.72;
+}
+.purposeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 30px);
+  align-items: stretch;
+  border: 0;
+  background: none;
+  perspective: 1200px;
+}
+.purposeCard {
+  position: relative;
+  min-width: 0;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(30px, 3.4vw, 48px);
+  overflow: hidden;
+  border: 1px solid rgba(221, 184, 118, 0.24);
+  border-radius: 3px;
+  box-shadow: inset 0 1px rgba(255, 247, 220, 0.06), 0 28px 70px rgba(0, 0, 0, 0.28);
+  isolation: isolate;
+  transform: translateZ(0);
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.45s ease, box-shadow 0.55s ease;
+}
+.missionCard {
+  background:
+    radial-gradient(circle at 12% 4%, rgba(87, 151, 99, 0.16), transparent 35%),
+    linear-gradient(145deg, #103824 0%, #082519 52%, #06170f 100%);
+}
+.visionCard {
+  background:
+    radial-gradient(circle at 86% 3%, rgba(228, 168, 73, 0.17), transparent 38%),
+    linear-gradient(145deg, #273018 0%, #172313 48%, #08170f 100%);
+}
+.missionCard::before,
+.visionCard::before {
+  position: absolute;
+  z-index: -1;
+  right: -0.02em;
+  bottom: -0.22em;
+  color: rgba(245, 234, 209, 0.035);
+  font-family: var(--font-serif);
+  font-size: clamp(180px, 19vw, 300px);
+  line-height: 1;
+  letter-spacing: -0.08em;
+  pointer-events: none;
+}
+.missionCard::before {
+  content: 'M';
+}
+.visionCard::before {
+  content: 'V';
+}
+.purposeCard:hover {
+  z-index: 2;
+  border-color: rgba(235, 198, 127, 0.52);
+  box-shadow: inset 0 1px rgba(255, 247, 220, 0.1), 0 38px 90px rgba(0, 0, 0, 0.42), 0 0 42px rgba(221, 184, 118, 0.055);
+  transform: translateY(-7px) rotateX(0.5deg);
+}
+.purposeCard::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -50% auto -50% -32%;
+  width: 25%;
+  background: linear-gradient(90deg, transparent, rgba(255, 225, 166, 0.07), transparent);
+  transform: rotate(16deg) translateX(-180%);
+  animation: purposeCardLight 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+.visionCard::after {
+  animation-delay: -4.5s;
+}
+.purposeCardTop {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--amber);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+}
+.purposeCardTop i {
+  width: clamp(42px, 4vw, 64px);
+  height: 1px;
+  background: currentColor;
+  opacity: 0.58;
+}
+.purposeCardEmblem {
+  position: relative;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  margin-left: auto;
+  place-items: center;
+  border: 1px solid rgba(221, 184, 118, 0.34);
+  border-radius: 50%;
+  color: #e7c37e;
+  background: radial-gradient(circle at 34% 26%, rgba(255, 232, 180, 0.14), rgba(4, 18, 11, 0.42));
+  box-shadow: inset 0 1px rgba(255, 248, 224, 0.12), 0 12px 25px rgba(0, 0, 0, 0.28);
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+}
+.purposeCardEmblem::after {
+  position: absolute;
+  inset: -6px;
+  border: 1px solid rgba(221, 184, 118, 0.09);
+  border-radius: inherit;
+  content: '';
+  animation: purposeEmblemPulse 4.8s ease-in-out infinite;
+}
+.purposeCard:hover .purposeCardEmblem {
+  box-shadow: inset 0 1px rgba(255, 248, 224, 0.18), 0 16px 32px rgba(0, 0, 0, 0.36), 0 0 24px rgba(231, 195, 126, 0.12);
+  transform: rotate(8deg) translateY(-2px);
+}
+.purposeCard h3 {
+  position: relative;
+  z-index: 1;
+  max-width: 15ch;
+  margin: clamp(32px, 3.5vw, 50px) 0 19px;
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 3.8vw, 54px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.purposeCard > p {
+  position: relative;
+  z-index: 1;
+  max-width: 52ch;
+  margin: 0;
+  color: #c6cdbf;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.purposePrinciples {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-top: auto;
+  padding-top: 30px;
+}
+.purposePrinciples span {
+  padding: 0 12px;
+  border-right: 1px solid rgba(221, 184, 118, 0.22);
+  color: #e0d9c8;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.purposePrinciples span:first-child {
+  padding-left: 0;
+}
+.purposePrinciples span:last-child {
+  border-right: 0;
+}
+.purposeSignature {
+  position: relative;
+  z-index: 1;
+  width: max-content;
+  max-width: 100%;
+  margin-top: auto;
+  padding-top: 30px;
+  border-bottom: 1px solid rgba(221, 184, 118, 0.42);
+  color: var(--gold);
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 1.65vw, 23px);
+  font-style: italic;
+  line-height: 1.35;
+}
+
+@keyframes purposeCardLight {
+  0%, 22% { opacity: 0; transform: rotate(16deg) translateX(-180%); }
+  34% { opacity: 1; }
+  58%, 100% { opacity: 0; transform: rotate(16deg) translateX(720%); }
+}
+@keyframes purposeEmblemPulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
 /* ═══════════════════════════════════════════
    2. THE ORCHARD ORIGIN
    ═══════════════════════════════════════════ */
@@ -332,15 +598,6 @@
   color: var(--cream);
   font-size: 15.5px;
   line-height: 1.82;
-}
-.dropCapParagraph::first-letter {
-  float: left;
-  font-family: var(--font-serif);
-  font-size: 54px;
-  line-height: 0.84;
-  padding-right: 14px;
-  padding-top: 4px;
-  color: var(--gold);
 }
 .originSubParagraph {
   margin: 0 0 32px;
@@ -682,6 +939,33 @@
   font-size: 13.5px;
   line-height: 1.72;
 }
+.founderPortfolio {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 22px;
+  padding: 15px 0 7px;
+  border-top: 1px solid rgba(221, 184, 118, 0.16);
+  border-bottom: 1px solid rgba(221, 184, 118, 0.42);
+  color: var(--ivory);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.founderPortfolio span {
+  font-family: var(--font-serif);
+  font-size: 17px;
+}
+.founderPortfolio small {
+  flex: none;
+  color: var(--gold);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+.founderPortfolio:hover {
+  color: var(--gold);
+  border-bottom-color: var(--amber);
+}
 
 .quotePanel {
   margin-top: clamp(36px, 4.5vw, 52px);
@@ -796,6 +1080,7 @@
     transform: translateY(20px);
   }
   .heroGrid,
+  .purposeIntro,
   .originGrid,
   .prepHeader,
   .craftAtelier,
@@ -808,6 +1093,24 @@
     max-width: 480px;
     width: 100%;
     margin-inline: auto;
+  }
+  .purposeGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .purposeIntro {
+    grid-template-areas:
+      'label'
+      'headline'
+      'summary';
+    row-gap: 18px;
+  }
+  .purposeIntro > p {
+    max-width: 680px;
+    margin-top: 10px;
+  }
+  .missionCard {
+    border-right: 0;
+    border-bottom: 1px solid rgba(221, 184, 118, 0.18);
   }
   .craftMediaFrame {
     min-height: 360px;
@@ -835,6 +1138,36 @@
   .heroProvenance {
     grid-template-columns: 1fr;
     gap: 14px;
+  }
+  .purpose {
+    padding: 68px 0;
+  }
+  .purposeIntro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .purposeIntro .eyebrow {
+    grid-column: auto;
+  }
+  .purposeIntro h2 {
+    font-size: clamp(42px, 12vw, 62px);
+  }
+  .purposeIntro > p {
+    font-size: 15px;
+    margin-top: 0;
+    padding-left: 18px;
+  }
+  .purposeCard {
+    min-height: 0;
+    padding: 28px 22px;
+  }
+  .purposeCard h3 {
+    margin-top: 26px;
+  }
+  .purposePrinciples,
+  .purposeSignature {
+    margin-top: 30px;
+    padding-top: 0;
   }
   .heroGallery {
     padding-left: 0;
@@ -892,6 +1225,11 @@
   .founderFrame {
     height: min(88vw, 360px);
   }
+  .founderPortfolio {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
   .closingBg {
     transform: none;
   }
@@ -918,9 +1256,16 @@
   .closingBg,
   .craftImage,
   .founderCard,
-  .founderFrame img {
+  .founderFrame img,
+  .purposeCard,
+  .purposeCard::after,
+  .purposeCardEmblem,
+  .purposeCardEmblem::after {
     transform: none;
     transition: none;
     animation: none;
+  }
+  .purposeCard:hover {
+    transform: none;
   }
 }

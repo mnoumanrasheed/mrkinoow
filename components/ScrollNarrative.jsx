@@ -3,22 +3,24 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Icon from './Icons';
 
 const scenes = [
-  { number: '01', small: 'THE ORIGIN', title: <>Rooted <i>in</i><br />Nature.</>, text: 'Where warmth, good soil and patience bring our favourite citrus to life.', image: '/images/farm/orchard-harvest.webp', alt: 'Kinnows growing in Mr. Kinoow’s Punjab orchard', className: 'orchard', cap: 'GROWN WITH THE SEASONS' },
-  { number: '02', small: 'THE FRUIT', title: <>Meet the<br /><i>Kinnow.</i></>, text: 'A bright burst of flavour. A moment worth slowing down for.', image: '/images/farm/kinnow-closeup.webp', alt: 'Fresh kinnow naturally growing among green leaves', className: 'peel', cap: 'NATURALLY FULL OF LIFE' },
-  { number: '03', small: 'THE SENSATION', title: <>A little<br /><i>Sunshine.</i></>, text: 'The colour. The fragrance. That first, unforgettable juicy bite.', image: '/images/farm/natural-kinnows.webp', alt: 'Natural kinnow texture in the orchard', className: 'splash', cap: 'TASTE THE MOMENT' },
-  { number: '04', small: 'THE PROMISE', title: <>Made to<br /><i>Delight.</i></>, text: 'Beautifully presented. Thoughtfully selected. Ready to be shared.', image: '/images/farm/kinnow-texture.webp', alt: 'Ripe kinnows nestled among orchard branches', className: 'harvest', cap: 'THE MR. KINOOW EXPERIENCE' },
+  { number: '01', small: 'THE ORIGIN', title: <>Rooted <i>in</i><br />Nature.</>, text: 'Where warmth, good soil and patience bring our favourite citrus to life.', image: '/images/farm/orchard-harvest-premium.png', alt: 'Kinnows growing in Mr. Kinoow’s Punjab orchard', className: 'orchard', cap: 'GROWN WITH THE SEASONS' },
+  { number: '02', small: 'THE FRUIT', title: <>Meet the<br /><i>Kinnow.</i></>, text: 'A bright burst of flavour. A moment worth slowing down for.', image: '/images/farm/kinnow-closeup-premium.png', alt: 'Fresh kinnow naturally growing among green leaves', className: 'peel', cap: 'NATURALLY FULL OF LIFE' },
+  { number: '03', small: 'THE SENSATION', title: <>A little<br /><i>Sunshine.</i></>, text: 'The colour. The fragrance. That first, unforgettable juicy bite.', image: '/images/farm/natural-kinnows-premium.png', alt: 'Natural kinnow texture in the orchard', className: 'splash', cap: 'TASTE THE MOMENT' },
+  { number: '04', small: 'THE PROMISE', title: <>Made to<br /><i>Delight.</i></>, text: 'Beautifully presented. Thoughtfully selected. Ready to be shared.', image: '/images/farm/kinnow-texture-premium.png', alt: 'Ripe kinnows nestled among orchard branches', className: 'harvest', cap: 'THE MR. KINOOW EXPERIENCE' },
 ];
 
 export default function ScrollNarrative() {
-  const [current, setCurrent] = useState(0);
+  const [progress, setProgress] = useState(0);
   const narrativeRef = useRef(null);
+  const scenePosition = progress * (scenes.length - 1);
+  const current = Math.min(scenes.length - 1, Math.round(scenePosition));
   const goToChapter = useCallback((index) => {
     if (index >= scenes.length) document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' });
     else {
       const section = narrativeRef.current;
       if (!section) return;
       const range = Math.max(section.offsetHeight - window.innerHeight, 0);
-      const target = section.getBoundingClientRect().top + window.scrollY + (range * index) / scenes.length;
+      const target = section.getBoundingClientRect().top + window.scrollY + (range * index) / (scenes.length - 1);
       window.scrollTo({ top: target, behavior: 'smooth' });
     }
   }, []);
@@ -32,7 +34,7 @@ export default function ScrollNarrative() {
       const range = Math.max(section.offsetHeight - window.innerHeight, 1);
       const travelled = window.scrollY - (section.getBoundingClientRect().top + window.scrollY);
       const progress = Math.min(1, Math.max(0, travelled / range));
-      setCurrent(Math.min(scenes.length - 1, Math.floor(progress * scenes.length)));
+      setProgress(previous => Math.abs(previous - progress) > 0.0005 ? progress : previous);
     };
     const onScroll = () => {
       if (!frame) frame = window.requestAnimationFrame(updateChapter);
@@ -50,12 +52,23 @@ export default function ScrollNarrative() {
   return <section ref={narrativeRef} className="narrative" aria-label="The Mr. Kinoow experience">
     <div className="narrative-sticky">
       <div className="chapter-guide" role="status" aria-live="polite"><span>THE JOURNEY</span><div className="guide-track"><i style={{ transform: `scaleX(${(current + 1) / scenes.length})` }} /></div><span>0{current + 1} / 04</span></div>
-      {scenes.map((scene, index) => <article className={`chapter chapter-${scene.className} ${current === index ? 'active' : ''}`} key={scene.number} aria-hidden={current !== index}>
-        <div className="chapter-bg" style={{ backgroundImage: `linear-gradient(90deg,rgba(5,14,10,.94) 0%,rgba(5,14,10,.30) 64%,rgba(5,14,10,.18) 100%),url('${scene.image}')` }} />
-        <div className="chapter-art-wrap"><img className="chapter-art" src={scene.image} alt={current === index ? scene.alt : ''} /></div>
-        <div className="shell chapter-copy"><div className="eyebrow"><span className="small-index">{scene.number} / 04</span>{scene.small}</div><h2>{scene.title}</h2><div className="line-gold" /><p>{scene.text}</p>{index < scenes.length - 1 ? <button type="button" className="circle-link" onClick={() => goToChapter(index + 1)} aria-label={`Advance to chapter ${scenes[index + 1].number}: ${scenes[index + 1].small}`}><Icon name="arrow" size={25} /></button> : <button type="button" className="circle-link" onClick={() => goToChapter(scenes.length)} aria-label="Discover the collection"><Icon name="arrow" size={25} /></button>}</div>
-        <div className="chapter-caption">{scene.cap}</div>
-      </article>)}
+      {scenes.map((scene, index) => {
+        const distance = Math.abs(scenePosition - index);
+        const opacity = Math.max(0, 1 - distance);
+        const shift = Math.max(-1, Math.min(1, index - scenePosition)) * 1.8;
+        const scale = 1 + Math.min(distance, 1) * 0.018;
+        return <article
+          className={`chapter chapter-motion chapter-${scene.className} ${current === index ? 'active' : ''}`}
+          key={scene.number}
+          aria-hidden={current !== index}
+          style={{ '--chapter-opacity': opacity, '--chapter-shift': `${shift}%`, '--chapter-scale': scale }}
+        >
+          <div className="chapter-bg" style={{ backgroundImage: `linear-gradient(90deg,rgba(5,14,10,.94) 0%,rgba(5,14,10,.30) 64%,rgba(5,14,10,.18) 100%),url('${scene.image}')` }} />
+          <div className="chapter-art-wrap"><img className="chapter-art" src={scene.image} alt={current === index ? scene.alt : ''} /></div>
+          <div className="shell chapter-copy"><div className="eyebrow"><span className="small-index">{scene.number} / 04</span>{scene.small}</div><h2>{scene.title}</h2><div className="line-gold" /><p>{scene.text}</p>{index < scenes.length - 1 ? <button type="button" className="circle-link" onClick={() => goToChapter(index + 1)} aria-label={`Advance to chapter ${scenes[index + 1].number}: ${scenes[index + 1].small}`}><Icon name="arrow" size={25} /></button> : <button type="button" className="circle-link" onClick={() => goToChapter(scenes.length)} aria-label="Discover the collection"><Icon name="arrow" size={25} /></button>}</div>
+          <div className="chapter-caption">{scene.cap}</div>
+        </article>;
+      })}
       <div className="scene-indicator" aria-label="Chapter navigation">{scenes.map((scene, index) => <button key={scene.number} type="button" className={`scene-dot ${current === index ? 'active' : ''}`} onClick={() => goToChapter(index)} aria-label={`Show chapter ${scene.number}: ${scene.small}`} />)}</div>
     </div>
   </section>;

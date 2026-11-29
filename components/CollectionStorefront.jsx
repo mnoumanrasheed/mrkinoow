@@ -59,7 +59,7 @@ export default function CollectionStorefront({ content }) {
             </figure>
             <figure className={styles.heroSecondaryInset}>
               <img
-                src="/images/peel-reveal-premium.png"
+                src="/images/editorial/peel-reveal-premium.png"
                 alt="Glossy peeled kinnow sections revealing orchard juiciness"
                 width="2106"
                 height="747"
@@ -104,7 +104,7 @@ export default function CollectionStorefront({ content }) {
                   <div><dt>Fruit size</dt><dd>{size}</dd></div>
                   <div><dt>Net fruit weight</dt><dd>{product.weight} fruit <span>Packaging excluded</span></dd></div>
                 </dl>
-                <footer><strong>{formatPrice(product.price)} <span>per box</span></strong><Link href={`/products/${product.id}`}>View selection <Icon name="arrow" size={15}/></Link></footer>
+                <footer><strong><del>{formatPrice(product.compareAtPrice)}</del>{formatPrice(product.price)} <span>sale · per box</span></strong><Link href={`/products/${product.id}`}>View selection <Icon name="arrow" size={15}/></Link></footer>
               </article>;
             })}
           </div>

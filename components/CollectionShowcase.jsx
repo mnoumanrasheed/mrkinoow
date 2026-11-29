@@ -11,10 +11,10 @@ const summaries = {
 };
 
 const assurances = [
-  { icon: 'leaf', label: 'Own Punjab Farm', note: 'Harvested direct' },
-  { icon: 'box', label: 'Natural Peel', note: 'No wax or preservatives' },
-  { icon: 'truck', label: 'Free Delivery', note: 'Leopards Courier' },
-  { icon: 'check', label: 'Packing Video', note: 'Shared on WhatsApp' },
+  { icon: 'leaf', label: 'Picked in Sargodha', note: 'From our own orchard trees' },
+  { icon: 'box', label: 'Naturally beautiful', note: 'No wax. Nothing artificial.' },
+  { icon: 'truck', label: 'Delivered with care', note: 'Free across Pakistan' },
+  { icon: 'check', label: 'Packed in your view', note: 'Video shared on WhatsApp' },
 ];
 
 export default function CollectionShowcase({ onAdd, showHeading = true, sectionId = 'collection' }) {
@@ -82,9 +82,10 @@ export default function CollectionShowcase({ onAdd, showHeading = true, sectionI
                     <h3>
                       <Link href={`/products/${product.id}`}>{product.title}</Link>
                     </h3>
-                    <div className={styles.productPrice} aria-label={`${formatPrice(product.price)} per box`}>
+                    <div className={styles.productPrice} aria-label={`${formatPrice(product.price)} sale price per box, previously ${formatPrice(product.compareAtPrice)}`}>
+                      <del>{formatPrice(product.compareAtPrice)}</del>
                       <strong>{formatPrice(product.price)}</strong>
-                      <span>PER 10 KG BOX</span>
+                      <span>SALE · PER 10 KG BOX</span>
                     </div>
                   </div>
 
@@ -132,11 +133,21 @@ export default function CollectionShowcase({ onAdd, showHeading = true, sectionI
         </div>
 
         <div className={styles.assurances} aria-label="Collection assurances">
-          {assurances.map((item) => (
-            <div className={styles.assuranceItem} key={item.label}>
-              <Icon name={item.icon} size={15} />
-              <span>
-                <strong>{item.label}</strong> &middot; {item.note}
+          <span className={styles.assuranceGlow} aria-hidden="true" />
+          <span className={styles.assuranceVine} aria-hidden="true" />
+          {assurances.map((item, index) => (
+            <div
+              className={styles.assuranceItem}
+              key={item.label}
+              style={{ '--item-delay': `${index * -1.15}s` }}
+            >
+              <span className={styles.assuranceIcon} aria-hidden="true">
+                <Icon name={item.icon} size={17} />
+                <i />
+              </span>
+              <span className={styles.assuranceCopy}>
+                <strong>{item.label}</strong>
+                <small>{item.note}</small>
               </span>
             </div>
           ))}

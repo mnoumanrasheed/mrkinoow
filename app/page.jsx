@@ -8,7 +8,7 @@ export const metadata = pageMetadata({ title: 'Royal & Golden Kinnow Collections
 export default function HomePage() {
   const graph = siteUrl ? {
     '@context': 'https://schema.org', '@graph': [
-      { '@type': 'Organization', '@id': absoluteUrl('/#organization'), name: siteConfig.brand, url: absoluteUrl('/'), logo: absoluteUrl('/images/mr-kinoow-logo.webp'), image: absoluteUrl('/images/mr-kinoow-social-preview.png'), ...(siteConfig.email ? { email: siteConfig.email } : {}), sameAs: [siteConfig.instagram, siteConfig.facebook, siteConfig.tiktok, siteConfig.linkedin].filter(Boolean) },
+      { '@type': 'Organization', '@id': absoluteUrl('/#organization'), name: siteConfig.brand, url: absoluteUrl('/'), logo: absoluteUrl('/images/brand/mr-kinoow-logo.webp'), image: absoluteUrl('/images/brand/mr-kinoow-social-preview.png'), ...(siteConfig.email ? { email: siteConfig.email } : {}), sameAs: [siteConfig.instagram, siteConfig.facebook, siteConfig.tiktok, siteConfig.linkedin].filter(Boolean) },
       { '@type': 'WebSite', '@id': absoluteUrl('/#website'), name: siteConfig.brand, url: absoluteUrl('/'), inLanguage: 'en-PK', publisher: { '@id': absoluteUrl('/#organization') } },
     ],
   } : null;

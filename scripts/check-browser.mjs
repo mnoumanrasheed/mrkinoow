@@ -77,17 +77,25 @@ try {
   await evaluate('document.querySelector(".collection-add").click()'); await delay(200);
   assert.equal(await evaluate('document.querySelectorAll(".cart-item").length'), 1);
   await evaluate('document.querySelector(".stepper button:last-child").click()'); await delay(100);
-  assert((await evaluate('document.querySelector(".total-row").textContent')).includes('5,198'));
+  assert((await evaluate('document.querySelector(".total-row").textContent')).includes('4,998'));
   await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 }); await delay(100);
   assert.equal(await evaluate('document.querySelector(".drawer-open") === null'), true);
   await navigate('/');
   assert.equal(await evaluate('document.querySelector(".cart-count").textContent'), '2');
   await evaluate('document.querySelectorAll(".collection-add")[1].click()'); await delay(100);
-  assert((await evaluate('document.querySelector(".total-row").textContent')).includes('7,697'));
-  await evaluate('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async text=>{window.__copiedOrder=text}}});document.querySelector(".checkout-btn").click()'); await delay(100);
-  assert((await evaluate('window.__copiedOrder')).includes('7,697'));
-  const waHref = await evaluate('document.querySelector(".checkout-btn").getAttribute("href")');
+  assert((await evaluate('document.querySelector(".total-row").textContent')).includes('7,397'));
+  await evaluate('document.querySelector(".checkout-btn").click()'); await delay(100);
+  assert.equal(await evaluate('!!document.querySelector(".checkout-form")'), true, 'Delivery details step');
+  await evaluate(`(()=>{const values={fullName:'Test Customer',phone:'03001234567',city:'Lahore',address:'12 Orchard Road, Lahore'};for(const [name,value] of Object.entries(values)){const input=document.querySelector('[name="'+name+'"]');const prototype=input instanceof HTMLTextAreaElement?HTMLTextAreaElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(prototype,'value').set.call(input,value);input.dispatchEvent(new Event('input',{bubbles:true}))}})()`);
+  await evaluate('document.querySelector("#checkout-details").requestSubmit()'); await delay(150);
+  assert.equal(await evaluate('!!document.querySelector(".order-bill")'), true, 'Bill step');
+  assert((await evaluate('document.querySelector(".order-bill").textContent')).includes('7,397'));
+  assert((await evaluate('document.querySelector(".order-bill").textContent')).includes('Test Customer'));
+  assert((await evaluate('document.querySelector(".order-bill").textContent')).includes('Rs. 499'));
+  const waHref = await evaluate('document.querySelector(".whatsapp-checkout").getAttribute("href")');
   assert(waHref && waHref.includes('wa.me/923130468211'), 'WhatsApp order link must contain 923130468211');
+  assert(decodeURIComponent(waHref).includes('Test Customer'), 'WhatsApp bill must contain customer details');
+  assert(decodeURIComponent(waHref).includes('ADVANCE REQUIRED TO CONFIRM: Rs. 499'), 'WhatsApp bill must contain advance policy');
   await evaluate('document.querySelector(".cart-overlay").click()'); await delay(100);
   assert.equal(await evaluate('document.querySelector(".drawer-open") === null'), true);
   await evaluate('document.querySelector(".cart-button").click()'); await delay(100);
@@ -143,7 +151,7 @@ try {
     const productFile = `_oranges-products-${width}.png`;
     const productScreenshot = await send('Page.captureScreenshot', { format: 'png' }); writeFileSync(resolve(artifacts, productFile), Buffer.from(productScreenshot.data, 'base64')); report.screenshots.push(productFile);
   }
-  report.checks.push('Add both products; increment; totals 5,198 and 7,697; persistence; Escape/overlay/close; decrement to empty; enquiry text with mocked clipboard; menu; four scroll-driven chapters forward and reverse at 375×667, 390×844, 430×932, 768×1024 and desktop; reduced motion');
+  report.checks.push('Add both products; increment; sale totals 4,998 and 7,397; persistence; Escape/overlay/close; delivery form; generated bill; WhatsApp payload; decrement to empty; menu; four scroll-driven chapters forward and reverse at 375×667, 390×844, 430×932, 768×1024 and desktop; reduced motion');
   // Cold local load samples, with a fixed viewport and no scrolling or resizing during measurement.
   for (const [width, route] of [[390,'/'],[1440,'/'],[390,'/oranges'],[1440,'/oranges']]) {
     await viewport(width); await send('Network.clearBrowserCache'); await navigate(route); await delay(2500);

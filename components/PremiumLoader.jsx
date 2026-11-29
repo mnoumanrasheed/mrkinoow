@@ -114,7 +114,7 @@ export default function PremiumLoader() {
               <span className={styles.crestRing} />
               <img
                 className={styles.crestMark}
-                src="/images/mr-kinoow-mark.webp"
+                src="/images/brand/mr-kinoow-mark.webp"
                 alt=""
                 width="120"
                 height="120"

@@ -364,6 +364,14 @@
   line-height: 1.1;
   white-space: nowrap;
 }
+.productPrice del {
+  margin-bottom: 3px;
+  color: #7f897e;
+  font-size: 12px;
+  line-height: 1;
+  text-decoration-color: #d9923d;
+  text-decoration-thickness: 1px;
+}
 .productPrice span {
   margin-top: 4px;
   font-size: 8.5px;
@@ -413,33 +421,180 @@
   gap: 8px;
 }
 
-/* Minimal hairline trust rail */
+/* Living orchard-to-door assurance journey */
 .assurances {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px 24px;
+  gap: clamp(12px, 2vw, 30px);
   margin-top: clamp(24px, 3vw, 34px);
-  padding-top: 22px;
-  border-top: 1px solid rgba(221, 184, 118, 0.16);
+  padding: 24px clamp(18px, 2.4vw, 34px);
+  border-block: 1px solid rgba(221, 184, 118, 0.19);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(221, 184, 118, 0.095), transparent 38%),
+    linear-gradient(90deg, rgba(8, 27, 17, 0.78), rgba(4, 17, 10, 0.4));
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16), inset 0 1px rgba(255, 244, 213, 0.025);
+  overflow: hidden;
+  isolation: isolate;
+}
+.assurances::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 26%, rgba(244, 211, 145, 0.055) 48%, transparent 68%);
+  content: '';
+  transform: translateX(-100%);
+  animation: assuranceSweep 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.assuranceGlow {
+  position: absolute;
+  z-index: 0;
+  left: 8%;
+  bottom: -78px;
+  width: 34%;
+  height: 150px;
+  border-radius: 50%;
+  background: rgba(235, 153, 45, 0.1);
+  filter: blur(62px);
+  animation: assuranceGlow 7s ease-in-out infinite alternate;
+}
+.assuranceVine {
+  position: absolute;
+  z-index: 1;
+  top: 44px;
+  right: 8%;
+  left: 8%;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, rgba(221, 184, 118, 0.16) 0 7px, rgba(221, 184, 118, 0.58) 7px 13px, transparent 13px 24px);
+  background-size: 48px 1px;
+  opacity: 0.55;
+  animation: assuranceFlow 4.8s linear infinite;
 }
 .assuranceItem {
+  position: relative;
+  z-index: 2;
   display: flex;
-  align-items: center;
-  gap: 10px;
+  align-items: flex-start;
+  gap: 13px;
   min-width: 0;
+  min-height: 62px;
+  padding: 0;
+  will-change: transform;
+  animation: assuranceItemLive 6.4s ease-in-out var(--item-delay) infinite;
 }
-.assuranceItem svg {
-  flex: 0 0 auto;
+.assuranceItem:hover {
+  animation-play-state: paused;
+}
+.assuranceIcon {
+  position: relative;
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(221, 184, 118, 0.38);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, rgba(247, 215, 150, 0.2), rgba(13, 43, 27, 0.88) 62%, rgba(4, 17, 10, 0.96));
   color: var(--gold);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28), inset 0 1px rgba(255, 245, 218, 0.13), 0 0 0 5px rgba(221, 184, 118, 0.025);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
-.assuranceItem span {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.4;
+.assuranceIcon::before {
+  position: absolute;
+  inset: -1px;
+  border: 1px solid rgba(237, 169, 77, 0.32);
+  border-radius: 50%;
+  content: '';
+  animation: assuranceRipple 3.8s ease-out var(--item-delay) infinite;
 }
-.assuranceItem strong {
+.assuranceIcon i {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #eda94d;
+  box-shadow: 0 0 10px rgba(237, 169, 77, 0.8);
+  transform: translate(-50%, -50%);
+}
+.assuranceIcon svg {
+  flex: 0 0 auto;
+  transform-origin: center;
+  will-change: transform;
+}
+.assuranceItem:nth-of-type(1) .assuranceIcon svg {
+  animation: assuranceLeafSway 4.6s ease-in-out infinite;
+}
+.assuranceItem:nth-of-type(2) .assuranceIcon svg {
+  animation: assuranceBoxLift 4.8s ease-in-out -0.7s infinite;
+}
+.assuranceItem:nth-of-type(3) .assuranceIcon svg {
+  animation: assuranceTruckDrive 4.2s ease-in-out -1.2s infinite;
+}
+.assuranceItem:nth-of-type(4) .assuranceIcon svg {
+  animation: assuranceCheckPulse 3.6s ease-in-out -1.8s infinite;
+}
+.assuranceItem:hover .assuranceIcon {
+  border-color: rgba(237, 197, 124, 0.75);
+  box-shadow: 0 13px 28px rgba(0, 0, 0, 0.34), inset 0 1px rgba(255, 245, 218, 0.18), 0 0 24px rgba(237, 169, 77, 0.12);
+}
+.assuranceCopy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding-top: 2px;
+}
+.assuranceCopy strong {
   color: var(--ivory);
+  font-size: 14px;
   font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.assuranceCopy small {
+  overflow: hidden;
+  color: #9eaaa2;
+  font-size: 12px;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@keyframes assuranceSweep {
+  0%, 20% { opacity: 0; transform: translateX(-100%); }
+  34% { opacity: 1; }
+  58%, 100% { opacity: 0; transform: translateX(100%); }
+}
+@keyframes assuranceGlow {
+  from { opacity: 0.5; transform: translate3d(-25px, 0, 0) scale(0.92); }
+  to { opacity: 0.95; transform: translate3d(55vw, -10px, 0) scale(1.12); }
+}
+@keyframes assuranceFlow { to { background-position: 48px 0; } }
+@keyframes assuranceItemLive {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes assuranceRipple {
+  0%, 48% { opacity: 0.34; transform: scale(1); }
+  82%, 100% { opacity: 0; transform: scale(1.42); }
+}
+@keyframes assuranceLeafSway {
+  0%, 100% { transform: rotate(-5deg) translateY(0); }
+  50% { transform: rotate(8deg) translateY(-2px); }
+}
+@keyframes assuranceBoxLift {
+  0%, 100% { transform: translateY(1px) rotate(0); }
+  45% { transform: translateY(-3px) rotate(-4deg); }
+  58% { transform: translateY(-3px) rotate(3deg); }
+}
+@keyframes assuranceTruckDrive {
+  0%, 100% { transform: translateX(-2px); }
+  45% { transform: translateX(3px); }
+  52% { transform: translateX(2px) translateY(-1px); }
+}
+@keyframes assuranceCheckPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.76; }
+  50% { transform: scale(1.12); opacity: 1; }
 }
 
 /* ═══════════════════════════════════════════
@@ -508,6 +663,7 @@
 .comparisonCard dd span{display:block;margin-top:2px;color:var(--muted);font-size:11px}
 .comparisonCard footer{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding-top:25px}
 .comparisonCard footer strong{color:var(--gold);font-size:20px;line-height:1.15}.comparisonCard footer strong span{display:block;margin-top:4px;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.comparisonCard footer strong del{display:block;margin-bottom:4px;color:#818a80;font-size:12px;font-weight:500;text-decoration-color:#d9923d;text-decoration-thickness:1px}
 .comparisonCard footer a{display:inline-flex;align-items:center;gap:10px;padding-bottom:7px;border-bottom:1px solid rgba(221,184,118,.52);color:var(--ivory);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .comparisonCard footer a:hover{color:var(--gold)}
 
@@ -664,6 +820,9 @@
   .assurances {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .assuranceVine {
+    display: none;
+  }
   .notesSticky {
     position: static;
   }
@@ -707,7 +866,19 @@
   }
   .assurances {
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    gap: 18px;
+    padding: 22px 18px;
+  }
+  .assuranceVine {
+    display: block;
+    top: 30px;
+    right: auto;
+    bottom: 30px;
+    left: 38px;
+    width: 1px;
+    height: auto;
+    background: repeating-linear-gradient(0deg, rgba(221, 184, 118, 0.16) 0 7px, rgba(221, 184, 118, 0.58) 7px 13px, transparent 13px 24px);
+    background-size: 1px 48px;
   }
   .comparisonCards {grid-template-columns:minmax(0,1fr);max-width:560px}
   .naturalVisualWrap {
@@ -753,6 +924,17 @@
   .addBtn,
   .secondaryBtn {
     transition: none;
+  }
+  .assurances::before,
+  .assuranceGlow,
+  .assuranceVine,
+  .assuranceItem,
+  .assuranceIcon::before,
+  .assuranceIcon svg {
+    animation: none;
+  }
+  .assuranceItem {
+    transform: none;
   }
   .productCard:hover,
   .productCard:hover .stageAura,
