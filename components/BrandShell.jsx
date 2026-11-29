@@ -19,9 +19,25 @@ export function Header({ count = 0, onOpenCart = () => {}, story = false, catalo
   }, []);
   const phone = (siteConfig.whatsapp || '').replace(/\D/g, '');
   return <header id="top" className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+    <div className="announcement-bar" role="note" aria-label="Free delivery across Pakistan. Farm to doorstep. Ten kilogram net fruit per box. Packing video included.">
+      <span className="sr-only">Free delivery across Pakistan. Farm to doorstep. 10 KG net fruit per box. Packing video included.</span>
+      <div className="announcement-track" aria-hidden="true">
+        {[0, 1].map((group) => <div className="announcement-group" key={group}>
+          <span><Icon name="truck" size={13}/><strong>Free Delivery Across Pakistan</strong></span>
+          <i />
+          <span>Farm to Doorstep</span>
+          <i />
+          <span>10 KG Net Fruit per Box</span>
+          <i />
+          <span>Packing Video Included</span>
+          <i />
+        </div>)}
+      </div>
+    </div>
     <div className="nav-inner shell">
       <Link href="/" aria-label="Mr. Kinoow home" className="wordmark">
-        <img src="/images/brand/mr-kinoow-logo.webp" width="960" height="640" alt="Mr. Kinoow" className="brand-logo brand-logo-header" />
+        <img src="/images/brand/mr-kinoow-mark.webp" width="120" height="120" alt="" className="brand-logo brand-logo-header" />
+        <span className="nav-brand-copy"><strong>Mr. Kinoow</strong><small>Sargodha Farms</small></span>
       </Link>
       <nav id="primary-navigation" className={`nav-links ${mobileOpen ? 'mobile-active' : ''}`} aria-label="Primary navigation">
         <Link className={story ? 'nav-active' : ''} aria-current={story ? 'page' : undefined} href="/our-story" onClick={() => setMobileOpen(false)}>Our Story</Link>
@@ -30,10 +46,10 @@ export function Header({ count = 0, onOpenCart = () => {}, story = false, catalo
       <div className="nav-actions">
         {phone && (
           <a href={`https://wa.me/${phone}`} target="_blank" rel="noopener noreferrer" className="nav-whatsapp-btn" aria-label={`Contact Mr. Kinoow on WhatsApp at ${siteConfig.whatsappDisplay}`} title={`WhatsApp: ${siteConfig.whatsappDisplay}`}>
-            <Icon name="whatsapp" size={19}/>
+            <Icon name="whatsapp" size={18}/><span className="nav-action-label">WhatsApp</span>
           </a>
         )}
-        {!story && <button type="button" onClick={onOpenCart} className="cart-button" aria-label={`Open shopping bag with ${count} items`}><Icon name="shopping" size={24}/><span className="cart-count">{count}</span></button>}
+        {!story && <button type="button" onClick={onOpenCart} className="cart-button" aria-label={`Open shopping bag with ${count} items`}><Icon name="shopping" size={20}/><span className="nav-action-label">Bag</span><span className="cart-count">{count}</span></button>}
         <button className="mobile-menu" type="button" aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-controls="primary-navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen(v => !v)}><Icon name={mobileOpen ? 'close' : 'menu'} size={26}/></button>
       </div>
     </div>
@@ -46,6 +62,25 @@ export function Footer() {
   return <footer className="footer">
     <div className="footer-aura" aria-hidden="true" />
     <span className="footer-watermark" aria-hidden="true">KINOOW</span>
+    <div className="footer-marquee">
+      <span className="sr-only">Sargodha Farms. Picked with care. Delicious by nature. Free delivery across Pakistan.</span>
+      <div className="footer-marquee-track" aria-hidden="true">
+        <div className="footer-marquee-group">
+          <span>Sargodha Farms</span><i />
+          <span>Picked with care</span><i />
+          <span><em>Delicious</em> by nature</span><i />
+          <span>From our farm to your doorstep</span><i />
+          <span>Free delivery across Pakistan</span><i />
+        </div>
+        <div className="footer-marquee-group">
+          <span>Sargodha Farms</span><i />
+          <span>Picked with care</span><i />
+          <span><em>Delicious</em> by nature</span><i />
+          <span>From our farm to your doorstep</span><i />
+          <span>Free delivery across Pakistan</span><i />
+        </div>
+      </div>
+    </div>
     <div className="shell footer-shell">
       <div className="footer-main">
         <div className="footer-brand-col">

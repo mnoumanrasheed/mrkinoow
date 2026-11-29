@@ -64,7 +64,7 @@ export default async function ProductPage({ params }) {
               Back to Collection <Icon name="arrow" size={14}/>
             </Link>
           </div>
-          <p className={styles.orderNote}>Free nationwide delivery via {siteConfig.courier.partner}. A Rs. {siteConfig.checkout.advancePayment.toLocaleString('en-PK')} advance is required to confirm the order.</p>
+          <p className={styles.orderNote}>Free delivery across Pakistan. The Rs. {siteConfig.checkout.advancePayment.toLocaleString('en-PK')} advance is compulsory before order confirmation and dispatch.</p>
         </div>
       </section>
 
@@ -79,7 +79,7 @@ export default async function ProductPage({ params }) {
         <dl className={styles.specificationList}>
           <div><dt>Net fruit weight</dt><dd>10 KG <small>Packaging weight excluded</small></dd></div>
           <div><dt>Fruit selection</dt><dd>{product.sizeDescription}</dd></div>
-          <div><dt>Delivery</dt><dd>Complimentary nationwide delivery via {siteConfig.courier.partner}</dd></div>
+          <div><dt>Delivery</dt><dd>Complimentary delivery across Pakistan</dd></div>
           <div><dt>Farm and presentation</dt><dd>From our own farm; no artificial polishing or added preservatives</dd></div>
         </dl>
       </section>
@@ -89,7 +89,7 @@ export default async function ProductPage({ params }) {
         <ol>
           <li><span>01</span>Choose your box and open WhatsApp.</li>
           <li><span>02</span>Share your name, city, full delivery address and contact number.</li>
-          <li><span>03</span>Pay the Rs. {siteConfig.checkout.advancePayment.toLocaleString('en-PK')} advance to confirm your order.</li>
+          <li><span>03</span>Pay the compulsory Rs. {siteConfig.checkout.advancePayment.toLocaleString('en-PK')} advance before confirmation and dispatch.</li>
         </ol>
         <Link className={styles.guideLink} href={`/${details.guide}`}>Read the {guideName.toLowerCase()} guide <Icon name="arrow" size={14}/></Link>
       </section>

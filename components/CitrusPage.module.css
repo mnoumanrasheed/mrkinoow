@@ -29,7 +29,7 @@
 .kinnowFacts>div:last-child { border-right: 0; }
 .kinnowFacts span { color: #ddb876; font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
 .kinnowFacts strong { color: #f8edda; font-size: 14px; font-weight: 500; }
-.kinnowScrollCue { position: absolute; bottom: 135px; left: 0; display: flex; align-items: center; gap: 13px; color: rgba(247,235,211,.76); font-size: 10px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+.kinnowScrollCue { position: absolute; right: 0; bottom: 135px; display: flex; align-items: center; gap: 13px; color: rgba(247,235,211,.76); font-size: 10px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
 .kinnowScrollCue i { position: relative; display: block; width: 34px; height: 34px; border: 1px solid rgba(239,205,141,.55); border-radius: 50%; }
 .kinnowScrollCue i::after { position: absolute; top: 10px; left: 15px; width: 2px; height: 8px; border-radius: 3px; background: #e5bd76; content: ''; animation: kinnowScroll 1.7s ease-in-out infinite; }
 .kinnowEditorial { padding-top: clamp(80px,9vw,130px); scroll-margin-top: 70px; }

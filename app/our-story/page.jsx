@@ -276,7 +276,7 @@ export default function StoryPage() {
           </StoryReveal>
           <StoryReveal className={styles.closingAction} delay={100}>
             <p>
-              Select Royal for larger kinnows or Golden for classic size, always 10 KG net fruit weight, delivered free across Pakistan via Leopards Courier.
+              Select Royal for larger kinnows or Golden for classic size, always 10 KG net fruit weight, delivered free across Pakistan.
             </p>
             <div className={styles.closingButtons}>
               <Link href="/oranges" className="btn btn-solid">

@@ -31,7 +31,7 @@ function Hero(){
 
 const featureList=[
   {icon:'leaf',title:'From Our Own Farm',text:'Grown and selected at our own farm.'},
-  {icon:'sun',title:'Complimentary Delivery',text:'Free delivery across Pakistan via Leopards Courier.'},
+  {icon:'sun',title:'Complimentary Delivery',text:'Free delivery across Pakistan.'},
   {icon:'star',title:'Farm Transparency',text:'Every order includes a harvesting & packing reference video shared through WhatsApp.'},
   {icon:'box',title:'Naturally Presented',text:'No artificial polishing or added preservatives.'}
 ];

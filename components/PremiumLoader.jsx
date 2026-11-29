@@ -103,43 +103,57 @@ export default function PremiumLoader() {
           <div className={styles.curtainTop} aria-hidden="true" />
           <div className={styles.curtainBottom} aria-hidden="true" />
           <div className={styles.aura} aria-hidden="true" />
+          <div className={styles.filmGrain} aria-hidden="true" />
 
           <div className={`${styles.cornerRow} ${styles.cornerTop}`} aria-hidden="true">
-            <span>Mr. Kinoow &middot; Punjab</span>
-            <span>Direct Orchard Storefront</span>
+            <span>Mr. Kinoow &middot; Sargodha</span>
+            <span>Direct Orchard Collection</span>
           </div>
 
           <div className={styles.stage}>
-            <div className={styles.crestWrap} aria-hidden="true">
-              <span className={styles.crestRing} />
-              <img
-                className={styles.crestMark}
-                src="/images/brand/mr-kinoow-mark.webp"
-                alt=""
-                width="120"
-                height="120"
-                decoding="async"
-              />
+            <div className={styles.crestScene} aria-hidden="true">
+              <span className={`${styles.orbit} ${styles.orbitOuter}`} />
+              <span className={`${styles.orbit} ${styles.orbitInner}`} />
+              <span className={styles.crestAxis} />
+              <div className={styles.crestWrap}>
+                <span className={styles.crestRing} />
+                <img
+                  className={styles.crestMark}
+                  src="/images/brand/mr-kinoow-mark.webp"
+                  alt=""
+                  width="120"
+                  height="120"
+                  decoding="async"
+                />
+              </div>
             </div>
-            <p className={styles.eyebrow}>From Our Farm to Your Doorstep</p>
+
+            <div className={styles.titleRule} aria-hidden="true">
+              <i />
+              <p className={styles.eyebrow}>From Our Farm to Your Doorstep</p>
+              <i />
+            </div>
             <div className={styles.wordmark}>
               Mr. <em>Kinoow</em>
             </div>
-            <p className={styles.statusLine}>{stageLabel}</p>
-            <div className={styles.meter} aria-hidden="true">
+
+            <div className={styles.progressPanel} aria-hidden="true">
+              <div className={styles.progressMeta}>
+                <span className={styles.statusLine}>{stageLabel}</span>
+                <span className={styles.percent}>{String(progress).padStart(2, '0')}%</span>
+              </div>
               <div className={styles.track}>
                 <div
                   className={styles.fill}
                   style={{ transform: `scaleX(${Math.max(0.02, progress / 100)})` }}
                 />
               </div>
-              <span className={styles.percent}>{String(progress).padStart(2, '0')}%</span>
             </div>
           </div>
 
           <div className={`${styles.cornerRow} ${styles.cornerBottom}`} aria-hidden="true">
             <span>10 KG Net Fruit Boxes</span>
-            <span>Complimentary Delivery &middot; Pakistan</span>
+            <span>Free Delivery &middot; Across Pakistan</span>
           </div>
 
           <span className="sr-only">Loading</span>

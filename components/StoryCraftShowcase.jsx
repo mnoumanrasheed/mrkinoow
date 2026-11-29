@@ -10,9 +10,10 @@ const STANDARDS = [
     title: 'Natural presentation',
     tag: 'UNPOLISHED PEEL',
     text: 'Every kinnow arrives in its natural orchard skin with zero artificial waxing, synthetic dyes, or added preservatives.',
-    image: '/images/farm/natural-kinnows.webp',
-    alt: 'Unpolished natural kinnow growing on a green branch at Mr. Kinoow farm',
-    caption: 'Own Farm · Natural surface without synthetic polish',
+    image: '/images/farm/kinnow-closeup.webp',
+    alt: 'Naturally sun-ripened kinnow photographed on our own Sargodha farm',
+    caption: 'Our Sargodha farm · Naturally ripened on the branch',
+    objectPosition: 'center 52%',
   },
   {
     id: 'selection',
@@ -39,7 +40,7 @@ const STANDARDS = [
     step: '04',
     title: 'Visible preparation on WhatsApp',
     tag: 'ORDER PROOF',
-    text: 'Before courier dispatch via Leopards Courier, we record and share a personal harvesting and packing reference video directly on WhatsApp.',
+    text: 'Before dispatch, we record and share a personal harvesting and packing reference video directly on WhatsApp.',
     image: '/images/farm/orchard-harvest.webp',
     alt: 'Kinnows photographed on our own orchard tree in Sargodha',
     caption: 'Our own orchard · WhatsApp reference video · Free delivery',
@@ -63,6 +64,7 @@ export default function StoryCraftShowcase() {
             loading="lazy"
             decoding="async"
             className={styles.craftImage}
+            style={{ objectPosition: current.objectPosition || 'center 45%' }}
           />
           <div className={styles.craftImageOverlay} aria-hidden="true" />
           <div className={styles.craftMetaPill}>
