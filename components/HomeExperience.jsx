@@ -1,19 +1,22 @@
 'use client';
-import {useEffect,useState} from 'react';
 import Link from 'next/link';
 import Icon from './Icons';
 import ScrollNarrative from './ScrollNarrative';
 import CartDrawer from './CartDrawer';
+import CollectionShowcase from './CollectionShowcase';
+import {useStorefrontCart} from './useStorefrontCart';
 import {Header,Footer} from './BrandShell';
-import {siteConfig,formatPrice,productIdAliases} from '@/lib/siteConfig';
+import {siteConfig} from '@/lib/siteConfig';
 import {portraitAttributes} from '@/lib/portraitAssets';
-import collectionStyles from './Collection.module.css';
 
 function Hero(){
   return <section className="hero" id="home">
     <div className="hero-glow hero-glow-one"/><div className="hero-glow hero-glow-two"/>
     <img className="hero-background" src="/images/hero-home.webp" alt="" width="1672" height="941" fetchPriority="high" decoding="async"/>
-    <div className="hero-particles" aria-hidden="true">{Array.from({length:12},(_,i)=><span className="particle" key={i} style={{left:`${57+i*3}%`,top:`${15+(i*11)%60}%`,animationDelay:`${(i%6)*-.9}s`}}/>)}</div>
+    <div className="hero-sunbeam" aria-hidden="true"/>
+    <div className="hero-live-orbit" aria-hidden="true"><i/><b/></div>
+    <div className="hero-live-shimmer" aria-hidden="true"/>
+    <div className="hero-particles" aria-hidden="true">{Array.from({length:18},(_,i)=><span className="particle" key={i} style={{left:`${52+(i*7)%45}%`,top:`${12+(i*13)%67}%`,animationDelay:`${(i%9)*-.8}s`,animationDuration:`${5.5+(i%5)*.7}s`}}/>)}</div>
     <div className="shell hero-inner"><div className="hero-content">
       <span className="eyebrow hero-eyebrow"><span className="eyebrow-stroke"/>FROM OUR ORCHARDS TO YOUR DOORSTEP</span>
       <h1><span className="hero-title-main">Mr. Kinoow</span><span className="hero-title-italic">A taste of sunshine.</span></h1>
@@ -33,62 +36,27 @@ const featureList=[
   {icon:'box',title:'Naturally Presented',text:'No artificial polishing or added preservatives.'}
 ];
 
-function ArtSection(){
- return <section className="craft-section"><div className="craft-photo"><img src="/images/orchard-sunset-premium.png" alt="Citrus orchard in golden evening sunlight" loading="lazy" decoding="async"/><span>THE LAND THAT INSPIRES US</span></div><div className="craft-content"><span className="eyebrow">OUR ROOTS / 01</span><h2>Grown with care.<br/><em>Packed with purpose.</em></h2><p>Our Royal and Golden collections come from our own farm. Every box is selected and packed without artificial polishing or added preservatives.</p><Link href="/our-story" className="text-link">Read our story <Icon name="arrow" size={21}/></Link><div className="fine-mark">MK <small>EST. WITH PURPOSE</small></div></div></section>;
+function ValueCard({ feature, index }) {
+  const handleMove = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - .5;
+    const y = (event.clientY - rect.top) / rect.height - .5;
+    event.currentTarget.style.setProperty('--tilt-x', `${-y * 7}deg`);
+    event.currentTarget.style.setProperty('--tilt-y', `${x * 9}deg`);
+    event.currentTarget.style.setProperty('--light-x', `${(x + .5) * 100}%`);
+    event.currentTarget.style.setProperty('--light-y', `${(y + .5) * 100}%`);
+  };
+  const resetTilt = (event) => {
+    event.currentTarget.style.setProperty('--tilt-x', '0deg');
+    event.currentTarget.style.setProperty('--tilt-y', '0deg');
+  };
+  return <article className="value-card" style={{ '--card-delay': `${index * -.8}s` }} onPointerMove={handleMove} onPointerLeave={resetTilt}>
+    <div className="value-card-inner"><span className="value-orbit" aria-hidden="true"/><Icon name={feature.icon} size={32} strokeWidth={1.2}/><h3>{feature.title}</h3><p>{feature.text}</p></div>
+  </article>;
 }
 
-function ProductSection({onAdd}){
-  const benefits=[
-    {icon:'leaf',title:'FROM OUR OWN FARM',text:'Grown and selected at our own farm.'},
-    {icon:'star',title:'NATURALLY PRESENTED',text:'No artificial polishing or added preservatives.'},
-    {icon:'truck',title:'COMPLIMENTARY DELIVERY',text:'Free delivery across Pakistan via Leopards Courier.'},
-    {icon:'check',title:'SEE YOUR ORDER PREPARED',text:'A harvesting and packing video shared with every order via WhatsApp.'},
-  ];
-  return (
-    <section className={collectionStyles.section} id="collection">
-      <div className={`shell ${collectionStyles.shell}`}>
-        <div className={collectionStyles.heading}>
-          <div>
-            <span className={collectionStyles.eyebrow}>04 / THE COLLECTION</span>
-            <h2>Sunshine, <em>beautifully boxed.</em></h2>
-          </div>
-          <p>Two thoughtfully selected kinnow collections, grown on our own farm and delivered fresh to your doorstep.</p>
-        </div>
-        <div className={collectionStyles.grid}>
-          {siteConfig.products.map((p)=>(
-            <article className={collectionStyles.card} key={p.id}>
-              <div className={collectionStyles.topline}>
-                <span>COLLECTION {p.collectionNumber}</span>
-                <span>{p.categoryEyebrow}</span>
-              </div>
-              <div className={collectionStyles.imageWrap}>
-                <img src={p.image} alt={p.imageAlt} loading="lazy" decoding="async" width="600" height="490" />
-              </div>
-              <div className={collectionStyles.content}>
-                <div className={collectionStyles.titleRow}>
-                  <h3><Link href={`/products/${p.id}`}>{p.title}</Link></h3>
-                  <div className={collectionStyles.price} aria-label={`${formatPrice(p.price)} per box`}>
-                    <strong>{formatPrice(p.price)}</strong><span>PER BOX</span>
-                  </div>
-                </div>
-                <p className={collectionStyles.description}>{p.description}</p>
-                <ul className={collectionStyles.highlights}>{p.highlights.map(item=><li key={item}><Icon name="check" size={13}/>{item}</li>)}</ul>
-                <div className={collectionStyles.weight}>
-                  <strong>{p.netWeightNotice}</strong><span>{p.packagingNote}</span>
-                </div>
-              </div>
-              <button type="button" className={collectionStyles.add} onClick={()=>onAdd(p.id)} aria-label={`Add ${p.weightLabel} to bag`}>
-                <span>Add to Bag</span><Icon name="plus" size={16}/>
-              </button>
-            </article>
-          ))}
-        </div>
-        <div className={collectionStyles.benefits} aria-label="Collection benefits">
-          {benefits.map(benefit=><article key={benefit.title}><Icon name={benefit.icon} size={21}/><div><h3>{benefit.title}</h3><p>{benefit.text}</p></div></article>)}
-        </div>
-      </div>
-    </section>
-  );
+function ArtSection(){
+ return <section className="craft-section"><div className="craft-photo"><img src="/images/farm/kinnow-on-tree.webp" alt="Kinnow growing naturally on a tree at Mr. Kinoow's farm" width="1868" height="4000" loading="lazy" decoding="async"/><span>THE LAND THAT INSPIRES US</span></div><div className="craft-content"><span className="eyebrow">OUR ROOTS / 01</span><h2>Grown with care.<br/><em>Packed with purpose.</em></h2><p>Our Royal and Golden collections come from our own farm. Every box is selected and packed without artificial polishing or added preservatives.</p><Link href="/our-story" className="text-link">Read our story <Icon name="arrow" size={21}/></Link><div className="fine-mark">MK <small>EST. WITH PURPOSE</small></div></div></section>;
 }
 
 function StoryTeaser(){
@@ -100,13 +68,6 @@ function Closing(){
 }
 
 export default function HomeExperience(){
-  const [cart,setCart]=useState({});
-  const [drawer,setDrawer]=useState(false);
-  const [toast,setToast]=useState('');
-  const [cartReady,setCartReady]=useState(false);
-  const count=Object.values(cart).reduce((t,v)=>t+v,0);
-  useEffect(()=>{try{const existing=JSON.parse(localStorage.getItem('mrkinoow-bag')||'{}');if(existing&&typeof existing==='object'&&!Array.isArray(existing)){const sanitized={};for(const [savedId,savedQty] of Object.entries(existing)){const id=productIdAliases[savedId]||savedId;const product=siteConfig.products.find(item=>item.id===id);const qty=Number(savedQty);if(product&&Number.isInteger(qty)&&qty>0)sanitized[id]=Math.min((sanitized[id]||0)+qty,99)}setCart(sanitized)}}catch{} finally{setCartReady(true)}},[]);
-  useEffect(()=>{if(!cartReady)return;try{localStorage.setItem('mrkinoow-bag',JSON.stringify(cart))}catch{}},[cart,cartReady]);
-  const add=(id)=>{setCart(prev=>({...prev,[id]:Math.min(99,(prev[id]||0)+1)}));setToast('Added to your selection');setDrawer(true)};
-  return <><Header count={count} onOpenCart={()=>setDrawer(true)}/><main><Hero/><div id="the-experience"><ScrollNarrative/></div><ArtSection/><section className="values-section"><div className="shell values-row"><div className="values-intro"><span className="eyebrow">A LITTLE EXTRA CARE</span><h2>Nature is<br/><em>our luxury.</em></h2></div>{featureList.map(f=><article key={f.title} className="value-card"><Icon name={f.icon} size={32} strokeWidth={1.2}/><h3>{f.title}</h3><p>{f.text}</p></article>)}</div></section><ProductSection onAdd={add}/><StoryTeaser/><Closing/></main><Footer/><CartDrawer open={drawer} setOpen={setDrawer} cart={cart} setCart={setCart}/><div className="sr-only" aria-live="polite">{toast}</div></>;
+  const cart=useStorefrontCart();
+  return <><Header count={cart.count} onOpenCart={()=>cart.setDrawerOpen(true)}/><main><Hero/><div id="the-experience"><ScrollNarrative/></div><ArtSection/><section className="values-section"><div className="shell values-row"><div className="values-intro"><span className="eyebrow">A LITTLE EXTRA CARE</span><h2>Nature is<br/><em>our luxury.</em></h2></div>{featureList.map((feature,index)=><ValueCard feature={feature} index={index} key={feature.title}/>)}</div></section><CollectionShowcase onAdd={cart.add}/><StoryTeaser/><Closing/></main><Footer/><CartDrawer open={cart.drawerOpen} setOpen={cart.setDrawerOpen} cart={cart.cart} setCart={cart.setCart}/><div className="sr-only" aria-live="polite">{cart.announcement}</div></>;
 }

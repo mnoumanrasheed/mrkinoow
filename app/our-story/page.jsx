@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Header, Footer } from '@/components/BrandShell';
 import Icon from '@/components/Icons';
+import StoryCraftShowcase from '@/components/StoryCraftShowcase';
 import StoryJournalMotion from '@/components/StoryJournalMotion';
 import StoryReveal from '@/components/StoryReveal';
 import { portraitAttributes } from '@/lib/portraitAssets';
@@ -9,145 +10,256 @@ import { siteConfig } from '@/lib/siteConfig';
 import styles from './StoryPage.module.css';
 
 export const metadata = pageMetadata({
-  title: 'Our Story — The Orchard Journal',
-  description: 'Discover the story of Mr. Kinoow, from our own farm in Punjab to thoughtfully packed Royal and Golden Kinnow Collections delivered across Pakistan.',
+  title: 'Our Story: From the Farm',
+  description: 'Meet the people and farm behind Mr. Kinoow, where kinnows are selected and packed for homes across Pakistan.',
   path: '/our-story',
 });
-
-const commitments = [
-  { number: '01', title: 'From Our Own Farm', text: 'Grown and selected at our own farm.' },
-  { number: '02', title: 'Net Fruit Weight', text: 'Every box contains 10 KG of fruit, excluding packaging.' },
-  { number: '03', title: 'See Your Order Prepared', text: 'A harvesting and packing video is shared with every order through WhatsApp.' },
-  { number: '04', title: 'Delivery On Us', text: 'Complimentary delivery across Pakistan via Leopards Courier.' },
-];
-
-const fruitStatements = ['NO ARTIFICIAL POLISHING', 'NO ADDED PRESERVATIVES', 'THOUGHTFULLY PACKED'];
-
-const journey = [
-  { number: '01', title: 'Choose', text: 'Choose Royal for larger kinnows or Golden for comparatively smaller kinnows.' },
-  { number: '02', title: 'Prepare', text: 'Each box is packed with 10 KG net fruit weight, excluding packaging.' },
-  { number: '03', title: 'Deliver', text: 'A harvesting and packing video is shared through WhatsApp, with complimentary delivery via Leopards Courier.' },
-];
 
 export default function StoryPage() {
   const phone = (siteConfig.whatsapp || '').replace(/\D/g, '');
 
   return <>
     <Header story />
-    <StoryJournalMotion className={styles.page}>
+    <StoryJournalMotion className={`story-page ${styles.page}`}>
+      {/* ── 1. EDITORIAL SPLIT HERO ── */}
       <section className={styles.hero} aria-labelledby="story-title">
-        <div className={styles.heroMedia} data-story-parallax>
-          <img src="/images/hero-fruit.webp" alt="Kinnows and green leaves in warm cinematic light" width="1672" height="941" fetchPriority="high" />
-        </div>
-        <div className={styles.heroShade}/>
-        <div className={`shell ${styles.heroLayout}`}>
-          <div className={styles.heroNumber} aria-hidden="true"><span>THE ORCHARD JOURNAL</span><strong>00</strong></div>
+        <div className={styles.heroGlowPrimary} aria-hidden="true" />
+        <div className={styles.heroGlowSecondary} aria-hidden="true" />
+        <div className={`shell ${styles.heroGrid}`}>
           <StoryReveal className={styles.heroCopy}>
-            <p className={styles.eyebrow}>THE STORY OF MR. KINOOW</p>
-            <h1 id="story-title"><span>Every fruit</span><em>has a beginning.</em></h1>
-            <p className={styles.heroIntro}>Ours begins at our own farm, with a simple belief: good fruit deserves thoughtful care.</p>
+            <span className="eyebrow hero-eyebrow">
+              <span className="eyebrow-stroke" />OUR STORY &middot; PUNJAB, PAKISTAN
+            </span>
+            <h1 id="story-title">
+              Good fruit<br />
+              <em>begins at the farm.</em>
+            </h1>
+            <p className={styles.heroLead}>
+              Grown on our own citrus orchard in Punjab. Thoughtfully selected by hand and packed without wax or preservatives for homes across Pakistan.
+            </p>
+            <div className={styles.heroActions}>
+              <a href="#origin" className="btn btn-solid">
+                Our Orchard Story <Icon name="arrowDown" size={14} />
+              </a>
+              <Link href="/oranges" className="btn btn-outline">
+                Explore Collection <Icon name="arrow" size={14} />
+              </Link>
+            </div>
+            <div className={styles.heroProvenance}>
+              <div>
+                <strong>Punjab Orchard</strong>
+                <span>Direct Own-Farm Harvest</span>
+              </div>
+              <div>
+                <strong>10 KG Net Fruit</strong>
+                <span>Packaging Excluded</span>
+              </div>
+              <div>
+                <strong>WhatsApp Video</strong>
+                <span>Shown Before Dispatch</span>
+              </div>
+            </div>
           </StoryReveal>
-          <a className={styles.scrollCue} href="#roots"><span>Read the journal</span><i aria-hidden="true"/><Icon name="arrowDown" size={15}/></a>
-        </div>
-      </section>
 
-      <section className={styles.roots} id="roots" aria-labelledby="roots-title">
-        <div className={styles.rootsImage} data-story-parallax>
-          <img src="/images/orchard-sunset-premium.png" alt="Cinematic orchard landscape representing the setting of the Mr. Kinoow story" width="2037" height="772" loading="lazy" decoding="async" />
-          <span>Punjab, Pakistan</span>
-        </div>
-        <div className={`shell ${styles.rootsLayout}`}>
-          <StoryReveal className={styles.rootsHeading}>
-            <p className={styles.eyebrow}>01 / OUR ROOTS</p>
-            <h2 id="roots-title">It begins with<br/><em>the orchard.</em></h2>
-          </StoryReveal>
-          <StoryReveal className={styles.rootsCopy} delay={120}>
-            <span className={styles.dropCap}>M</span>
-            <p>Mr. Kinoow brings kinnows from our own farm in Punjab to homes across Pakistan. We focus on careful selection, thoughtful packing, and a clear connection to where our fruit comes from.</p>
-            <small>OUR OWN FARM · PUNJAB</small>
-          </StoryReveal>
-        </div>
-      </section>
-
-      <section className={styles.fruit} aria-labelledby="fruit-title">
-        <div className={`shell ${styles.fruitIntro}`}>
-          <StoryReveal>
-            <p className={styles.eyebrow}>02 / THE FRUIT</p>
-            <h2 id="fruit-title">Naturally, just as<br/><em>it should be.</em></h2>
-          </StoryReveal>
-          <StoryReveal tag="p" delay={120}>Our kinnows are presented without artificial polishing or added preservatives. We believe the fruit should remain the focus.</StoryReveal>
-        </div>
-        <div className={`shell ${styles.fruitExperience}`}>
-          <figure className={styles.fruitVisual} data-story-parallax>
-            <img src="/images/peel-reveal-premium.png" alt="Close-up composition of peeled citrus and leaves" width="2106" height="747" loading="lazy" decoding="async" />
-            <figcaption>THE FRUIT, CLOSE UP</figcaption>
-          </figure>
-          <div className={styles.fruitStatements}>
-            {fruitStatements.map((statement, index)=><StoryReveal className={styles.fruitStatement} key={statement} delay={index * 70}>
-              <span>0{index + 1}</span><p>{statement}</p>
-            </StoryReveal>)}
+          <div className={styles.heroGallery} data-story-parallax>
+            <figure className={styles.heroMainFrame}>
+              <img
+                src="/images/farm/orchard-sky.webp"
+                alt="Fresh yellow-orange kinnow on a leafy citrus tree under the Punjab sky"
+                width="1868"
+                height="4000"
+                fetchPriority="high"
+              />
+              <figcaption>Punjab Sunlight &middot; Direct Farm Canopy</figcaption>
+            </figure>
+            <figure className={styles.heroInsetFrame}>
+              <img
+                src="/images/hero-home.webp"
+                alt="Freshly sliced ripe citrus fruit on dark surface"
+                width="1672"
+                height="941"
+                fetchPriority="high"
+              />
+              <span>Freshly Harvested</span>
+            </figure>
           </div>
         </div>
       </section>
 
-      <section className={styles.promise} aria-labelledby="promise-title">
-        <div className={`shell ${styles.promiseHeading}`}>
-          <StoryReveal><p className={styles.eyebrow}>03 / WHAT MATTERS TO US</p><h2 id="promise-title">Considered in<br/><em>every detail.</em></h2></StoryReveal>
-          <p className={styles.promiseNote}>Four clear commitments guide the experience from our farm to your doorstep.</p>
-        </div>
-        <ol className={`shell ${styles.promiseIndex}`}>
-          {commitments.map((item,index)=><StoryReveal tag="li" className={styles.promiseItem} delay={index * 55} key={item.number}>
-            <span>{item.number}</span><h3>{item.title}</h3><p>{item.text}</p>
-          </StoryReveal>)}
-        </ol>
-      </section>
+      {/* ── 2. THE ORCHARD ORIGIN ── */}
+      <section className={`story-origin ${styles.origin}`} id="origin" aria-labelledby="origin-title">
+        <div className={styles.originBackdrop} aria-hidden="true" />
+        <div className={`shell ${styles.originGrid}`}>
+          <div className={styles.originVisuals}>
+            <figure className={styles.originPrimaryPhoto} data-story-parallax>
+              <img
+                src="/images/farm/orchard-harvest.webp"
+                alt="Young kinnow tree laden with golden fruit in Mr. Kinoow's Punjab orchard"
+                width="1868"
+                height="4000"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>The Orchard &middot; Punjab Harvest</figcaption>
+            </figure>
+            <figure className={styles.originDetailPhoto}>
+              <img
+                src="/images/farm/kinnow-on-tree.webp"
+                alt="Sun-ripened kinnow hanging in deep green foliage"
+                width="1868"
+                height="4000"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
 
-      <section className={styles.founders} aria-labelledby="founders-title">
-        <div className={`shell ${styles.foundersHeading}`}>
-          <StoryReveal>
-            <p className={styles.eyebrow}>04 / THE FOUNDERS</p>
-            <h2 id="founders-title">Two minds.<br/><em>One shared vision.</em></h2>
-          </StoryReveal>
-          <StoryReveal tag="p" delay={120}>Behind Mr. Kinoow are two people working to bring a more thoughtful fruit-shopping experience to homes across Pakistan.</StoryReveal>
-        </div>
-        <div className={`shell ${styles.portraitStage}`}>
-          {siteConfig.founders.map((founder,index)=><StoryReveal tag="article" variant={index ? 'left' : 'right'} className={`${styles.founder} ${index ? styles.founderSecond : styles.founderFirst}`} key={founder.name}>
-            <div className={styles.portrait}>
-              <span aria-hidden="true">0{index + 1}</span>
-              <img src={founder.image} alt={`Portrait of ${founder.name}, ${founder.role} at Mr. Kinoow`} loading="lazy" decoding="async" {...portraitAttributes(founder.image, '(max-width: 760px) 92vw, 40vw')} />
+          <StoryReveal className={styles.originCopy}>
+            <span className="eyebrow"><span className="small-index">01</span>OUR ORIGIN</span>
+            <h2 id="origin-title">
+              Close to the fruit,<br />
+              <em>from the very start.</em>
+            </h2>
+            <div className="line-gold" />
+            <p className={styles.dropCapParagraph}>
+              Mr. Kinoow grows and selects kinnows directly from its own farm in Punjab. Keeping that single-farm link intact eliminates middlemen guesswork. We know every row, every tree, and every morning harvest before a single crate is packed.
+            </p>
+            <p className={styles.originSubParagraph}>
+              Both our Royal and Golden boxes come from the exact same orchard and care standards. Their sole distinction is fruit size, allowing you to choose the size preference your household loves most.
+            </p>
+
+            <div className={styles.distinctionLedger}>
+              <div>
+                <span>Royal Selection</span>
+                <strong>Larger kinnows</strong>
+              </div>
+              <div>
+                <span>Golden Selection</span>
+                <strong>Comparatively smaller kinnows</strong>
+              </div>
             </div>
-            <div className={styles.founderCopy}><p>{founder.role}</p><h3>{founder.name}</h3><span>{founder.bio}</span></div>
-          </StoryReveal>)}
+          </StoryReveal>
         </div>
       </section>
 
-      <section className={styles.experience} aria-labelledby="experience-title">
-        <div className={`shell ${styles.experienceLayout}`}>
-          <StoryReveal className={styles.experienceHeading}>
-            <p className={styles.eyebrow}>05 / THE EXPERIENCE</p>
-            <h2 id="experience-title">A simple journey,<br/><em>thoughtfully handled.</em></h2>
-          </StoryReveal>
-          <ol className={styles.timeline} data-story-timeline>
-            {journey.map((step,index)=><StoryReveal tag="li" delay={index * 70} key={step.number}>
-              <span>{step.number}</span><div><h3>{step.title}</h3><p>{step.text}</p></div>
-            </StoryReveal>)}
-          </ol>
+      {/* ── 3. INTERACTIVE PREPARATION ATELIER ── */}
+      <section className={`story-preparation ${styles.preparation}`} aria-labelledby="prep-title">
+        <div className="shell">
+          <div className={styles.prepHeader}>
+            <StoryReveal>
+              <span className="eyebrow"><span className="small-index">02</span>FRUIT &amp; PREPARATION</span>
+              <h2 id="prep-title">
+                Nothing added<br />
+                <em>just for show.</em>
+              </h2>
+            </StoryReveal>
+            <StoryReveal tag="p" delay={80} className={styles.prepIntroText}>
+              We believe genuine orchard fruit should look and feel untouched. Select any step below to see how every box is prepared before leaving the farm.
+            </StoryReveal>
+          </div>
+
+          <StoryCraftShowcase />
         </div>
       </section>
 
-      <section className={styles.finalFrame} aria-labelledby="final-title">
-        <img src="/images/citrus-splash.webp" alt="Citrus in warm dramatic light" width="1600" height="900" loading="lazy" decoding="async" data-story-parallax />
-        <div className={styles.finalShade}/>
-        <div className={`shell ${styles.finalLayout}`}>
-          <StoryReveal className={styles.finalCopy}>
-            <p className={styles.eyebrow}>THE MR. KINOOW COLLECTION</p>
-            <h2 id="final-title">From our farm.<br/><em>To your home.</em></h2>
+      {/* ── 4. FOUNDERS SALOON ── */}
+      <section className={styles.founders} aria-labelledby="founders-title">
+        <div className="shell">
+          <div className={styles.foundersHeader}>
+            <StoryReveal>
+              <span className="eyebrow"><span className="small-index">03</span>THE PEOPLE BEHIND MR. KINOOW</span>
+              <h2 id="founders-title">
+                Two founders.<br />
+                <em>One honest standard.</em>
+              </h2>
+            </StoryReveal>
+            <StoryReveal tag="p" delay={80} className={styles.foundersLead}>
+              Hands-on farm stewardship paired with nationwide fulfillment accountability across Pakistan.
+            </StoryReveal>
+          </div>
+
+          <div className={styles.foundersGrid}>
+            {siteConfig.founders.map((founder, index) => (
+              <StoryReveal
+                tag="article"
+                variant={index ? 'left' : 'right'}
+                className={`story-founder ${styles.founderCard}`}
+                key={founder.name}
+              >
+                <div className={styles.founderFrame}>
+                  <div className={styles.founderHalo} aria-hidden="true" />
+                  <span className={styles.founderWatermarkNum} aria-hidden="true">0{index + 1}</span>
+                  <img
+                    src={founder.image}
+                    alt={`Portrait of ${founder.name}, ${founder.role} at Mr. Kinoow`}
+                    loading="lazy"
+                    decoding="async"
+                    {...portraitAttributes(founder.image, '(max-width: 760px) 90vw, 40vw')}
+                  />
+                  <div className={styles.founderPlinthFade} aria-hidden="true" />
+                </div>
+
+                <div className={styles.founderMeta}>
+                  <div className={styles.founderMetaTop}>
+                    <span className={styles.founderRole}>{founder.role}</span>
+                    <span className={styles.founderInitials}>{founder.initials}</span>
+                  </div>
+                  <h3>{founder.name}</h3>
+                  <p>{founder.bio}</p>
+                </div>
+              </StoryReveal>
+            ))}
+          </div>
+
+          <StoryReveal className={styles.quotePanel}>
+            <span className={styles.quoteEyebrow}>FOUNDERS&apos; COMMITMENT</span>
+            <blockquote>
+              &ldquo;From our own farm to your doorstep, every box is packed with the same honesty and care we expect for our own family.&rdquo;
+            </blockquote>
+            <cite>Dr Ebbad Nazir &amp; M. Nouman &middot; Punjab, Pakistan</cite>
           </StoryReveal>
-          <StoryReveal className={styles.finalAction} delay={120}>
-            <p>Discover our Royal and Golden Kinnow Collections, thoughtfully selected and delivered across Pakistan.</p>
-            <div className={styles.finalButtons}>
-              <Link className={styles.primaryCta} href="/#collection">Explore the Collection</Link>
-              {phone&&<a className={styles.secondaryCta} href={`https://wa.me/${phone}`} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={17}/>Order on WhatsApp</a>}
+        </div>
+      </section>
+
+      {/* ── 5. ATMOSPHERIC HARVEST CLOSING ── */}
+      <section className={styles.closing} aria-labelledby="closing-title">
+        <img
+          src="/images/orchard-sunset-premium.png"
+          alt="Golden evening light shining across sunlit citrus orchard trees"
+          width="2037"
+          height="772"
+          loading="lazy"
+          decoding="async"
+          className={styles.closingBg}
+          data-story-parallax
+        />
+        <div className={styles.closingScrim} aria-hidden="true" />
+        <div className={`shell ${styles.closingLayout}`}>
+          <StoryReveal className={styles.closingCopy}>
+            <span className="eyebrow">THE COLLECTION</span>
+            <h2 id="closing-title">
+              From our farm<br />
+              <em>to your doorstep.</em>
+            </h2>
+          </StoryReveal>
+          <StoryReveal className={styles.closingAction} delay={100}>
+            <p>
+              Select Royal for larger kinnows or Golden for classic size, always 10 KG net fruit weight, delivered free across Pakistan via Leopards Courier.
+            </p>
+            <div className={styles.closingButtons}>
+              <Link href="/oranges" className="btn btn-solid">
+                Explore Collection <Icon name="arrow" size={14} />
+              </Link>
+              {phone && (
+                <a
+                  href={`https://wa.me/${phone}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline"
+                >
+                  <Icon name="whatsapp" size={14} /> Chat on WhatsApp
+                </a>
+              )}
             </div>
           </StoryReveal>
         </div>

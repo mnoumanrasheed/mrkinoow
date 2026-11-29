@@ -1,12 +1,22 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import styles from './PremiumLoader.module.css';
 
-const STORAGE_KEY = 'mrkinoow-premium-loader';
+const STORAGE_KEY = 'mrkinoow-cinematic-loader-v2';
+const STATUS_STAGES = [
+  'Entering the orchard',
+  'Selecting seasonal harvest',
+  'Preparing 10 KG collections',
+];
 
 export default function PremiumLoader() {
+  const pathname = usePathname();
+  const prevPathRef = useRef(pathname);
   const [phase, setPhase] = useState('visible');
+  const [progress, setProgress] = useState(0);
+  const [routeKey, setRouteKey] = useState(0);
 
   useEffect(() => {
     const alreadySeen = document.documentElement.dataset.loader === 'seen';
@@ -19,39 +29,122 @@ export default function PremiumLoader() {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    const leaveTimer = window.setTimeout(() => setPhase('leaving'), reducedMotion ? 180 : 1250);
-    const hideTimer = window.setTimeout(() => {
-      setPhase('hidden');
-      document.body.style.overflow = previousOverflow;
-      document.documentElement.dataset.loader = 'seen';
-      try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch {}
-    }, reducedMotion ? 260 : 1900);
+    if (reducedMotion) {
+      setProgress(100);
+      const leaveTimer = window.setTimeout(() => setPhase('leaving'), 140);
+      const hideTimer = window.setTimeout(() => {
+        setPhase('hidden');
+        document.body.style.overflow = previousOverflow;
+        document.documentElement.dataset.loader = 'seen';
+        try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch {}
+      }, 280);
+      return () => {
+        window.clearTimeout(leaveTimer);
+        window.clearTimeout(hideTimer);
+        document.body.style.overflow = previousOverflow;
+      };
+    }
+
+    const fillDuration = 1150;
+    const startTime = performance.now();
+    let rafId = 0;
+    let leaveTimer = 0;
+    let hideTimer = 0;
+
+    const tick = (now) => {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / fillDuration);
+      // Smooth ease-in-out cubic curve
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      setProgress(Math.round(eased * 100));
+
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        leaveTimer = window.setTimeout(() => setPhase('leaving'), 140);
+        hideTimer = window.setTimeout(() => {
+          setPhase('hidden');
+          document.body.style.overflow = previousOverflow;
+          document.documentElement.dataset.loader = 'seen';
+          try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch {}
+        }, 960);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
 
     return () => {
+      cancelAnimationFrame(rafId);
       window.clearTimeout(leaveTimer);
       window.clearTimeout(hideTimer);
       document.body.style.overflow = previousOverflow;
     };
   }, []);
 
-  if (phase === 'hidden') return null;
+  useEffect(() => {
+    if (prevPathRef.current !== pathname) {
+      prevPathRef.current = pathname;
+      setRouteKey((k) => k + 1);
+    }
+  }, [pathname]);
+
+  const stageLabel =
+    progress < 38 ? STATUS_STAGES[0] : progress < 76 ? STATUS_STAGES[1] : STATUS_STAGES[2];
 
   return (
-    <div className={`${styles.loader} ${phase === 'leaving' ? styles.leaving : ''}`} role="status" aria-label="Loading Mr. Kinoow">
-      <div className={styles.glow} aria-hidden="true" />
-      <div className={styles.frame} aria-hidden="true" />
-      <div className={styles.content}>
-        <div className={styles.mark} aria-hidden="true">
-          <span className={styles.orbit} />
-          <span className={styles.fruit} />
-          <span className={styles.leaf} />
+    <>
+      {routeKey > 0 && <div key={routeKey} className={styles.routeBar} aria-hidden="true" />}
+      {phase !== 'hidden' && (
+        <div
+          className={`${styles.loader} ${phase === 'leaving' ? styles.leaving : ''}`}
+          role="status"
+          aria-label="Loading Mr. Kinoow storefront"
+        >
+          <div className={styles.curtainTop} aria-hidden="true" />
+          <div className={styles.curtainBottom} aria-hidden="true" />
+          <div className={styles.aura} aria-hidden="true" />
+
+          <div className={`${styles.cornerRow} ${styles.cornerTop}`} aria-hidden="true">
+            <span>Mr. Kinoow &middot; Punjab</span>
+            <span>Direct Orchard Storefront</span>
+          </div>
+
+          <div className={styles.stage}>
+            <div className={styles.crestWrap} aria-hidden="true">
+              <span className={styles.crestRing} />
+              <img
+                className={styles.crestMark}
+                src="/images/mr-kinoow-mark.webp"
+                alt=""
+                width="120"
+                height="120"
+                decoding="async"
+              />
+            </div>
+            <p className={styles.eyebrow}>From Our Farm to Your Doorstep</p>
+            <div className={styles.wordmark}>
+              Mr. <em>Kinoow</em>
+            </div>
+            <p className={styles.statusLine}>{stageLabel}</p>
+            <div className={styles.meter} aria-hidden="true">
+              <div className={styles.track}>
+                <div
+                  className={styles.fill}
+                  style={{ transform: `scaleX(${Math.max(0.02, progress / 100)})` }}
+                />
+              </div>
+              <span className={styles.percent}>{String(progress).padStart(2, '0')}%</span>
+            </div>
+          </div>
+
+          <div className={`${styles.cornerRow} ${styles.cornerBottom}`} aria-hidden="true">
+            <span>10 KG Net Fruit Boxes</span>
+            <span>Complimentary Delivery &middot; Pakistan</span>
+          </div>
+
+          <span className="sr-only">Loading</span>
         </div>
-        <div className={styles.wordmark}>Mr. Kinoow<span className={styles.wordmarkLeaf} aria-hidden="true" /></div>
-        <p>From orchard to doorstep</p>
-        <div className={styles.progress} aria-hidden="true"><span /></div>
-      </div>
-      <div className={styles.meta} aria-hidden="true"><span>Punjab, Pakistan</span><span>Est. with purpose</span></div>
-      <span className="sr-only">Loading</span>
-    </div>
+      )}
+    </>
   );
 }

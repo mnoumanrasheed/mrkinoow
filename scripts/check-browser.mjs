@@ -23,7 +23,7 @@ const server = createServer((req, res) => {
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const origin = `http://127.0.0.1:${server.address().port}`;
-const chrome = spawn(chromePath, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
+const chrome = spawn(chromePath, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--remote-allow-origins=*', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 let ws;
 const report = { viewports: [], runtimeErrors: [], failedRequests: [], metrics: [], checks: [], screenshots: [] };
@@ -45,7 +45,8 @@ try {
   await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
   let sequence = 0; const pending = new Map();
   ws.onmessage = event => {
-    const message = JSON.parse(event.data);
+    const payload = typeof event.data === 'string' ? event.data : Buffer.from(event.data).toString('utf8');
+    const message = JSON.parse(payload);
     if (message.id) { const task = pending.get(message.id); if (task) { clearTimeout(task.timer); pending.delete(message.id); message.error ? task.reject(new Error(JSON.stringify(message.error))) : task.resolve(message.result); } }
     if (message.method === 'Runtime.exceptionThrown') report.runtimeErrors.push(message.params.exceptionDetails.text + ': ' + (message.params.exceptionDetails.exception?.description || ''));
     if (message.method === 'Network.responseReceived' && message.params.response.status >= 400) report.failedRequests.push({ url: message.params.response.url, status: message.params.response.status });
@@ -60,11 +61,12 @@ try {
     await viewport(390); await navigate(route);
     for (const width of [320,360,375,390,430,768,1024,1440,1920]) {
       await viewport(width);
-      const state = await evaluate(`(()=>{const w=innerWidth; const selectors=${JSON.stringify(route === '/' ? ['.products-section','.product-card','.product-meta','.footer','.nav-inner'] : route === '/our-story' ? ['.founder-card','.footer','.nav-inner'] : ['main','main h1','main h2','main p','main figure','main dl','.footer','.nav-inner'])};const clipped=[...document.querySelectorAll(selectors.join(','))].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>w+1||r.left< -1||e.scrollWidth>e.clientWidth+2)}).map(e=>({tag:e.tagName,cls:e.className,text:e.textContent.slice(0,50)}));return {width:w,documentWidth:document.documentElement.scrollWidth,clipped,brokenImages:[...document.images].filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.src)}})()`);
+      const state = await evaluate(`(()=>{const w=innerWidth; const selectors=${JSON.stringify(route === '/' ? ['.collection-section','.collection-product','.collection-meta','.footer'] : route === '/our-story' ? ['.story-page>section','.story-origin','.story-preparation','.story-founder','.footer'] : route === '/oranges' ? ['main','.collection-section','.collection-product','.collection-meta','.compare-grid','.footer'] : ['main','main h1','main h2','main p','main figure','main dl','.footer'])};const clipped=[...document.querySelectorAll(selectors.join(','))].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>w+1||r.left< -1||e.scrollWidth>e.clientWidth+2)}).map(e=>({tag:e.tagName,cls:e.className,text:e.textContent.slice(0,50)}));return {width:w,documentWidth:document.documentElement.scrollWidth,clipped,brokenImages:[...document.images].filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.src)}})()`);
       report.viewports.push({ route, ...state });
       assert.equal(state.brokenImages.length, 0, `${route}: broken images`);
-      if (route !== '/' && route !== '/our-story') assert.equal(state.clipped.length, 0, `${route} ${width}: overflow ${JSON.stringify(state.clipped)}`);
-      if ((route === '/oranges' || route === '/products/orchard-select-10kg') && [390,1440].includes(width)) {
+      assert(state.documentWidth <= width + 1, `${route} ${width}: document overflow ${state.documentWidth}px`);
+      assert.equal(state.clipped.length, 0, `${route} ${width}: overflow ${JSON.stringify(state.clipped)}`);
+      if ((route === '/oranges' || route === '/our-story') && [390,1440].includes(width)) {
         const file = `${route.replaceAll('/', '_')}-${width}.png`;
         const screenshot = await send('Page.captureScreenshot', { format: 'png' }); writeFileSync(resolve(artifacts, file), Buffer.from(screenshot.data, 'base64')); report.screenshots.push(file);
       }
@@ -72,7 +74,7 @@ try {
   }
   await viewport(390); await navigate('/');
   await evaluate('localStorage.removeItem("mrkinoow-bag")'); await navigate('/');
-  await evaluate('document.querySelector(".product-add").click()'); await delay(200);
+  await evaluate('document.querySelector(".collection-add").click()'); await delay(200);
   assert.equal(await evaluate('document.querySelectorAll(".cart-item").length'), 1);
   await evaluate('document.querySelector(".stepper button:last-child").click()'); await delay(100);
   assert((await evaluate('document.querySelector(".total-row").textContent')).includes('5,198'));
@@ -80,7 +82,7 @@ try {
   assert.equal(await evaluate('document.querySelector(".drawer-open") === null'), true);
   await navigate('/');
   assert.equal(await evaluate('document.querySelector(".cart-count").textContent'), '2');
-  await evaluate('document.querySelectorAll(".product-add")[1].click()'); await delay(100);
+  await evaluate('document.querySelectorAll(".collection-add")[1].click()'); await delay(100);
   assert((await evaluate('document.querySelector(".total-row").textContent')).includes('7,697'));
   await evaluate('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async text=>{window.__copiedOrder=text}}});document.querySelector(".checkout-btn").click()'); await delay(100);
   assert((await evaluate('window.__copiedOrder')).includes('7,697'));
@@ -93,6 +95,14 @@ try {
   assert.equal(await evaluate('document.querySelectorAll(".cart-item").length'), 0);
   assert.equal(await evaluate('!!document.querySelector(".cart-empty")'), true);
   await evaluate('document.querySelector(".cart-heading button").click()'); await delay(100);
+  await navigate('/oranges');
+  await evaluate('document.querySelector(".collection-add").click()'); await delay(100);
+  assert.equal(await evaluate('document.querySelectorAll(".cart-item").length'), 1, '/oranges add to bag');
+  await evaluate('document.querySelector(".cart-heading button").click()'); await delay(100);
+  await navigate('/');
+  assert.equal(await evaluate('document.querySelector(".cart-count").textContent'), '1', '/oranges bag persists on home');
+  await evaluate('localStorage.removeItem("mrkinoow-bag")');
+  await navigate('/');
   await evaluate('document.querySelector(".mobile-menu").click()'); await delay(100);
   assert.equal(await evaluate('document.querySelector(".mobile-menu").getAttribute("aria-expanded")'), 'true');
   assert.equal(await evaluate('document.querySelector("#primary-navigation a:last-child").getAttribute("href")'), '/oranges');
@@ -123,6 +133,16 @@ try {
   assert(await evaluate('[...document.querySelectorAll(".chapter")].every(e=>getComputedStyle(e).transform==="none")'));
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".narrative-sticky")).position'), 'relative');
   await send('Emulation.setEmulatedMedia', { features: [] });
+  for (const width of [390,1440]) {
+    await viewport(width); await navigate('/');
+    await evaluate('(()=>{const e=document.querySelector("#collection");window.scrollTo({top:e.getBoundingClientRect().top+scrollY,behavior:"instant"})})()'); await delay(400);
+    const file = `_home-collection-${width}.png`;
+    const screenshot = await send('Page.captureScreenshot', { format: 'png' }); writeFileSync(resolve(artifacts, file), Buffer.from(screenshot.data, 'base64')); report.screenshots.push(file);
+    await navigate('/oranges');
+    await evaluate('(()=>{const e=document.querySelector("#collection");window.scrollTo({top:e.getBoundingClientRect().top+scrollY,behavior:"instant"})})()'); await delay(400);
+    const productFile = `_oranges-products-${width}.png`;
+    const productScreenshot = await send('Page.captureScreenshot', { format: 'png' }); writeFileSync(resolve(artifacts, productFile), Buffer.from(productScreenshot.data, 'base64')); report.screenshots.push(productFile);
+  }
   report.checks.push('Add both products; increment; totals 5,198 and 7,697; persistence; Escape/overlay/close; decrement to empty; enquiry text with mocked clipboard; menu; four scroll-driven chapters forward and reverse at 375×667, 390×844, 430×932, 768×1024 and desktop; reduced motion');
   // Cold local load samples, with a fixed viewport and no scrolling or resizing during measurement.
   for (const [width, route] of [[390,'/'],[1440,'/'],[390,'/oranges'],[1440,'/oranges']]) {

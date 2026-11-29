@@ -21,7 +21,7 @@ export function Header({ count = 0, onOpenCart = () => {}, story = false, catalo
   return <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
     <div className="nav-inner shell">
       <Link href="/" aria-label="Mr. Kinoow home" className="wordmark">
-        <span>Mr. Kinoow</span><i className="wordmark-leaf"/>
+        <img src="/images/mr-kinoow-logo.webp" width="960" height="640" alt="Mr. Kinoow" className="brand-logo brand-logo-header" />
       </Link>
       <nav id="primary-navigation" className={`nav-links ${mobileOpen ? 'mobile-active' : ''}`} aria-label="Primary navigation">
         <Link className={story ? 'nav-active' : ''} aria-current={story ? 'page' : undefined} href="/our-story" onClick={() => setMobileOpen(false)}>Our Story</Link>
@@ -33,7 +33,7 @@ export function Header({ count = 0, onOpenCart = () => {}, story = false, catalo
             <Icon name="whatsapp" size={19}/>
           </a>
         )}
-        {!story && !catalog && <button type="button" onClick={onOpenCart} className="cart-button" aria-label={`Open shopping bag with ${count} items`}><Icon name="shopping" size={24}/><span className="cart-count">{count}</span></button>}
+        {!story && <button type="button" onClick={onOpenCart} className="cart-button" aria-label={`Open shopping bag with ${count} items`}><Icon name="shopping" size={24}/><span className="cart-count">{count}</span></button>}
         <button className="mobile-menu" type="button" aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-controls="primary-navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen(v => !v)}><Icon name={mobileOpen ? 'close' : 'menu'} size={26}/></button>
       </div>
     </div>
@@ -47,7 +47,7 @@ export function Footer() {
     <div className="shell footer-luxury-grid">
       <div className="footer-brand-col">
         <Link href="/" className="footer-brand" aria-label="Mr. Kinoow home">
-          <span>Mr. Kinoow</span><i className="wordmark-leaf"/>
+          <img src="/images/mr-kinoow-logo.webp" width="960" height="640" alt="Mr. Kinoow" className="brand-logo brand-logo-footer" />
         </Link>
         <p className="footer-tagline">&ldquo;From Our Farm to Your Doorstep.&rdquo;</p>
         <p className="footer-promise">&ldquo;From our own farm. Thoughtfully selected and packed.&rdquo;</p>
