@@ -23,8 +23,7 @@ export default function CartDrawer({ open, setOpen, cart, setCart }) {
   const entries = siteConfig.products.filter(p => cart[p.id] > 0).map(p => ({ ...p, qty: cart[p.id] }));
   const total = entries.reduce((sum, item) => sum + item.price * item.qty, 0);
   const count = entries.reduce((sum, item) => sum + item.qty, 0);
-  const advancePerBox = siteConfig.checkout.advancePayment;
-  const advancePayment = advancePerBox * count;
+  const advancePayment = siteConfig.checkout.advancePayment;
   const remainingBalance = Math.max(0, total - advancePayment);
   const savings = entries.reduce((sum, item) => sum + Math.max(0, (item.compareAtPrice || item.price) - item.price) * item.qty, 0);
   const orderText = generateWhatsAppOrderMessage(entries, total, { customer, orderId: invoiceId });
@@ -155,7 +154,7 @@ export default function CartDrawer({ open, setOpen, cart, setCart }) {
           <div className="cart-summary-rows">
             {savings > 0 && <div className="cart-saving-row"><span>Seasonal saving</span><strong>You save {formatPrice(savings)}</strong></div>}
             <div className="total-row"><span>Order total</span><strong>{formatPrice(total)}</strong></div>
-            <div className="cart-advance-line"><span>Advance ({count} × {formatPrice(advancePerBox)}): <strong>{formatPrice(advancePayment)}</strong></span><span>Balance on delivery: {formatPrice(remainingBalance)}</span></div>
+            <div className="cart-advance-line"><span>Fixed order advance: <strong>{formatPrice(advancePayment)}</strong></span><span>Balance: {formatPrice(remainingBalance)}</span></div>
           </div>
           <button className="btn btn-solid checkout-btn" type="button" onClick={() => setStep('details')}>Continue to Delivery <Icon name="arrow" size={16} /></button>
         </>}

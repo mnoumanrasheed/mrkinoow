@@ -54,9 +54,13 @@ for (const route of seoRoutes) {
   if (!siteUrl) assert.equal(schemas.length, 0);
   for (const schema of schemas) {
     assert.equal(schema['@context'], 'https://schema.org');
-    assert(!/"(offers|aggregateRating|review|availability|shippingDetails|hasMerchantReturnPolicy)"/.test(JSON.stringify(schema)), 'Unverified merchant data');
+    assert(!/"(aggregateRating|review|availability|shippingDetails|hasMerchantReturnPolicy)"/.test(JSON.stringify(schema)), 'Unverified merchant data');
     if (schema['@type'] === 'BreadcrumbList') schema.itemListElement.forEach((item, i) => { assert.equal(item.position, i + 1); assert(item.item.startsWith(siteUrl)); });
-    if (schema['@type'] === 'Product') { assert(route.startsWith('/products/')); assert(schema.name); assert.equal(schema.weight.unitCode, 'KGM'); assert.equal(schema.weight.value, 10); }
+    if (schema['@type'] === 'Product') {
+      assert(route.startsWith('/products/')); assert(schema.name); assert.equal(schema.weight.unitCode, 'KGM'); assert.equal(schema.weight.value, 10);
+      const configured = siteConfig.products.find(product => `/products/${product.id}` === route);
+      assert(configured); assert.equal(schema.sku, configured.id); assert.equal(schema.offers?.priceCurrency, 'PKR'); assert.equal(Number(schema.offers?.price), configured.price); assert.equal(schema.offers?.url, new URL(route, siteUrl).href);
+    }
   }
   if (siteUrl && route.startsWith('/products/')) assert(schemas.some(schema => schema['@type'] === 'Product'));
   if (siteUrl && route === '/') assert(schemas.some(schema => schema['@graph']?.some(node => node['@type'] === 'WebSite')));
@@ -76,9 +80,9 @@ assert(/noindex/.test(readFileSync('out/404.html', 'utf8')), '404 must be noinde
 for (const value of ['https//broken', 'http://example.com', 'https://example.com/path', 'https://user:pass@example.com', 'https://example.com?x=1']) assert.throws(() => parseSiteUrl(value));
 assert.equal(parseSiteUrl(''), null);
 assert.equal(parseSiteUrl('https://seo-validation.invalid/'), 'https://seo-validation.invalid');
-assert.equal(siteConfig.products.reduce((sum, p) => sum + p.price, 0), 5098);
-assert.equal(siteConfig.products[0].price, 2599);
-assert.equal(siteConfig.products[1].price, 2499);
+assert.equal(siteConfig.products.reduce((sum, p) => sum + p.price, 0), 4898);
+assert.equal(siteConfig.products[0].price, 2499);
+assert.equal(siteConfig.products[1].price, 2399);
 assert.equal(siteConfig.products[0].weight, '10 KG');
 assert.equal(siteConfig.products[1].weight, '10 KG');
 assert.equal(siteConfig.products[0].title, 'The Royal Kinnow Collection');
@@ -91,8 +95,11 @@ const activeProductCopy = JSON.stringify(siteConfig.products);
 for (const prohibited of [/malta/i, /export/i, /\b\d+\s*[–-]\s*\d+\s+fruit/i, /naturally sweet/i]) assert(!prohibited.test(activeProductCopy), `Prohibited product claim: ${prohibited}`);
 const normalize = text => text.replaceAll('\r\n', '\n');
 const homeSrc = normalize(readFileSync('components/HomeExperience.jsx', 'utf8'));
+const productRouteSrc = normalize(readFileSync('app/products/[id]/page.jsx', 'utf8'));
 assert(homeSrc.includes('className="hero-title-main">Mr. Kinoow</span>'), 'Hero must contain clean Mr. Kinoow brand without registered trademark');
 assert(!homeSrc.includes('hero-title-main">Mr. Kinoow<sup>'), 'Hero must not contain registered trademark symbol');
 assert(homeSrc.includes('function Hero()'), 'Hero component must be present');
-console.log(`PASS ${seoRoutes.length} discoverable routes; sitemap/robots; no invented offers; Hero and product configuration verified. Mode: ${indexable ? 'indexable' : 'preview/noindex'}.`);
+assert(productRouteSrc.includes("priceCurrency: 'PKR'"), 'Product offer must declare PKR');
+assert(productRouteSrc.includes('price: String(product.price)'), 'Product offer must use configured price');
+console.log(`PASS ${seoRoutes.length} discoverable routes; sitemap/robots; verified product offers; Hero and product configuration verified. Mode: ${indexable ? 'indexable' : 'preview/noindex'}.`);
 console.log('This checks local JSON-LD contracts, not Google Rich Results Test or Schema.org Validator.');

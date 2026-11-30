@@ -45,35 +45,37 @@ export default function PremiumLoader() {
       };
     }
 
-    const fillDuration = 1150;
-    const startTime = performance.now();
     let rafId = 0;
     let leaveTimer = 0;
     let hideTimer = 0;
-
-    const tick = (now) => {
-      const elapsed = now - startTime;
-      const t = Math.min(1, elapsed / fillDuration);
-      // Smooth ease-in-out cubic curve
-      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      setProgress(Math.round(eased * 100));
-
-      if (t < 1) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        leaveTimer = window.setTimeout(() => setPhase('leaving'), 140);
-        hideTimer = window.setTimeout(() => {
-          setPhase('hidden');
-          document.body.style.overflow = previousOverflow;
-          document.documentElement.dataset.loader = 'seen';
-          try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch {}
-        }, 960);
-      }
+    let cancelled = false;
+    const finish = () => {
+      if (cancelled) return;
+      setProgress(100);
+      leaveTimer = window.setTimeout(() => setPhase('leaving'), 90);
+      hideTimer = window.setTimeout(() => {
+        setPhase('hidden');
+        document.body.style.overflow = previousOverflow;
+        document.documentElement.dataset.loader = 'seen';
+        try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch {}
+      }, 910);
     };
-
-    rafId = requestAnimationFrame(tick);
+    const imageReady = new Promise((resolve) => {
+      const mark = document.querySelector(`img.${styles.crestMark}`);
+      if (!mark || mark.complete) { resolve(); return; }
+      mark.addEventListener('load', resolve, { once: true });
+      mark.addEventListener('error', resolve, { once: true });
+    });
+    const fontsReady = document.fonts?.ready?.catch(() => undefined) || Promise.resolve();
+    setProgress(14);
+    rafId = requestAnimationFrame(() => setProgress(42));
+    Promise.race([
+      Promise.all([imageReady, fontsReady]),
+      new Promise((resolve) => window.setTimeout(resolve, 2200)),
+    ]).then(finish);
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(rafId);
       window.clearTimeout(leaveTimer);
       window.clearTimeout(hideTimer);
@@ -123,7 +125,8 @@ export default function PremiumLoader() {
                   alt=""
                   width="120"
                   height="120"
-                  decoding="async"
+                  decoding="sync"
+                  fetchPriority="high"
                 />
               </div>
             </div>
@@ -140,7 +143,7 @@ export default function PremiumLoader() {
             <div className={styles.progressPanel} aria-hidden="true">
               <div className={styles.progressMeta}>
                 <span className={styles.statusLine}>{stageLabel}</span>
-                <span className={styles.percent}>{String(progress).padStart(2, '0')}%</span>
+                <span className={styles.percent}>{progress === 100 ? 'READY' : 'PREPARING'}</span>
               </div>
               <div className={styles.track}>
                 <div

@@ -96,6 +96,8 @@ export function Footer() {
             <Link href="/our-story">Our Story</Link>
             <Link href="/oranges">The Collections</Link>
             <Link href="/kinnow">Kinnow Guide</Link>
+            <Link href="/guides">Orchard Guides</Link>
+            <Link href="/delivery">Delivery Information</Link>
             <Link href="/our-story#founders">Our Founders</Link>
           </div>
         </div>

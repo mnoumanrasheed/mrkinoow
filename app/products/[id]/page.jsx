@@ -31,13 +31,15 @@ export default async function ProductPage({ params }) {
   const schema = siteUrl ? {
     '@context': 'https://schema.org', '@type': 'Product', '@id': absoluteUrl(`/products/${id}#product`),
     name: product.title, url: absoluteUrl(`/products/${id}`), description: product.description,
-    brand: { '@type': 'Brand', name: siteConfig.brand }, weight: { '@type': 'QuantitativeValue', value: 10, unitCode: 'KGM' },
+    brand: { '@type': 'Brand', name: siteConfig.brand }, image: [absoluteUrl(product.image)], sku: product.id,
+    weight: { '@type': 'QuantitativeValue', value: 10, unitCode: 'KGM' },
+    offers: { '@type': 'Offer', url: absoluteUrl(`/products/${id}`), priceCurrency: 'PKR', price: String(product.price), itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: siteConfig.brand } },
   } : null;
 
   return <CitrusShell>
     <JsonLd data={schema}/>
     <Breadcrumbs items={[["Home", '/'], ['Oranges', '/oranges'], [guideName, `/${details.guide}`], [product.title, `/products/${id}`]]}/>
-    <article className={styles.productEditorial}>
+    <article className={styles.productEditorial} data-analytics-product={product.id}>
       <section className={styles.productHero}>
         <figure className={styles.productVisual}>
           <span className={styles.productNumber} aria-hidden="true">{product.collectionNumber}</span>

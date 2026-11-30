@@ -19,7 +19,8 @@ export default function ScrollNarrative() {
     else {
       const section = narrativeRef.current;
       if (!section) return;
-      const range = Math.max(section.offsetHeight - window.innerHeight, 0);
+      const viewportHeight = section.querySelector('.narrative-sticky')?.getBoundingClientRect().height || window.visualViewport?.height || window.innerHeight;
+      const range = Math.max(section.offsetHeight - viewportHeight, 0);
       const target = section.getBoundingClientRect().top + window.scrollY + (range * index) / (scenes.length - 1);
       window.scrollTo({ top: target, behavior: 'smooth' });
     }
@@ -31,7 +32,8 @@ export default function ScrollNarrative() {
       frame = undefined;
       const section = narrativeRef.current;
       if (!section) return;
-      const range = Math.max(section.offsetHeight - window.innerHeight, 1);
+      const viewportHeight = section.querySelector('.narrative-sticky')?.getBoundingClientRect().height || window.visualViewport?.height || window.innerHeight;
+      const range = Math.max(section.offsetHeight - viewportHeight, 1);
       const travelled = window.scrollY - (section.getBoundingClientRect().top + window.scrollY);
       const progress = Math.min(1, Math.max(0, travelled / range));
       setProgress(previous => Math.abs(previous - progress) > 0.0005 ? progress : previous);
@@ -42,9 +44,13 @@ export default function ScrollNarrative() {
     updateChapter();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
+    window.visualViewport?.addEventListener('resize', onScroll);
+    window.addEventListener('orientationchange', onScroll);
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      window.visualViewport?.removeEventListener('resize', onScroll);
+      window.removeEventListener('orientationchange', onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
@@ -64,8 +70,8 @@ export default function ScrollNarrative() {
           style={{ '--chapter-opacity': opacity, '--chapter-shift': `${shift}%`, '--chapter-scale': scale }}
         >
           <div className="chapter-bg" style={{ backgroundImage: `linear-gradient(90deg,rgba(5,14,10,.94) 0%,rgba(5,14,10,.30) 64%,rgba(5,14,10,.18) 100%),url('${scene.image}')` }} />
-          <div className="chapter-art-wrap"><img className="chapter-art" src={scene.image} alt={current === index ? scene.alt : ''} /></div>
-          <div className="shell chapter-copy"><div className="eyebrow"><span className="small-index">{scene.number} / 04</span>{scene.small}</div><h2>{scene.title}</h2><div className="line-gold" /><p>{scene.text}</p>{index < scenes.length - 1 ? <button type="button" className="circle-link" onClick={() => goToChapter(index + 1)} aria-label={`Advance to chapter ${scenes[index + 1].number}: ${scenes[index + 1].small}`}><Icon name="arrow" size={25} /></button> : <button type="button" className="circle-link" onClick={() => goToChapter(scenes.length)} aria-label="Discover the collection"><Icon name="arrow" size={25} /></button>}</div>
+          <div className="chapter-art-wrap"><img className="chapter-art" src={scene.image} alt={current === index ? scene.alt : ''} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" fetchPriority={index === 0 ? 'high' : 'auto'} /></div>
+          <div className="shell chapter-copy"><div className="eyebrow"><span className="small-index">{scene.number} / 04</span>{scene.small}</div><h2>{scene.title}</h2><div className="line-gold" /><p>{scene.text}</p>{index < scenes.length - 1 ? <button type="button" className="circle-link" tabIndex={current === index ? 0 : -1} onClick={() => goToChapter(index + 1)} aria-label={`Advance to chapter ${scenes[index + 1].number}: ${scenes[index + 1].small}`}><Icon name="arrow" size={25} /></button> : <button type="button" className="circle-link" tabIndex={current === index ? 0 : -1} onClick={() => goToChapter(scenes.length)} aria-label="Discover the collection"><Icon name="arrow" size={25} /></button>}</div>
           <div className="chapter-caption">{scene.cap}</div>
         </article>;
       })}

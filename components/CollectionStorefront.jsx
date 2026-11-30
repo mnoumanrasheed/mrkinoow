@@ -36,7 +36,7 @@ export default function CollectionStorefront({ content }) {
               <em>One orchard.</em>
             </h1>
             <p className={styles.heroLead}>
-              Harvested on our own farm in Punjab and packed at a dedicated 10 KG net fruit weight. Choose your preferred kinnow size below.
+              Harvested on our own farm in Sargodha and packed at a dedicated 10 KG net fruit weight. Choose your preferred kinnow size below.
             </p>
             <div className={styles.heroActions}>
               <a href="#collection" className="btn btn-solid">
@@ -57,7 +57,7 @@ export default function CollectionStorefront({ content }) {
                 height="4000"
                 fetchPriority="high"
               />
-              <figcaption>Punjab Orchard &middot; Natural Peel</figcaption>
+              <figcaption>Sargodha Orchard &middot; Natural Peel</figcaption>
             </figure>
             <figure className={styles.heroSecondaryInset}>
               <img
