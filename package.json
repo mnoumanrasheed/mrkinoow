@@ -11,11 +11,12 @@
     "lint": "node scripts/check-assets.mjs",
     "check:seo": "node scripts/check-seo.mjs",
     "check:browser": "node scripts/check-browser.mjs",
-    "check:chatbot": "node scripts/check-chatbot.mjs"
+    "check:chatbot": "node scripts/check-chatbot.mjs",
+    "check:security": "node scripts/check-security.mjs"
   },
   "dependencies": {
-    "next": "15.3.8",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Icon from './Icons';
-import { formatPrice, generateWhatsAppOrderMessage, siteConfig } from '@/lib/siteConfig';
+import { formatPrice, generateWhatsAppOrderMessage, getWhatsAppOrderUrl, siteConfig } from '@/lib/siteConfig';
 import styles from './Collection.module.css';
 
 const summaries = {
@@ -18,7 +18,6 @@ const assurances = [
 ];
 
 export default function CollectionShowcase({ onAdd, showHeading = true, sectionId = 'collection' }) {
-  const phone = (siteConfig.whatsapp || '').replace(/\D/g, '');
   return (
     <section
       className={`collection-section ${styles.showcase}`}
@@ -46,7 +45,7 @@ export default function CollectionShowcase({ onAdd, showHeading = true, sectionI
         <div className={styles.products}>
           {siteConfig.products.map((product, i) => {
             const orderText = generateWhatsAppOrderMessage([{ ...product, qty: 1 }], product.price);
-            const whatsappUrl = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(orderText)}` : null;
+            const whatsappUrl = getWhatsAppOrderUrl(orderText);
             const isRoyal = i === 0;
 
             return (

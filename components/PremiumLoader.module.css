@@ -446,3 +446,7 @@
   .filmGrain,
   .routeBar { animation: none; }
 }
+
+@supports (height: 100dvh) {
+  .loader { min-height: 100dvh; }
+}

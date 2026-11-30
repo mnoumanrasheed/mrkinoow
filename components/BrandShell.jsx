@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Icon from './Icons';
-import { siteConfig } from '@/lib/siteConfig';
+import { getWhatsAppOrderUrl, siteConfig } from '@/lib/siteConfig';
 
 export function Header({ count = 0, onOpenCart = () => {}, story = false, catalog = false }) {
   const [scrolled, setScrolled] = useState(false);
@@ -17,7 +17,7 @@ export function Header({ count = 0, onOpenCart = () => {}, story = false, catalo
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
-  const phone = (siteConfig.whatsapp || '').replace(/\D/g, '');
+  const whatsappUrl = getWhatsAppOrderUrl();
   return <header id="top" className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
     <div className="announcement-bar" role="note" aria-label="Free delivery across Pakistan. Farm to doorstep. Ten kilogram net fruit per box. Packing video included.">
       <span className="sr-only">Free delivery across Pakistan. Farm to doorstep. 10 KG net fruit per box. Packing video included.</span>
@@ -43,8 +43,8 @@ export function Header({ count = 0, onOpenCart = () => {}, story = false, catalo
         <Link className={catalog ? 'nav-active' : ''} aria-current={catalog ? 'page' : undefined} href="/oranges" onClick={() => setMobileOpen(false)}>Collection</Link>
       </nav>
       <div className="nav-actions">
-        {phone && (
-          <a href={`https://wa.me/${phone}`} target="_blank" rel="noopener noreferrer" className="nav-whatsapp-btn" aria-label={`Contact Mr. Kinoow on WhatsApp at ${siteConfig.whatsappDisplay}`} title={`WhatsApp: ${siteConfig.whatsappDisplay}`}>
+        {whatsappUrl && (
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="nav-whatsapp-btn" aria-label={`Contact Mr. Kinoow on WhatsApp at ${siteConfig.whatsappDisplay}`} title={`WhatsApp: ${siteConfig.whatsappDisplay}`}>
             <Icon name="whatsapp" size={18}/><span className="nav-action-label">WhatsApp</span>
           </a>
         )}
@@ -57,7 +57,7 @@ export function Header({ count = 0, onOpenCart = () => {}, story = false, catalo
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const phone = (siteConfig.whatsapp || '').replace(/\D/g, '');
+  const whatsappUrl = getWhatsAppOrderUrl();
   return <footer className="footer">
     <div className="footer-aura" aria-hidden="true" />
     <span className="footer-watermark" aria-hidden="true">KINOOW</span>
@@ -116,7 +116,7 @@ export function Footer() {
           <span className="footer-col-title">Contact the orchard</span>
           <div className="footer-contact-list">
             <a href={`mailto:${siteConfig.email}`}><span className="footer-contact-icon"><Icon name="mail" size={16} /></span><span><small>Email</small><strong>{siteConfig.email}</strong></span></a>
-            {phone && <a href={`https://wa.me/${phone}`} target="_blank" rel="noopener noreferrer"><span className="footer-contact-icon"><Icon name="whatsapp" size={16} /></span><span><small>WhatsApp</small><strong>{siteConfig.whatsappDisplay}</strong></span></a>}
+            {whatsappUrl && <a href={whatsappUrl} target="_blank" rel="noopener noreferrer"><span className="footer-contact-icon"><Icon name="whatsapp" size={16} /></span><span><small>WhatsApp</small><strong>{siteConfig.whatsappDisplay}</strong></span></a>}
           </div>
         </div>
       </div>

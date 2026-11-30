@@ -20,7 +20,7 @@ export default function CitrusPage({ slug, content }) {
   return <CitrusShell>
     {isKinnow ? (
       <header className={styles.kinnowHero}>
-        <img className={styles.kinnowHeroImage} src="/images/orchard-sunset-premium.png" alt="Sunlit citrus orchard representing the Mr. Kinoow harvest" width="2048" height="768" fetchPriority="high" />
+        <img className={styles.kinnowHeroImage} src="/images/orchard-sunset-premium.webp" alt="Sunlit citrus orchard representing the Mr. Kinoow harvest" width="2037" height="772" fetchPriority="high" />
         <div className={styles.kinnowHeroShade} aria-hidden="true" />
         <div className={`shell ${styles.kinnowHeroInner}`}>
           <Breadcrumbs items={items}/>

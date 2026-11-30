@@ -6,14 +6,14 @@ import { Header, Footer } from './BrandShell';
 import CartDrawer from './CartDrawer';
 import CollectionShowcase from './CollectionShowcase';
 import Icon from './Icons';
-import { siteConfig, formatPrice } from '@/lib/siteConfig';
+import { siteConfig, formatPrice, getWhatsAppOrderUrl } from '@/lib/siteConfig';
 import { useStorefrontCart } from './useStorefrontCart';
 import styles from './Collection.module.css';
 
 export default function CollectionStorefront({ content }) {
   const cart = useStorefrontCart();
   const [activeTier, setActiveTier] = useState(0);
-  const phone = (siteConfig.whatsapp || '').replace(/\D/g, '');
+  const whatsappUrl = getWhatsAppOrderUrl();
 
   return <>
     <Header catalog count={cart.count} onOpenCart={() => cart.setDrawerOpen(true)} />
@@ -61,7 +61,7 @@ export default function CollectionStorefront({ content }) {
             </figure>
             <figure className={styles.heroSecondaryInset}>
               <img
-                src="/images/editorial/peel-reveal-premium.png"
+                src="/images/editorial/peel-reveal-premium.webp"
                 alt="Glossy peeled kinnow sections revealing orchard juiciness"
                 width="2106"
                 height="747"
@@ -224,9 +224,9 @@ export default function CollectionStorefront({ content }) {
             <p className={styles.notesIntroCopy}>
               Need help deciding or ordering multiple gift boxes? Message us directly on WhatsApp and our orchard team will share availability and packing video details.
             </p>
-            {phone && (
+            {whatsappUrl && (
               <a
-                href={`https://wa.me/${phone}`}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`btn btn-outline ${styles.notesWhatsappBtn}`}

@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import Icon from './Icons';
-import { siteConfig } from '@/lib/siteConfig';
+import { getWhatsAppOrderUrl, siteConfig } from '@/lib/siteConfig';
 import { generateConciergeResponse, getWelcomeMessage } from '@/lib/chatbot/responseEngine';
 import styles from './KinoowConcierge.module.css';
 
@@ -16,6 +16,24 @@ function initialMessages() {
 
 function MessageText({ text }) {
   return <>{String(text).replaceAll('*', '').split('\n').map((line, index) => <span className={styles.line} key={`${line}-${index}`}>{line}</span>)}</>;
+}
+
+function safeAction(action) {
+  const label = String(action?.label || '').trim().slice(0, 60);
+  const href = String(action?.href || '');
+  if (!label) return null;
+  if (action?.external) {
+    try {
+      const url = new URL(href);
+      const trustedPhone = String(siteConfig.whatsapp || '').replace(/\D/g, '');
+      return url.protocol === 'https:' && url.hostname === 'wa.me' && url.pathname === `/${trustedPhone}`
+        ? { label, href: url.toString(), external: true }
+        : null;
+    } catch { return null; }
+  }
+  const internal = href.match(/^\/(oranges|our-story(?:#founders)?|products\/([a-z0-9-]+))$/);
+  if (!internal || (internal[2] && !siteConfig.products.some(product => product.id === internal[2]))) return null;
+  return { label, href, external: false };
 }
 
 export default function KinoowConcierge() {
@@ -84,8 +102,8 @@ export default function KinoowConcierge() {
     <div className={styles.messages} aria-label="Conversation">
       {messages.map(message => <article className={`${styles.message} ${message.role === 'user' ? styles.user : styles.assistant}`} key={message.id}>
         <div className={styles.bubble}><MessageText text={message.text} /></div>
-        {message.actions?.length > 0 && <div className={styles.actions}>
-          {message.actions.map(action => action.external
+        {message.actions?.map(safeAction).filter(Boolean).length > 0 && <div className={styles.actions}>
+          {message.actions.map(safeAction).filter(Boolean).map(action => action.external
             ? <a key={action.label} href={action.href} target="_blank" rel="noopener noreferrer">{action.label}</a>
             : <Link key={action.label} href={action.href}>{action.label}</Link>)}
         </div>}
@@ -103,7 +121,7 @@ export default function KinoowConcierge() {
     </form>
     <footer className={styles.footer}>
       <span>Information only · Payments are not processed here</span>
-      <a href={siteConfig.whatsappDirectUrl} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={14} /> Human support</a>
+      <a href={getWhatsAppOrderUrl()} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={14} /> Human support</a>
     </footer>
   </section>;
 }

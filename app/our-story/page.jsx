@@ -6,7 +6,7 @@ import StoryJournalMotion from '@/components/StoryJournalMotion';
 import StoryReveal from '@/components/StoryReveal';
 import { portraitAttributes } from '@/lib/portraitAssets';
 import { pageMetadata } from '@/lib/seo.mjs';
-import { siteConfig } from '@/lib/siteConfig';
+import { getWhatsAppOrderUrl, siteConfig } from '@/lib/siteConfig';
 import styles from './StoryPage.module.css';
 
 export const metadata = pageMetadata({
@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 });
 
 export default function StoryPage() {
-  const phone = (siteConfig.whatsapp || '').replace(/\D/g, '');
+  const whatsappUrl = getWhatsAppOrderUrl();
 
   return <>
     <Header story />
@@ -256,7 +256,7 @@ export default function StoryPage() {
       {/* ── 5. ATMOSPHERIC HARVEST CLOSING ── */}
       <section className={styles.closing} aria-labelledby="closing-title">
         <img
-          src="/images/orchard-sunset-premium.png"
+          src="/images/orchard-sunset-premium.webp"
           alt="Golden evening light shining across sunlit citrus orchard trees"
           width="2037"
           height="772"
@@ -282,9 +282,9 @@ export default function StoryPage() {
               <Link href="/oranges" className="btn btn-solid">
                 Explore Collection <Icon name="arrow" size={14} />
               </Link>
-              {phone && (
+              {whatsappUrl && (
                 <a
-                  href={`https://wa.me/${phone}`}
+                  href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-outline"

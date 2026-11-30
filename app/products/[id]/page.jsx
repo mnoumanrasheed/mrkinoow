@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { siteConfig, generateWhatsAppOrderMessage } from '@/lib/siteConfig';
+import { siteConfig, generateWhatsAppOrderMessage, getWhatsAppOrderUrl } from '@/lib/siteConfig';
 import { productDetails } from '@/lib/seoContent';
 import { absoluteUrl, pageMetadata, siteUrl } from '@/lib/seo.mjs';
 import { CitrusShell, Breadcrumbs, RelatedCitrus } from '@/components/CitrusPage';
@@ -24,9 +24,8 @@ export default async function ProductPage({ params }) {
   const { id } = await params;
   const { product, details } = findProduct(id);
   const guideName = 'Kinnow';
-  const phone = (siteConfig.whatsapp || '').replace(/\D/g, '');
   const singleOrderText = generateWhatsAppOrderMessage([{ ...product, qty: 1 }], product.price);
-  const waProductUrl = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(singleOrderText)}` : null;
+  const waProductUrl = getWhatsAppOrderUrl(singleOrderText);
 
   const schema = siteUrl ? {
     '@context': 'https://schema.org', '@type': 'Product', '@id': absoluteUrl(`/products/${id}#product`),

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
-import { resolve, extname, sep } from 'node:path';
+import { basename, dirname, resolve, extname, sep } from 'node:path';
 import { seoRoutes } from '../lib/seoRoutes.js';
 
 const chromePath = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
@@ -18,6 +18,10 @@ const server = createServer((req, res) => {
   let file = resolve(root, `.${path === '/' ? '/index.html' : path}`);
   if (!file.startsWith(root + sep)) { res.writeHead(403); return res.end(); }
   if (!extname(file) && existsSync(`${file}.html`)) file += '.html';
+  if (!existsSync(file) && file.endsWith('.__PAGE__.txt')) {
+    const parts = basename(file).split('.');
+    if (parts.length >= 4) file = resolve(dirname(file), `${parts[0]}.${parts[1]}`, ...parts.slice(2, -2), `${parts.at(-2)}.${parts.at(-1)}`);
+  }
   if (!existsSync(file)) { res.writeHead(404); return res.end('Not found'); }
   try { res.writeHead(200, { 'Content-Type': mime[extname(file)] || 'application/octet-stream' }); res.end(readFileSync(file)); } catch { res.writeHead(404); res.end(); }
 });
@@ -49,22 +53,35 @@ try {
   pageSessionId = attachedTarget.sessionId;
   await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable');
   await send('Page.addScriptToEvaluateOnNewDocument', { source: `window.__seoMetrics={lcp:null,cls:0};try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__seoMetrics.lcp=e.startTime}).observe({type:'largest-contentful-paint',buffered:true});new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__seoMetrics.cls+=e.value}).observe({type:'layout-shift',buffered:true})}catch{}` });
-  const viewport = async (width, height = width < 768 ? 844 : 1000) => { await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }); await delay(100); };
+  const viewport = async (width, height = width < 768 ? 844 : 1000) => { await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width <= 760, screenOrientation: { type: width > height ? 'landscapePrimary' : 'portraitPrimary', angle: width > height ? 90 : 0 } }); await delay(100); };
   const navigate = async route => { await send('Page.navigate', { url: origin + route }); for (let i = 0; i < 100; i++) { await delay(100); if (await evaluate('document.readyState === "complete"')) break; } await evaluate('Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,5000))]).then(()=>true)'); await evaluate('document.documentElement.style.scrollBehavior="auto"'); await delay(250); };
   for (const route of seoRoutes) {
     await viewport(390); await navigate(route);
-    for (const width of [320,360,375,390,430,768,1024,1440,1920]) {
+    for (const width of [320,360,375,390,414,430,480,768,1024,1280,1440,1920,2560]) {
       await viewport(width);
       const state = await evaluate(`(()=>{const w=innerWidth; const selectors=${JSON.stringify(route === '/' ? ['.collection-section','.collection-product','.collection-meta','.footer'] : route === '/our-story' ? ['.story-page>section','.story-origin','.story-preparation','.story-founder','.footer'] : route === '/oranges' ? ['.collection-section','.collection-product','.collection-meta','.compare-grid','.footer'] : ['main h1','main h2','main p','main figure','main dl','.footer'])};const clipped=[...document.querySelectorAll(selectors.join(','))].filter(e=>{const r=e.getBoundingClientRect(),overflow=getComputedStyle(e).overflowX,containsUnclippedOverflow=e.scrollWidth>e.clientWidth+2&&!['hidden','clip'].includes(overflow);return r.width>0&&(r.right>w+1||r.left< -1||containsUnclippedOverflow)}).map(e=>({tag:e.tagName,cls:e.className,text:e.textContent.slice(0,50)}));return {width:w,documentWidth:document.documentElement.scrollWidth,clipped,brokenImages:[...document.images].filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.src)}})()`);
       report.viewports.push({ route, ...state });
       assert.equal(state.brokenImages.length, 0, `${route}: broken images`);
       assert(state.documentWidth <= width + 1, `${route} ${width}: document overflow ${state.documentWidth}px`);
       assert.equal(state.clipped.length, 0, `${route} ${width}: overflow ${JSON.stringify(state.clipped)}`);
+      if (route === '/oranges') {
+        const gallery = await evaluate(`(()=>{const container=document.querySelector('[class*="heroMoodGallery"]');const primary=document.querySelector('[class*="heroPrimaryPhoto"]');const secondary=document.querySelector('[class*="heroSecondaryInset"]');const a=primary.getBoundingClientRect();const b=secondary.getBoundingClientRect();const c=container.getBoundingClientRect();return {position:getComputedStyle(secondary).position,containerPosition:getComputedStyle(container).position,overlapWidth:Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left)),overlapHeight:Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)),secondaryWidth:b.width,containerWidth:c.width,contained:b.left>=c.left-1&&b.right<=c.right+1&&b.bottom<=c.bottom+1}})()`);
+        assert.equal(gallery.position, 'absolute', `${width}px secondary hero image must remain absolutely positioned`);
+        assert.equal(gallery.containerPosition, 'relative', `${width}px hero mood gallery must remain positioned`);
+        assert(gallery.overlapWidth > 20 && gallery.overlapHeight > 20, `${width}px hero images must overlap: ${JSON.stringify(gallery)}`);
+        assert(gallery.secondaryWidth < gallery.containerWidth * .9, `${width}px secondary image must remain an inset`);
+        assert(gallery.contained, `${width}px secondary image must stay inside the mood gallery`);
+      }
       if ((route === '/oranges' || route === '/our-story') && [390,1440].includes(width)) {
         const file = `${route.replaceAll('/', '_')}-${width}.png`;
         const screenshot = await send('Page.captureScreenshot', { format: 'png' }); writeFileSync(resolve(artifacts, file), Buffer.from(screenshot.data, 'base64')); report.screenshots.push(file);
       }
     }
+  }
+  for (const [width, height] of [[390,844],[844,390]]) {
+    await viewport(width, height); await navigate('/oranges');
+    assert((await evaluate('document.documentElement.scrollWidth')) <= width + 1, `${width}x${height} orientation overflow`);
+    assert.equal(await evaluate(`getComputedStyle(document.querySelector('[class*="heroSecondaryInset"]')).position`), 'absolute', `${width}x${height} overlap positioning`);
   }
   await viewport(390); await navigate('/');
   await evaluate('localStorage.removeItem("mrkinoow-bag")'); await navigate('/');
@@ -88,8 +105,9 @@ try {
   assert((await evaluate('document.querySelector(".order-bill").textContent')).includes('Rs. 499'));
   const waHref = await evaluate('document.querySelector(".whatsapp-checkout").getAttribute("href")');
   assert(waHref && waHref.includes('wa.me/923130468211'), 'WhatsApp order link must contain 923130468211');
-  assert(decodeURIComponent(waHref).includes('Test Customer'), 'WhatsApp bill must contain customer details');
-  assert(decodeURIComponent(waHref).includes('Advance Due Now: *Rs. 499 (fixed per order)*'), 'WhatsApp bill must contain the fixed per-order advance policy');
+  const waMessage = new URL(waHref).searchParams.get('text') || '';
+  assert(waMessage.includes('Test Customer'), 'WhatsApp bill must contain customer details');
+  assert(waMessage.includes('Advance Due Now: *Rs. 499 (fixed per order)*'), 'WhatsApp bill must contain the fixed per-order advance policy');
   await evaluate('document.querySelector(".cart-overlay").click()'); await delay(100);
   assert.equal(await evaluate('document.querySelector(".drawer-open") === null'), true);
   await evaluate('document.querySelector(".cart-button").click()'); await delay(100);
@@ -171,6 +189,7 @@ try {
     report.metrics.push({route,width,...await evaluate('window.__seoMetrics'), conditions:'local unthrottled Chrome headless, DPR 1; not field CWV or Lighthouse; no INP claim'});
   }
   assert.equal(report.runtimeErrors.length, 0, 'Browser runtime errors');
+  assert.equal(report.failedRequests.length, 0, `Failed browser requests: ${JSON.stringify(report.failedRequests)}`);
   report.checks.push('No uncaught JavaScript exceptions');
 } finally {
   writeFileSync(resolve(artifacts, 'browser-report.json'), JSON.stringify(report, null, 2));

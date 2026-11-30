@@ -3,10 +3,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Icon from './Icons';
 
 const scenes = [
-  { number: '01', small: 'THE ORIGIN', title: <>Rooted <i>in</i><br />Nature.</>, text: 'Where warmth, good soil and patience bring our favourite citrus to life.', image: '/images/farm/orchard-harvest-premium.png', alt: 'Kinnows growing in Mr. Kinoow’s Punjab orchard', className: 'orchard', cap: 'GROWN WITH THE SEASONS' },
-  { number: '02', small: 'THE FRUIT', title: <>Meet the<br /><i>Kinnow.</i></>, text: 'A bright burst of flavour. A moment worth slowing down for.', image: '/images/farm/kinnow-closeup-premium.png', alt: 'Fresh kinnow naturally growing among green leaves', className: 'peel', cap: 'NATURALLY FULL OF LIFE' },
-  { number: '03', small: 'THE SENSATION', title: <>A little<br /><i>Sunshine.</i></>, text: 'The colour. The fragrance. That first, unforgettable juicy bite.', image: '/images/farm/natural-kinnows-premium.png', alt: 'Natural kinnow texture in the orchard', className: 'splash', cap: 'TASTE THE MOMENT' },
-  { number: '04', small: 'THE PROMISE', title: <>Made to<br /><i>Delight.</i></>, text: 'Beautifully presented. Thoughtfully selected. Ready to be shared.', image: '/images/farm/kinnow-texture-premium.png', alt: 'Ripe kinnows nestled among orchard branches', className: 'harvest', cap: 'THE MR. KINOOW EXPERIENCE' },
+  { number: '01', small: 'THE ORIGIN', title: <>Rooted <i>in</i><br />Nature.</>, text: 'Where warmth, good soil and patience bring our favourite citrus to life.', image: '/images/farm/orchard-harvest-premium.webp', alt: 'Kinnows growing in Mr. Kinoow’s Punjab orchard', className: 'orchard', cap: 'GROWN WITH THE SEASONS' },
+  { number: '02', small: 'THE FRUIT', title: <>Meet the<br /><i>Kinnow.</i></>, text: 'A bright burst of flavour. A moment worth slowing down for.', image: '/images/farm/kinnow-closeup-premium.webp', alt: 'Fresh kinnow naturally growing among green leaves', className: 'peel', cap: 'NATURALLY FULL OF LIFE' },
+  { number: '03', small: 'THE SENSATION', title: <>A little<br /><i>Sunshine.</i></>, text: 'The colour. The fragrance. That first, unforgettable juicy bite.', image: '/images/farm/natural-kinnows-premium.webp', alt: 'Natural kinnow texture in the orchard', className: 'splash', cap: 'TASTE THE MOMENT' },
+  { number: '04', small: 'THE PROMISE', title: <>Made to<br /><i>Delight.</i></>, text: 'Beautifully presented. Thoughtfully selected. Ready to be shared.', image: '/images/farm/kinnow-texture-premium.webp', alt: 'Ripe kinnows nestled among orchard branches', className: 'harvest', cap: 'THE MR. KINOOW EXPERIENCE' },
 ];
 
 export default function ScrollNarrative() {

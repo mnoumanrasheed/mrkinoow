@@ -494,7 +494,7 @@
   inset: 0;
   background:
     radial-gradient(ellipse at 20% 50%, rgba(20, 56, 36, 0.36), transparent 60%),
-    url('/images/orchard-sunset-premium.png') center / cover no-repeat;
+    url('/images/orchard-sunset-premium.webp') center / cover no-repeat;
   opacity: 0.06;
   pointer-events: none;
 }

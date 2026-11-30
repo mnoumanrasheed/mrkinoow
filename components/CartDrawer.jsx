@@ -2,14 +2,25 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icons';
-import { siteConfig, formatPrice, generateWhatsAppOrderMessage } from '@/lib/siteConfig';
+import {
+  CUSTOMER_FIELD_LIMITS,
+  MAX_ORDER_QUANTITY,
+  formatPrice,
+  generateWhatsAppOrderMessage,
+  getWhatsAppOrderUrl,
+  normalizeCustomerDetails,
+  siteConfig,
+} from '@/lib/siteConfig';
 
 const emptyCustomer = { fullName: '', phone: '', city: '', address: '', notes: '' };
 
 function createOrderId() {
   const now = new Date();
   const date = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('');
-  return `MK-${date}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+  const bytes = new Uint8Array(3);
+  globalThis.crypto?.getRandomValues?.(bytes);
+  const suffix = Array.from(bytes, byte => byte.toString(36).padStart(2, '0')).join('').slice(0, 6).toUpperCase();
+  return `MK-${date}-${suffix || 'ORDER'}`;
 }
 
 export default function CartDrawer({ open, setOpen, cart, setCart }) {
@@ -27,8 +38,7 @@ export default function CartDrawer({ open, setOpen, cart, setCart }) {
   const remainingBalance = Math.max(0, total - advancePayment);
   const savings = entries.reduce((sum, item) => sum + Math.max(0, (item.compareAtPrice || item.price) - item.price) * item.qty, 0);
   const orderText = generateWhatsAppOrderMessage(entries, total, { customer, orderId: invoiceId });
-  const phone = (siteConfig.whatsapp || '').replace(/\D/g, '');
-  const whatsappUrl = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(orderText)}` : '';
+  const whatsappUrl = getWhatsAppOrderUrl(orderText);
 
   useEffect(() => {
     if (!open) return;
@@ -50,11 +60,22 @@ export default function CartDrawer({ open, setOpen, cart, setCart }) {
     if (!count && step !== 'bag') setStep('bag');
   }, [count, step]);
 
-  const setQty = (id, value) => setCart(previous => ({ ...previous, [id]: Math.min(99, Math.max(0, value)) }));
-  const updateCustomer = event => setCustomer(current => ({ ...current, [event.target.name]: event.target.value }));
+  const setQty = (id, value) => {
+    if (!siteConfig.products.some(product => product.id === id)) return;
+    const quantity = Number.isInteger(value) ? Math.min(MAX_ORDER_QUANTITY, Math.max(0, value)) : 0;
+    setCart(previous => ({ ...previous, [id]: quantity }));
+  };
+  const updateCustomer = event => {
+    const { name, value } = event.target;
+    if (!(name in CUSTOMER_FIELD_LIMITS)) return;
+    setCustomer(current => ({ ...current, [name]: value.slice(0, CUSTOMER_FIELD_LIMITS[name]) }));
+  };
 
   const createBill = event => {
     event.preventDefault();
+    const normalized = normalizeCustomerDetails(customer);
+    if (!normalized.fullName || normalized.phone.length < 7 || !normalized.city || !normalized.address) return;
+    setCustomer(normalized);
     setInvoiceId(createOrderId());
     setStep('bill');
   };
@@ -114,13 +135,13 @@ export default function CartDrawer({ open, setOpen, cart, setCart }) {
           </div>
         </> : step === 'details' ? <form className="checkout-form" id="checkout-details" onSubmit={createBill}>
           <p className="checkout-lead">Enter recipient details for your orchard dispatch slip.</p>
-          <label><span>Full Name</span><input name="fullName" value={customer.fullName} onChange={updateCustomer} autoComplete="name" placeholder="Recipient's full name" required /></label>
+          <label><span>Full Name</span><input name="fullName" value={customer.fullName} onChange={updateCustomer} autoComplete="name" placeholder="Recipient's full name" maxLength={CUSTOMER_FIELD_LIMITS.fullName} required /></label>
           <div className="checkout-fields-row">
-            <label><span>Phone Number</span><input name="phone" type="tel" value={customer.phone} onChange={updateCustomer} autoComplete="tel" inputMode="tel" placeholder="03XX XXXXXXX" minLength="7" required /></label>
-            <label><span>City</span><input name="city" value={customer.city} onChange={updateCustomer} autoComplete="address-level2" placeholder="e.g. Lahore" required /></label>
+            <label><span>Phone Number</span><input name="phone" type="tel" value={customer.phone} onChange={updateCustomer} autoComplete="tel" inputMode="tel" placeholder="03XX XXXXXXX" minLength="7" maxLength={CUSTOMER_FIELD_LIMITS.phone} pattern="[+0-9 ()-]{7,20}" required /></label>
+            <label><span>City</span><input name="city" value={customer.city} onChange={updateCustomer} autoComplete="address-level2" placeholder="e.g. Lahore" maxLength={CUSTOMER_FIELD_LIMITS.city} required /></label>
           </div>
-          <label><span>Delivery Address</span><textarea name="address" value={customer.address} onChange={updateCustomer} autoComplete="street-address" placeholder="House, street, area &amp; nearby landmark" rows="3" required /></label>
-          <label><span>Order Note <small>Optional</small></span><textarea name="notes" value={customer.notes} onChange={updateCustomer} placeholder="Gift note or delivery instruction" rows="2" /></label>
+          <label><span>Delivery Address</span><textarea name="address" value={customer.address} onChange={updateCustomer} autoComplete="street-address" placeholder="House, street, area &amp; nearby landmark" rows="3" maxLength={CUSTOMER_FIELD_LIMITS.address} required /></label>
+          <label><span>Order Note <small>Optional</small></span><textarea name="notes" value={customer.notes} onChange={updateCustomer} placeholder="Gift note or delivery instruction" rows="2" maxLength={CUSTOMER_FIELD_LIMITS.notes} /></label>
           <div className="checkout-privacy"><Icon name="check" size={13} /><span>Details are formatted into your private WhatsApp order — nothing is stored online.</span></div>
         </form> : <div className="order-bill">
           <div className="bill-head">
@@ -145,7 +166,7 @@ export default function CartDrawer({ open, setOpen, cart, setCart }) {
               <div><small>BALANCE ON DELIVERY</small><strong>{formatPrice(remainingBalance)}</strong></div>
             </div>
           </div>
-          <p className="bill-note">{siteConfig.checkout.confirmationPolicy}</p>
+          <p className="bill-note">{siteConfig.checkout.confirmationPolicy} This browser-generated summary is an unverified order request; the merchant must verify products, quantities, prices and payment.</p>
         </div>}
       </div>
 

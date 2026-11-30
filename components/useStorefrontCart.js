@@ -4,6 +4,13 @@ import { useEffect, useState } from 'react';
 import { productIdAliases, siteConfig } from '@/lib/siteConfig';
 
 const STORAGE_KEY = 'mrkinoow-bag';
+const MAX_QUANTITY = 99;
+const productIds = new Set(siteConfig.products.map(product => product.id));
+
+function validQuantity(value) {
+  const quantity = Number(value);
+  return Number.isInteger(quantity) ? Math.min(MAX_QUANTITY, Math.max(0, quantity)) : 0;
+}
 
 export function useStorefrontCart() {
   const [cart, setCart] = useState({});
@@ -19,9 +26,9 @@ export function useStorefrontCart() {
         for (const [savedId, savedQty] of Object.entries(saved)) {
           const id = productIdAliases[savedId] || savedId;
           const product = siteConfig.products.find((item) => item.id === id);
-          const qty = Number(savedQty);
-          if (product && Number.isInteger(qty) && qty > 0) {
-            sanitized[id] = Math.min((sanitized[id] || 0) + qty, 99);
+          const qty = validQuantity(savedQty);
+          if (product && qty > 0) {
+            sanitized[id] = Math.min((sanitized[id] || 0) + qty, MAX_QUANTITY);
           }
         }
         setCart(sanitized);
@@ -37,7 +44,8 @@ export function useStorefrontCart() {
 
   const count = Object.values(cart).reduce((total, qty) => total + qty, 0);
   const add = (id) => {
-    setCart((current) => ({ ...current, [id]: Math.min(99, (current[id] || 0) + 1) }));
+    if (!productIds.has(id)) return;
+    setCart((current) => ({ ...current, [id]: Math.min(MAX_QUANTITY, validQuantity(current[id]) + 1) }));
     setAnnouncement('Added to your selection');
     setDrawerOpen(true);
   };
