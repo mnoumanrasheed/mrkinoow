@@ -49,29 +49,37 @@ const STANDARDS = [
 
 export default function StoryCraftShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [previousIndex, setPreviousIndex] = useState(null);
   const current = STANDARDS[activeIndex];
+  const select = (index) => {
+    if (index === activeIndex) return;
+    setPreviousIndex(activeIndex);
+    setActiveIndex(index);
+  };
 
   return (
     <div className={styles.craftAtelier}>
       <div className={styles.craftStage}>
         <div className={styles.craftMediaFrame}>
-          <img
-            key={current.id}
-            src={current.image}
-            alt={current.alt}
-            width="1200"
-            height="1400"
-            loading="lazy"
-            decoding="async"
-            className={styles.craftImage}
-            style={{ objectPosition: current.objectPosition || 'center 45%' }}
-          />
+          {STANDARDS.map((item, index) => (
+            <img
+              key={item.id}
+              src={item.image}
+              alt={index === activeIndex ? item.alt : ''}
+              width="1200"
+              height="1400"
+              loading="lazy"
+              decoding="async"
+              className={`${styles.craftImage} ${index === activeIndex ? styles.craftImageActive : index === previousIndex ? styles.craftImagePrevious : ''}`}
+              style={{ objectPosition: item.objectPosition || 'center 45%' }}
+            />
+          ))}
           <div className={styles.craftImageOverlay} aria-hidden="true" />
           <div className={styles.craftMetaPill}>
             <span>{current.step} / 04</span>
             <span>{current.tag}</span>
           </div>
-          <p className={styles.craftImageCaption}>{current.caption}</p>
+          <p className={styles.craftImageCaption} key={current.id}>{current.caption}</p>
         </div>
       </div>
 
@@ -84,8 +92,8 @@ export default function StoryCraftShowcase() {
                 type="button"
                 className={styles.craftButton}
                 aria-expanded={isActive}
-                onClick={() => setActiveIndex(index)}
-                onMouseEnter={() => setActiveIndex(index)}
+                onClick={() => select(index)}
+                onMouseEnter={() => select(index)}
               >
                 <span className={styles.craftNum}>{item.step}</span>
                 <span className={styles.craftTextBlock}>
@@ -96,6 +104,8 @@ export default function StoryCraftShowcase() {
                   <span className={styles.craftDesc}>{item.text}</span>
                 </span>
               </button>
+              {/* The line fills up, then the next standard opens. */}
+              {isActive && <span className={styles.craftProgress} aria-hidden="true" onAnimationEnd={() => select((index + 1) % STANDARDS.length)} />}
             </li>
           );
         })}

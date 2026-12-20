@@ -17,6 +17,6 @@ export default async function Page({ params }) {
   const { citrus } = await params;
   const content = citrusPages[citrus];
   if (!content) notFound();
-  if (citrus === 'oranges') return <CollectionStorefront content={content}/>;
+  if (citrus === 'oranges') return <CollectionStorefront/>;
   return <CitrusPage slug={citrus} content={content}/>;
 }

@@ -6,8 +6,8 @@ import { formatPrice, generateWhatsAppOrderMessage, getWhatsAppOrderUrl, siteCon
 import styles from './Collection.module.css';
 
 const summaries = {
-  'premium-kinnow-10kg': 'Larger hand-selected orchard kinnows. 10 KG net fruit weight, free nationwide delivery.',
-  'orchard-select-10kg': 'Classic-size orchard kinnows from the same farm. 10 KG net fruit weight, free nationwide delivery.',
+  'premium-kinnow-10kg': 'Larger, hand-selected kinnows from our orchard.',
+  'orchard-select-10kg': 'Classic-size kinnows from the same farm, picked with the same care.',
 };
 
 const assurances = [
@@ -17,7 +17,25 @@ const assurances = [
   { icon: 'check', label: 'Packed in your view', note: 'Video shared on WhatsApp' },
 ];
 
-export default function CollectionShowcase({ onAdd, showHeading = true, sectionId = 'collection' }) {
+// Mouse only: tilts the card towards the pointer and moves its spotlight.
+function handleCardMove(event) {
+  if (event.pointerType !== 'mouse') return;
+  const card = event.currentTarget;
+  const rect = card.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width;
+  const y = (event.clientY - rect.top) / rect.height;
+  card.style.setProperty('--tilt-x', `${(0.5 - y) * 5}deg`);
+  card.style.setProperty('--tilt-y', `${(x - 0.5) * 6}deg`);
+  card.style.setProperty('--spot-x', `${x * 100}%`);
+  card.style.setProperty('--spot-y', `${y * 100}%`);
+}
+
+function handleCardLeave(event) {
+  event.currentTarget.style.removeProperty('--tilt-x');
+  event.currentTarget.style.removeProperty('--tilt-y');
+}
+
+export default function CollectionShowcase({ onAdd, showHeading = true, showAssurances = true, sectionId = 'collection' }) {
   return (
     <section
       className={`collection-section ${styles.showcase}`}
@@ -52,6 +70,8 @@ export default function CollectionShowcase({ onAdd, showHeading = true, sectionI
               <article
                 className={`collection-product ${styles.productCard} ${isRoyal ? styles.royal : styles.golden}`}
                 key={product.id}
+                onPointerMove={handleCardMove}
+                onPointerLeave={handleCardLeave}
               >
                 <div className={styles.cardTopBar}>
                   <span className={styles.cardCollectionIdx}>
@@ -66,6 +86,10 @@ export default function CollectionShowcase({ onAdd, showHeading = true, sectionI
                   aria-label={`View full details for ${product.title}`}
                 >
                   <div className={styles.stageAura} aria-hidden="true" />
+                  <span className={styles.stageHalo} aria-hidden="true" />
+                  {product.compareAtPrice > product.price && (
+                    <span className={styles.saveBadge}>Save {formatPrice(product.compareAtPrice - product.price)}</span>
+                  )}
                   <img
                     src={product.image}
                     alt={product.imageAlt || product.title}
@@ -131,26 +155,28 @@ export default function CollectionShowcase({ onAdd, showHeading = true, sectionI
           })}
         </div>
 
-        <div className={styles.assurances} aria-label="Collection assurances">
-          <span className={styles.assuranceGlow} aria-hidden="true" />
-          <span className={styles.assuranceVine} aria-hidden="true" />
-          {assurances.map((item, index) => (
-            <div
-              className={styles.assuranceItem}
-              key={item.label}
-              style={{ '--item-delay': `${index * -1.15}s` }}
-            >
-              <span className={styles.assuranceIcon} aria-hidden="true">
-                <Icon name={item.icon} size={17} />
-                <i />
-              </span>
-              <span className={styles.assuranceCopy}>
-                <strong>{item.label}</strong>
-                <small>{item.note}</small>
-              </span>
-            </div>
-          ))}
-        </div>
+        {showAssurances && (
+          <div className={`collection-assurances ${styles.assurances}`} aria-label="Collection assurances">
+            <span className={styles.assuranceGlow} aria-hidden="true" />
+            <span className={styles.assuranceVine} aria-hidden="true" />
+            {assurances.map((item, index) => (
+              <div
+                className={styles.assuranceItem}
+                key={item.label}
+                style={{ '--item-delay': `${index * -1.15}s` }}
+              >
+                <span className={styles.assuranceIcon} aria-hidden="true">
+                  <Icon name={item.icon} size={17} />
+                  <i />
+                </span>
+                <span className={styles.assuranceCopy}>
+                  <strong>{item.label}</strong>
+                  <small>{item.note}</small>
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

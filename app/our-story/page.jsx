@@ -119,6 +119,13 @@ export default function StoryPage() {
         <div className={styles.originBackdrop} aria-hidden="true" />
         <div className={`shell ${styles.originGrid}`}>
           <div className={styles.originVisuals}>
+            <svg className={styles.originSeal} viewBox="0 0 120 120" aria-hidden="true">
+              <defs><path id="origin-seal-ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" /></defs>
+              <circle cx="60" cy="60" r="58" />
+              <circle cx="60" cy="60" r="31" />
+              <text><textPath href="#origin-seal-ring" textLength="270">OUR OWN FARM · SARGODHA ·</textPath></text>
+              <text className={styles.originSealMark} x="60" y="68" textAnchor="middle">MK</text>
+            </svg>
             <figure className={styles.originPrimaryPhoto} data-story-parallax>
               <img
                 src="/images/farm/orchard-harvest.webp"

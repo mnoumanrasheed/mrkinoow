@@ -48,6 +48,8 @@ export default function PremiumLoader() {
     let rafId = 0;
     let leaveTimer = 0;
     let hideTimer = 0;
+    let holdTimer = 0;
+    let midTimer = 0;
     let cancelled = false;
     const finish = () => {
       if (cancelled) return;
@@ -71,14 +73,21 @@ export default function PremiumLoader() {
     rafId = requestAnimationFrame(() => setProgress(42));
     Promise.race([
       Promise.all([imageReady, fontsReady]),
-      new Promise((resolve) => window.setTimeout(resolve, 2200)),
-    ]).then(finish);
+      new Promise((resolve) => window.setTimeout(resolve, 900)),
+    ]).then(() => {
+      if (cancelled) return;
+      // Hold the brand moment for two more seconds before the curtains open.
+      midTimer = window.setTimeout(() => setProgress(78), 900);
+      holdTimer = window.setTimeout(finish, 2000);
+    });
 
     return () => {
       cancelled = true;
       cancelAnimationFrame(rafId);
       window.clearTimeout(leaveTimer);
       window.clearTimeout(hideTimer);
+      window.clearTimeout(holdTimer);
+      window.clearTimeout(midTimer);
       document.body.style.overflow = previousOverflow;
     };
   }, []);

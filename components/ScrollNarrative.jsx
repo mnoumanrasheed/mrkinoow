@@ -26,8 +26,38 @@ export default function ScrollNarrative() {
     }
   }, []);
 
+  // Entrance of this section as it scrolls up over the hero: --enter goes 0 to 1.
+  // Eased every frame so that stepped mouse-wheel scrolling still looks smooth.
+  useEffect(() => {
+    const section = narrativeRef.current;
+    if (!section || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frame;
+    let value;
+    const tick = () => {
+      frame = undefined;
+      const target = Math.min(1, Math.max(0, 1 - section.getBoundingClientRect().top / window.innerHeight));
+      value = value === undefined || Math.abs(target - value) < 0.002 ? target : value + (target - value) * 0.11;
+      section.style.setProperty('--enter', value.toFixed(4));
+      if (value !== target) frame = window.requestAnimationFrame(tick);
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(tick);
+    };
+    tick();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (frame) window.cancelAnimationFrame(frame);
+      section.style.removeProperty('--enter');
+    };
+  }, []);
+
   useEffect(() => {
     let frame;
+    let shown;
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const updateChapter = () => {
       frame = undefined;
       const section = narrativeRef.current;
@@ -35,8 +65,10 @@ export default function ScrollNarrative() {
       const viewportHeight = section.querySelector('.narrative-sticky')?.getBoundingClientRect().height || window.visualViewport?.height || window.innerHeight;
       const range = Math.max(section.offsetHeight - viewportHeight, 1);
       const travelled = window.scrollY - (section.getBoundingClientRect().top + window.scrollY);
-      const progress = Math.min(1, Math.max(0, travelled / range));
-      setProgress(previous => Math.abs(previous - progress) > 0.0005 ? progress : previous);
+      const target = Math.min(1, Math.max(0, travelled / range));
+      shown = !smooth || shown === undefined || Math.abs(target - shown) < 0.001 ? target : shown + (target - shown) * 0.14;
+      setProgress(shown);
+      if (shown !== target) frame = window.requestAnimationFrame(updateChapter);
     };
     const onScroll = () => {
       if (!frame) frame = window.requestAnimationFrame(updateChapter);
@@ -59,15 +91,14 @@ export default function ScrollNarrative() {
     <div className="narrative-sticky">
       <div className="chapter-guide" role="status" aria-live="polite"><span>THE JOURNEY</span><div className="guide-track"><i style={{ transform: `scaleX(${(current + 1) / scenes.length})` }} /></div><span>0{current + 1} / 04</span></div>
       {scenes.map((scene, index) => {
-        const distance = Math.abs(scenePosition - index);
-        const opacity = Math.max(0, 1 - distance);
-        const shift = Math.max(-1, Math.min(1, index - scenePosition)) * 1.8;
-        const scale = 1 + Math.min(distance, 1) * 0.018;
+        // Each chapter is a solid layer that slides over the one before it.
+        const wipe = Math.min(1, Math.max(0, scenePosition - index + 1));
+        const cover = index < scenes.length - 1 ? Math.min(1, Math.max(0, scenePosition - index)) : 0;
         return <article
           className={`chapter chapter-motion chapter-${scene.className} ${current === index ? 'active' : ''}`}
           key={scene.number}
           aria-hidden={current !== index}
-          style={{ '--chapter-opacity': opacity, '--chapter-shift': `${shift}%`, '--chapter-scale': scale }}
+          style={{ '--chapter-opacity': wipe > 0 && cover < 1 ? 1 : 0, '--chapter-shift': '0%', '--chapter-scale': 1, '--wipe': wipe, '--cover': cover, '--layer': index + 1 }}
         >
           <div className="chapter-bg" style={{ backgroundImage: `linear-gradient(90deg,rgba(5,14,10,.94) 0%,rgba(5,14,10,.30) 64%,rgba(5,14,10,.18) 100%),url('${scene.image}')` }} />
           <div className="chapter-art-wrap"><img className="chapter-art" src={scene.image} alt={current === index ? scene.alt : ''} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" fetchPriority={index === 0 ? 'high' : 'auto'} /></div>

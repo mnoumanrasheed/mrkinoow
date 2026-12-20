@@ -1,4 +1,5 @@
 'use client';
+import {useEffect} from 'react';
 import Link from 'next/link';
 import Icon from './Icons';
 import ScrollNarrative from './ScrollNarrative';
@@ -9,11 +10,20 @@ import {Header,Footer} from './BrandShell';
 import {siteConfig} from '@/lib/siteConfig';
 import {portraitAttributes} from '@/lib/portraitAssets';
 
+// Mouse only: the photograph drifts gently against the pointer.
+function handleHeroMove(event){
+  if(event.pointerType!=='mouse')return;
+  const rect=event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty('--hero-x',((event.clientX-rect.left)/rect.width-.5).toFixed(3));
+  event.currentTarget.style.setProperty('--hero-y',((event.clientY-rect.top)/rect.height-.5).toFixed(3));
+}
+
 function Hero(){
-  return <section className="hero" id="home">
+  return <section className="hero" id="home" onPointerMove={handleHeroMove}>
     <div className="hero-glow hero-glow-one"/><div className="hero-glow hero-glow-two"/>
     <img className="hero-background" src="/images/editorial/hero-home.webp" alt="" width="1672" height="941" fetchPriority="high" decoding="async"/>
     <div className="hero-sunbeam" aria-hidden="true"/>
+    <div className="hero-light-sweep" aria-hidden="true"/>
     <div className="hero-live-orbit" aria-hidden="true"><i/><b/></div>
     <div className="hero-live-shimmer" aria-hidden="true"/>
     <div className="hero-particles" aria-hidden="true">{Array.from({length:18},(_,i)=><span className="particle" key={i} style={{left:`${52+(i*7)%45}%`,top:`${12+(i*13)%67}%`,animationDelay:`${(i%9)*-.8}s`,animationDuration:`${5.5+(i%5)*.7}s`}}/>)}</div>
@@ -67,7 +77,30 @@ function Closing(){
  return <section className="closing-section"><div className="closing-photo"><img src="/images/editorial/citrus-splash.webp" alt="Citrus glowing in dramatic warm light" loading="lazy" decoding="async"/></div><div className="closing-shade"/><div className="shell closing-copy"><div className="closing-message"><span className="eyebrow">FROM OUR FARM TO YOUR DOORSTEP</span><h2>Bring home<br/><em>the harvest.</em></h2></div><div className="closing-action"><p className="closing-description">Selected on our own farm, thoughtfully packed, and delivered to your doorstep.</p><a href="#collection" className="btn btn-solid closing-button">Explore the collection <Icon name="arrow" size={18}/></a></div></div><div className="closing-watermark" aria-hidden="true">MR. KINOOW</div></section>
 }
 
+const revealSelector='.collection-section header>*,.collection-product,.collection-assurances,.craft-photo,.craft-content>*,.values-intro,.value-card,.story-teaser-layout>div:first-child>*,.founder-tile,.closing-message>*,.closing-action>*';
+
+// Fades each block up the first time it scrolls into view; siblings follow one another.
+function useScrollReveal(){
+  useEffect(()=>{
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(!entry.isIntersecting)return;
+      entry.target.dataset.reveal='in';
+      observer.unobserve(entry.target);
+    }),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    const elements=[...document.querySelectorAll(revealSelector)];
+    elements.forEach(element=>{
+      const order=[...element.parentElement.children].indexOf(element);
+      element.style.setProperty('--reveal-delay',`${Math.min(order,4)*110}ms`);
+      element.dataset.reveal='pending';
+      observer.observe(element);
+    });
+    return ()=>{observer.disconnect();elements.forEach(element=>delete element.dataset.reveal);};
+  },[]);
+}
+
 export default function HomeExperience(){
+  useScrollReveal();
   const cart=useStorefrontCart();
   return <><Header count={cart.count} onOpenCart={()=>cart.setDrawerOpen(true)}/><main><Hero/><div id="the-experience"><ScrollNarrative/></div><ArtSection/><section className="values-section"><div className="shell values-row"><div className="values-intro"><span className="eyebrow">A LITTLE EXTRA CARE</span><h2>Nature is<br/><em>our luxury.</em></h2></div>{featureList.map((feature,index)=><ValueCard feature={feature} index={index} key={feature.title}/>)}</div></section><CollectionShowcase onAdd={cart.add}/><StoryTeaser/><Closing/></main><Footer/><CartDrawer open={cart.drawerOpen} setOpen={cart.setDrawerOpen} cart={cart.cart} setCart={cart.setCart}/><div className="sr-only" aria-live="polite">{cart.announcement}</div></>;
 }

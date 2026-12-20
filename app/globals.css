@@ -704,3 +704,73 @@ html,body{max-width:100%;overflow-x:clip}
   .site-header{top:env(safe-area-inset-top,0)}
   .cart-content{overscroll-behavior:contain}
 }
+
+/* Phones keep the laptop composition: full-bleed photograph with the copy laid over it. */
+@media(max-width:760px){
+  .chapter.chapter-motion .chapter-art-wrap{inset:0}
+  .chapter.chapter-motion.chapter-orchard .chapter-art{object-position:30% center}
+  .chapter.chapter-motion.chapter-peel .chapter-art{object-position:22% center}
+  .chapter.chapter-motion.chapter-splash .chapter-art{object-position:25% center}
+  .chapter.chapter-motion.chapter-harvest .chapter-art{object-position:42% center}
+  .chapter.chapter-motion.active .chapter-art{animation:chapter-photo-drift 16s cubic-bezier(.45,0,.55,1) infinite}
+  .chapter.chapter-motion::after{background:linear-gradient(0deg,rgba(4,16,10,.97) 0%,rgba(4,16,10,.85) 28%,rgba(4,16,10,.35) 50%,transparent 68%)}
+}
+
+/* Home: second section rises out of the hero. --enter (0 to 1) comes from ScrollNarrative;
+   it defaults to 1, so without JS or with reduced motion nothing moves.
+   The individual translate/scale properties leave the chapter transforms untouched. */
+.narrative .narrative-sticky{--gap:calc(1 - var(--enter,1));clip-path:inset(calc(var(--gap) * 9%) calc(var(--gap) * 6%) 0 round calc(var(--gap) * 44px))}
+.narrative-sticky::before{content:'';position:absolute;z-index:6;top:calc(var(--gap) * 9%);left:18%;right:18%;height:1px;background:linear-gradient(90deg,transparent,#f0c371,transparent);opacity:min(1,calc(var(--gap) * 2.5));pointer-events:none}
+/* Journey chapters stack as solid layers: the next one slides up over the previous,
+   so two headlines are never blended through each other. --wipe and --cover come from React. */
+@media(prefers-reduced-motion:no-preference){
+  .narrative .chapter.chapter-motion{z-index:var(--layer);background:#05100b;transition:none;clip-path:inset(calc((1 - var(--wipe,1)) * 100%) 0 0 0);filter:brightness(calc(1 - var(--cover,0) * .55))}
+  .narrative .chapter.chapter-motion::before{content:'';position:absolute;z-index:6;left:0;right:0;top:calc((1 - var(--wipe,1)) * 100%);height:2px;background:linear-gradient(90deg,transparent,#f0c371 25%,#ff9e38 50%,#f0c371 75%,transparent);box-shadow:0 0 28px 6px rgba(242,154,49,.3);opacity:min(1,calc((1 - var(--wipe,1)) * 8));pointer-events:none}
+  .narrative .chapter.chapter-motion .chapter-art{animation:chapter-photo-drift 16s cubic-bezier(.45,0,.55,1) infinite}
+  .narrative .chapter-art-wrap{scale:calc(1 + var(--gap) * .2 + (1 - var(--wipe,1)) * .12);translate:0 calc((1 - var(--wipe,1)) * 16%)}
+  .narrative .chapter-copy{opacity:min(var(--enter,1) * 1.6 - .6,1 - var(--cover,0) * 2.6)}
+  .narrative .chapter.chapter-motion .chapter-copy>*{--lag:calc(var(--gap) + 1 - var(--wipe,1));animation:none!important;opacity:1!important;transform:none!important;filter:none!important;transition:none}
+  .narrative .chapter-copy>:nth-child(1){translate:0 calc(var(--lag) * 40px)}
+  .narrative .chapter-copy>:nth-child(2){translate:0 calc(var(--lag) * 90px)}
+  .narrative .chapter-copy>:nth-child(3){translate:0 calc(var(--lag) * 130px)}
+  .narrative .chapter-copy>:nth-child(4){translate:0 calc(var(--lag) * 170px)}
+  .narrative .chapter-copy>:nth-child(5){translate:0 calc(var(--lag) * 210px)}
+  .narrative .chapter-guide,.narrative .scene-indicator{z-index:10}
+}
+
+/* Home: one-time reveal for the sections below. */
+[data-reveal='pending']{opacity:0}
+[data-reveal='in']{animation:home-reveal 1.1s cubic-bezier(.16,1,.3,1) var(--reveal-delay,0ms) backwards}
+@keyframes home-reveal{from{opacity:0;translate:0 42px}to{opacity:1;translate:0 0}}
+
+/* Home hero motion. Same photograph and layout; only movement and light are added. */
+@media(prefers-reduced-motion:no-preference){
+  .hero .hero-background{animation:hero-open 2.6s cubic-bezier(.16,1,.3,1) both,hero-breathe 14s ease-in-out 2.6s infinite alternate;translate:calc(var(--hero-x,0) * -26px) calc(var(--hero-y,0) * -18px);transition:translate .8s cubic-bezier(.2,.8,.2,1)}
+  .hero-light-sweep{position:absolute;z-index:-1;top:-20%;bottom:-20%;left:0;width:28%;background:linear-gradient(90deg,transparent,rgba(255,214,140,.2),transparent);mix-blend-mode:screen;pointer-events:none;transform:translateX(-160%) skewX(-18deg);animation:hero-sweep 8s cubic-bezier(.45,0,.3,1) 1.6s infinite}
+  .hero .hero-title-main{animation:hero-wipe 1.4s cubic-bezier(.7,0,.2,1) .3s both}
+  .hero .hero-title-italic{width:fit-content;padding-right:.12em;background:linear-gradient(100deg,#f5e2bb 25%,#f4a63d 42%,#fff6dc 55%,#eac27a 75%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:hero-wipe 1.4s cubic-bezier(.7,0,.2,1) .7s both,hero-shimmer 6s ease-in-out 2s infinite alternate}
+  .hero .hero-description{animation:hero-up 1s cubic-bezier(.16,1,.3,1) 1.1s both}
+  .hero .hero-buttons{animation:hero-up 1s cubic-bezier(.16,1,.3,1) 1.3s both}
+  .hero .hero-buttons .btn-solid{position:relative;overflow:hidden;animation:hero-glow-pulse 3.2s ease-in-out 2.4s infinite}
+  .hero .hero-buttons .btn-solid::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:hero-button-shine 4.2s ease-in-out 2.4s infinite}
+  .hero .particle{scale:1.6;box-shadow:0 0 10px 2px rgba(255,190,90,.55)}
+}
+@keyframes hero-open{from{opacity:0;scale:1.22;filter:blur(10px) brightness(.55)}to{opacity:1;scale:1.04;filter:blur(0) brightness(1)}}
+@keyframes hero-breathe{from{scale:1.04}to{scale:1.11}}
+@keyframes hero-sweep{0%{transform:translateX(-160%) skewX(-18deg)}45%,100%{transform:translateX(520%) skewX(-18deg)}}
+@keyframes hero-wipe{from{opacity:0;clip-path:inset(-10% 100% -20% 0);translate:-24px 0}to{opacity:1;clip-path:inset(-10% 0 -20% 0);translate:0 0}}
+@keyframes hero-up{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+@keyframes hero-shimmer{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes hero-glow-pulse{0%,100%{box-shadow:0 10px 28px rgba(217,166,85,.22)}50%{box-shadow:0 14px 44px rgba(242,170,70,.55)}}
+@keyframes hero-button-shine{0%,55%{left:-60%}85%,100%{left:130%}}
+
+/* Top ribbon: seamless endless loop. Four repeats per half, so the duration is four times longer. */
+.announcement-track{animation-duration:112s;padding-inline:0}
+.announcement-group>span:first-child{color:#aab7ad;font-weight:600;letter-spacing:.09em}
+.announcement-group>.announcement-lead{color:#f4cd86;font-weight:700;letter-spacing:.18em}
+.announcement-lead strong{background:linear-gradient(100deg,#edc47d 30%,#fff3d0 50%,#edc47d 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ribbon-sheen 4s linear infinite}
+.announcement-group i{width:5px;height:5px;border-radius:1px;rotate:45deg}
+.announcement-bar:hover .announcement-track{animation-play-state:paused}
+@keyframes ribbon-sheen{from{background-position:100% 0}to{background-position:-150% 0}}
+@media(max-width:600px){.announcement-track{animation-duration:88s}}
+@media(prefers-reduced-motion:reduce){.announcement-track,.announcement-lead strong{animation:none}}

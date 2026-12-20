@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Fragment } from 'react';
 import Link from 'next/link';
 import Icon from './Icons';
 import { getWhatsAppOrderUrl, siteConfig } from '@/lib/siteConfig';
@@ -22,15 +22,18 @@ export function Header({ count = 0, onOpenCart = () => {}, story = false, catalo
     <div className="announcement-bar" role="note" aria-label="Free delivery across Pakistan. Farm to doorstep. Ten kilogram net fruit per box. Packing video included.">
       <span className="sr-only">Free delivery across Pakistan. Farm to doorstep. 10 KG net fruit per box. Packing video included.</span>
       <div className="announcement-track" aria-hidden="true">
+        {/* Two identical halves for a seamless loop. Each repeats the messages so it is wider than any screen. */}
         {[0, 1].map((group) => <div className="announcement-group" key={group}>
-          <span><Icon name="truck" size={13}/><strong>Free Delivery Across Pakistan</strong></span>
-          <i />
-          <span>Farm to Doorstep</span>
-          <i />
-          <span>10 KG Net Fruit per Box</span>
-          <i />
-          <span>Packing Video Included</span>
-          <i />
+          {[0, 1, 2, 3].map((copy) => <Fragment key={copy}>
+            <span className="announcement-lead"><Icon name="truck" size={13}/><strong>Free Delivery Across Pakistan</strong></span>
+            <i />
+            <span>Farm to Doorstep</span>
+            <i />
+            <span>10 KG Net Fruit per Box</span>
+            <i />
+            <span>Packing Video Included</span>
+            <i />
+          </Fragment>)}
         </div>)}
       </div>
     </div>
