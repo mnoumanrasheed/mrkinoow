@@ -774,3 +774,20 @@ html,body{max-width:100%;overflow-x:clip}
 @keyframes ribbon-sheen{from{background-position:100% 0}to{background-position:-150% 0}}
 @media(max-width:600px){.announcement-track{animation-duration:88s}}
 @media(prefers-reduced-motion:reduce){.announcement-track,.announcement-lead strong{animation:none}}
+
+/* "Our roots": tall photograph with the copy laid over its foot on small screens,
+   a whole watermark, and a heading that keeps its two lines. */
+.craft-section .fine-mark{bottom:14px;right:18px}
+@media(min-width:761px) and (max-width:1100px){
+  .craft-section .craft-content{padding-inline:36px}
+  .craft-section .craft-content h2{font-size:clamp(38px,4.5vw,50px)}
+}
+@media(max-width:760px){
+  .craft-section{height:auto;min-height:0}
+  .craft-section .craft-photo{aspect-ratio:4/5;min-height:0;max-height:84svh;width:100%}
+  .craft-section .craft-photo>span{left:24px;bottom:150px}
+  .craft-section .craft-content{z-index:2;margin-top:-128px;padding:44px 24px 88px;background:linear-gradient(180deg,transparent 0,rgba(10,27,19,.9) 96px,#0a1b13 160px)}
+  .craft-section .craft-content h2{font-size:clamp(34px,10vw,62px);line-height:1.06}
+  .craft-section .fine-mark{font-size:64px}
+  .craft-section + .values-section{padding-top:48px}
+}
