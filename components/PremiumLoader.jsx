@@ -5,11 +5,11 @@ import { usePathname } from 'next/navigation';
 import styles from './PremiumLoader.module.css';
 
 const STORAGE_KEY = 'mrkinoow-cinematic-loader-v2';
-const STATUS_STAGES = [
-  'Entering the orchard',
-  'Selecting seasonal harvest',
-  'Preparing 10 KG collections',
-];
+const MIN_MS = 1700;
+const STAGES = ['Entering the orchard', 'Selecting the harvest', 'Packing your 10 KG box'];
+const RING = 2 * Math.PI * 92;
+
+const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export default function PremiumLoader() {
   const pathname = usePathname();
@@ -19,75 +19,64 @@ export default function PremiumLoader() {
   const [routeKey, setRouteKey] = useState(0);
 
   useEffect(() => {
-    const alreadySeen = document.documentElement.dataset.loader === 'seen';
-    if (alreadySeen) {
+    if (document.documentElement.dataset.loader === 'seen') {
       setPhase('hidden');
-      return;
+      return undefined;
     }
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-
-    if (reducedMotion) {
-      setProgress(100);
-      const leaveTimer = window.setTimeout(() => setPhase('leaving'), 140);
-      const hideTimer = window.setTimeout(() => {
-        setPhase('hidden');
-        document.body.style.overflow = previousOverflow;
-        document.documentElement.dataset.loader = 'seen';
-        try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch {}
-      }, 280);
-      return () => {
-        window.clearTimeout(leaveTimer);
-        window.clearTimeout(hideTimer);
-        document.body.style.overflow = previousOverflow;
-      };
-    }
-
-    let rafId = 0;
+    let raf = 0;
     let leaveTimer = 0;
     let hideTimer = 0;
-    let holdTimer = 0;
-    let midTimer = 0;
     let cancelled = false;
-    const finish = () => {
-      if (cancelled) return;
-      setProgress(100);
-      leaveTimer = window.setTimeout(() => setPhase('leaving'), 90);
-      hideTimer = window.setTimeout(() => {
-        setPhase('hidden');
-        document.body.style.overflow = previousOverflow;
-        document.documentElement.dataset.loader = 'seen';
-        try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch {}
-      }, 910);
+
+    const done = () => {
+      setPhase('hidden');
+      document.body.style.overflow = previousOverflow;
+      document.documentElement.dataset.loader = 'seen';
+      try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch {}
     };
-    const imageReady = new Promise((resolve) => {
-      const mark = document.querySelector(`img.${styles.crestMark}`);
-      if (!mark || mark.complete) { resolve(); return; }
-      mark.addEventListener('load', resolve, { once: true });
-      mark.addEventListener('error', resolve, { once: true });
-    });
-    const fontsReady = document.fonts?.ready?.catch(() => undefined) || Promise.resolve();
-    setProgress(14);
-    rafId = requestAnimationFrame(() => setProgress(42));
-    Promise.race([
-      Promise.all([imageReady, fontsReady]),
-      new Promise((resolve) => window.setTimeout(resolve, 900)),
-    ]).then(() => {
-      if (cancelled) return;
-      // Hold the brand moment for two more seconds before the curtains open.
-      midTimer = window.setTimeout(() => setProgress(78), 900);
-      holdTimer = window.setTimeout(finish, 2000);
-    });
+
+    if (reduced) {
+      setProgress(100);
+      leaveTimer = window.setTimeout(() => setPhase('leaving'), 140);
+      hideTimer = window.setTimeout(done, 300);
+    } else {
+      const start = performance.now();
+      const assets = Promise.race([
+        Promise.all([
+          new Promise((resolve) => {
+            const mark = document.querySelector(`img.${styles.mark}`);
+            if (!mark || mark.complete) resolve();
+            else { mark.addEventListener('load', resolve, { once: true }); mark.addEventListener('error', resolve, { once: true }); }
+          }),
+          document.fonts?.ready?.catch(() => undefined) || Promise.resolve(),
+        ]),
+        new Promise((resolve) => window.setTimeout(resolve, 1200)),
+      ]);
+      let ready = false;
+      assets.then(() => { ready = true; });
+      const tick = (now) => {
+        if (cancelled) return;
+        const t = Math.min(1, (now - start) / MIN_MS);
+        // Never claim 100% before the logo and fonts are really loaded.
+        const value = Math.round(easeInOut(t) * (ready || t < 0.8 ? 100 : 92));
+        setProgress(value);
+        if (t < 1 || !ready) { raf = requestAnimationFrame(tick); return; }
+        setProgress(100);
+        leaveTimer = window.setTimeout(() => setPhase('leaving'), 250);
+        hideTimer = window.setTimeout(done, 250 + 1050);
+      };
+      raf = requestAnimationFrame(tick);
+    }
 
     return () => {
       cancelled = true;
-      cancelAnimationFrame(rafId);
+      cancelAnimationFrame(raf);
       window.clearTimeout(leaveTimer);
       window.clearTimeout(hideTimer);
-      window.clearTimeout(holdTimer);
-      window.clearTimeout(midTimer);
       document.body.style.overflow = previousOverflow;
     };
   }, []);
@@ -99,75 +88,48 @@ export default function PremiumLoader() {
     }
   }, [pathname]);
 
-  const stageLabel =
-    progress < 38 ? STATUS_STAGES[0] : progress < 76 ? STATUS_STAGES[1] : STATUS_STAGES[2];
+  const stage = progress < 34 ? STAGES[0] : progress < 72 ? STAGES[1] : STAGES[2];
 
   return (
     <>
       {routeKey > 0 && <div key={routeKey} className={styles.routeBar} aria-hidden="true" />}
       {phase !== 'hidden' && (
-        <div
-          className={`${styles.loader} ${phase === 'leaving' ? styles.leaving : ''}`}
-          role="status"
-          aria-label="Loading Mr. Kinoow storefront"
-        >
-          <div className={styles.curtainTop} aria-hidden="true" />
-          <div className={styles.curtainBottom} aria-hidden="true" />
-          <div className={styles.aura} aria-hidden="true" />
-          <div className={styles.filmGrain} aria-hidden="true" />
+        <div className={`${styles.loader} ${phase === 'leaving' ? styles.leaving : ''}`} role="status" aria-label="Loading Mr. Kinoow storefront">
+          <div className={`${styles.curtain} ${styles.curtainTop}`} aria-hidden="true" />
+          <div className={`${styles.curtain} ${styles.curtainBottom}`} aria-hidden="true" />
+          <div className={styles.content}>
+            <div className={styles.glow} aria-hidden="true" />
+            <span className={styles.corners} aria-hidden="true"><i /><i /><i /><i /></span>
+            <span className={styles.rings} aria-hidden="true"><i /><i /><i /></span>
+            <span className={styles.dust} aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ '--x': `${(i * 37) % 100}%`, '--d': `${(i % 7) * -1.1}s`, '--s': `${4.5 + (i % 5) * 0.8}s` }} />)}</span>
 
-          <div className={`${styles.cornerRow} ${styles.cornerTop}`} aria-hidden="true">
-            <span>Mr. Kinoow &middot; Sargodha</span>
-            <span>Direct Orchard Collection</span>
+            <div className={styles.topline} aria-hidden="true"><span>Mr. Kinoow &middot; Sargodha</span><span>Direct orchard collection</span></div>
+
+            <div className={styles.emblem} aria-hidden="true">
+              <svg viewBox="0 0 200 200" className={styles.ringSvg}>
+                <circle cx="100" cy="100" r="92" className={styles.ringTrack} />
+                <circle cx="100" cy="100" r="92" className={styles.ringFill} style={{ strokeDasharray: RING, strokeDashoffset: RING * (1 - progress / 100) }} />
+                <circle cx="100" cy="100" r="78" className={styles.ringThin} />
+              </svg>
+              <span className={styles.ticks} />
+              <span className={styles.spinner} />
+              <span className={styles.head} style={{ transform: `rotate(${progress * 3.6}deg)` }}><i /></span>
+              <img className={styles.mark} src="/images/brand/mr-kinoow-mark.webp" alt="" width="120" height="120" decoding="sync" fetchPriority="high" />
+            </div>
+
+            <div className={styles.wordmark} aria-hidden="true">
+              {'Mr. Kinoow'.split('').map((char, index) => (
+                <span key={index} className={`${styles.letter} ${index > 3 ? styles.gold : ''}`} style={{ animationDelay: `${0.2 + index * 0.045}s` }}>{char === ' ' ? '\u00A0' : char}</span>
+              ))}
+            </div>
+            <p className={styles.tagline} aria-hidden="true">From our farm to your doorstep</p>
+
+            <div className={styles.bottom} aria-hidden="true">
+              <div className={styles.counter}><b>{String(progress).padStart(3, '0')}</b><span>%</span></div>
+              <div className={styles.status}>{stage}</div>
+            </div>
+            <div className={styles.bar} aria-hidden="true"><i style={{ transform: `scaleX(${progress / 100})` }} /></div>
           </div>
-
-          <div className={styles.stage}>
-            <div className={styles.crestScene} aria-hidden="true">
-              <span className={`${styles.orbit} ${styles.orbitOuter}`} />
-              <span className={`${styles.orbit} ${styles.orbitInner}`} />
-              <span className={styles.crestAxis} />
-              <div className={styles.crestWrap}>
-                <span className={styles.crestRing} />
-                <img
-                  className={styles.crestMark}
-                  src="/images/brand/mr-kinoow-mark.webp"
-                  alt=""
-                  width="120"
-                  height="120"
-                  decoding="sync"
-                  fetchPriority="high"
-                />
-              </div>
-            </div>
-
-            <div className={styles.titleRule} aria-hidden="true">
-              <i />
-              <p className={styles.eyebrow}>From Our Farm to Your Doorstep</p>
-              <i />
-            </div>
-            <div className={styles.wordmark}>
-              Mr. <em>Kinoow</em>
-            </div>
-
-            <div className={styles.progressPanel} aria-hidden="true">
-              <div className={styles.progressMeta}>
-                <span className={styles.statusLine}>{stageLabel}</span>
-                <span className={styles.percent}>{progress === 100 ? 'READY' : 'PREPARING'}</span>
-              </div>
-              <div className={styles.track}>
-                <div
-                  className={styles.fill}
-                  style={{ transform: `scaleX(${Math.max(0.02, progress / 100)})` }}
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className={`${styles.cornerRow} ${styles.cornerBottom}`} aria-hidden="true">
-            <span>10 KG Net Fruit Boxes</span>
-            <span>Free Delivery &middot; Across Pakistan</span>
-          </div>
-
           <span className="sr-only">Loading</span>
         </div>
       )}

@@ -2,12 +2,12 @@ import './globals.css';
 import { DM_Sans, Playfair_Display } from 'next/font/google';
 import { absoluteUrl, siteUrl, indexable, shareOrigin, shareUrl } from '@/lib/seo.mjs';
 import PremiumLoader from '@/components/PremiumLoader';
-import KinoowConcierge from '@/components/KinoowConcierge';
+import LazyConcierge from '@/components/LazyConcierge';
 import Analytics, { AnalyticsMetadata } from '@/components/Analytics';
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
   variable: '--font-dm-sans',
 });
@@ -46,5 +46,5 @@ export const metadata = {
 export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#07140e' };
 
 export default function RootLayout({ children }) {
-  return <html lang="en-PK" className={`${dmSans.variable} ${playfairDisplay.variable}`} suppressHydrationWarning><head><script src="/loader-bootstrap.js"/><AnalyticsMetadata/></head><body><PremiumLoader/>{children}<KinoowConcierge/><Analytics/></body></html>;
+  return <html lang="en-PK" className={`${dmSans.variable} ${playfairDisplay.variable}`} suppressHydrationWarning><head><script src="/loader-bootstrap.js"/><AnalyticsMetadata/></head><body><PremiumLoader/>{children}<LazyConcierge/><Analytics/></body></html>;
 }

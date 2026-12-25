@@ -88,7 +88,7 @@ export default function CollectionShowcase({ onAdd, showHeading = true, showAssu
                   <div className={styles.stageAura} aria-hidden="true" />
                   <span className={styles.stageHalo} aria-hidden="true" />
                   {product.compareAtPrice > product.price && (
-                    <span className={styles.saveBadge}>Save {formatPrice(product.compareAtPrice - product.price)}</span>
+                    <span className={styles.saveBadge}>Save {formatPrice(Math.floor((product.compareAtPrice - product.price) / 100) * 100)}</span>
                   )}
                   <img
                     src={product.image}
@@ -101,53 +101,45 @@ export default function CollectionShowcase({ onAdd, showHeading = true, showAssu
                 </Link>
 
                 <div className={`collection-meta ${styles.productBody}`}>
-                  <div className={styles.productHeaderRow}>
-                    <h3>
-                      <Link href={`/products/${product.id}`}>{product.title}</Link>
-                    </h3>
-                    <div className={styles.productPrice} aria-label={`${formatPrice(product.price)} sale price per box, previously ${formatPrice(product.compareAtPrice)}`}>
-                      <del>{formatPrice(product.compareAtPrice)}</del>
-                      <strong>{formatPrice(product.price)}</strong>
-                      <span>SALE · PER 10 KG BOX</span>
-                    </div>
-                  </div>
-
+                  <h3 className={styles.buyTitle}>
+                    <Link href={`/products/${product.id}`}>{product.title}</Link>
+                  </h3>
                   <p className={styles.productDesc}>{summaries[product.id] || product.description}</p>
 
-                  <div className={styles.productMetaLine} aria-label="Box specifications">
-                    <span>Packaging excluded</span>
-                    <i aria-hidden="true" />
-                    <span>Zero wax or preservatives</span>
-                  </div>
+                  <p className={styles.perks}>
+                    <span>10 KG net fruit</span><i aria-hidden="true" />
+                    <span>Free delivery</span><i aria-hidden="true" />
+                    <span>No wax</span>
+                  </p>
 
-                  <div className={styles.productActions}>
+                  <div className={styles.buyRow}>
+                    <div className={styles.priceBlock} aria-label={`${formatPrice(product.price)} sale price per box, previously ${formatPrice(product.compareAtPrice)}`}>
+                      <del>{formatPrice(product.compareAtPrice)}</del>
+                      <strong>{formatPrice(product.price)}</strong>
+                      <span>Per 10 KG box</span>
+                    </div>
                     <button
                       type="button"
-                      className={`collection-add btn btn-solid ${styles.addBtn}`}
-                      onClick={() => onAdd(product.id)}
+                      className={`collection-add btn btn-solid ${styles.addBtn} ${styles.buyBtn}`}
+                      onClick={(event) => onAdd(product.id, event.currentTarget)}
                       aria-label={`Add ${product.weightLabel} to bag`}
                     >
                       <span>Add to Bag</span>
-                      <Icon name="plus" size={14} />
+                      <Icon name="plus" size={15} />
                     </button>
+                  </div>
 
-                    <Link className={`btn btn-outline ${styles.secondaryBtn}`} href={`/products/${product.id}`}>
-                      <span>Details</span>
-                      <Icon name="arrow" size={13} />
-                    </Link>
-
+                  <div className={styles.subActions}>
                     {whatsappUrl && (
-                      <a
-                        className={`btn btn-outline ${styles.secondaryBtn}`}
-                        href={whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Order ${product.title} directly on WhatsApp`}
-                      >
-                        <Icon name="whatsapp" size={13} />
-                        <span>WhatsApp</span>
+                      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label={`Order ${product.title} directly on WhatsApp`}>
+                        <Icon name="whatsapp" size={14} />
+                        <span>Order on WhatsApp</span>
                       </a>
                     )}
+                    <Link href={`/products/${product.id}`}>
+                      <span>View details</span>
+                      <Icon name="arrow" size={13} />
+                    </Link>
                   </div>
                 </div>
               </article>

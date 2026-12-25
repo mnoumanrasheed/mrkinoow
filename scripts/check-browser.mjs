@@ -131,30 +131,10 @@ try {
   assert.equal(await evaluate('document.querySelector(".mobile-menu").getAttribute("aria-expanded")'), 'false');
   for (const [width, height] of [[375,667],[390,844],[430,932],[768,1024]]) {
     await viewport(width, height); await navigate('/');
-    assert.equal(await evaluate('getComputedStyle(document.querySelector(".narrative-sticky")).position'), 'sticky', `${width}px sticky narrative`);
-    for (const progress of [0,.333333,.666667,1]) {
-      await evaluate(`(()=>{const n=document.querySelector('.narrative');window.scrollTo(0,n.getBoundingClientRect().top+scrollY+(n.offsetHeight-innerHeight)*${progress});window.dispatchEvent(new Event('scroll'))})()`); await delay(800);
-      const visible = await evaluate('[...document.querySelectorAll(".chapter")].map(e=>Number(getComputedStyle(e).opacity))');
-      assert.equal(visible.length, 4, `${width}px chapter count`);
-      if (visible[Math.round(progress*3)] <= .95) {
-        const metrics = await evaluate(`(()=>{const n=document.querySelector('.narrative');return {scrollY,innerHeight,scrollHeight:document.documentElement.scrollHeight,sectionTop:n.getBoundingClientRect().top+scrollY,sectionHeight:n.offsetHeight}})()`);
-        assert.fail(`${width}px chapter ${progress}: ${JSON.stringify({ visible, metrics })}`);
-      }
-    }
-    const animated = await evaluate('[...document.querySelectorAll(".chapter")].some(e=>getComputedStyle(e).transform!=="none")');
-    assert(animated, `${width}px chapter transition transform`);
-    await evaluate('(()=>{const n=document.querySelector(".narrative");window.scrollTo(0,n.getBoundingClientRect().top+scrollY);window.dispatchEvent(new Event("scroll"))})()'); await delay(800);
-    assert((await evaluate('[...document.querySelectorAll(".chapter")].map(e=>Number(getComputedStyle(e).opacity))'))[0] > .99, `${width}px reverse chapter 1`);
-  }
-  await viewport(1440);
-  for (const progress of [0,.333333,.666667,1]) {
-    await evaluate(`(()=>{const n=document.querySelector('.narrative');window.scrollTo(0,n.getBoundingClientRect().top+scrollY+(n.offsetHeight-innerHeight)*${progress});window.dispatchEvent(new Event('scroll'))})()`); await delay(800);
-    const visible = await evaluate('[...document.querySelectorAll(".chapter")].map(e=>Number(getComputedStyle(e).opacity))');
-    assert(visible[Math.round(progress*3)] > .95, `Desktop chapter ${progress}`);
+    assert.equal(await evaluate('document.querySelectorAll(".narrative-sticky").length'), 0, width+'px no scroll-jacked narrative');
+    assert.equal(await evaluate('document.querySelectorAll("section[aria-label=\\"The Mr. Kinoow experience\\"] article").length'), 4, width+'px journey panels');
   }
   await viewport(390,844); await navigate('/'); await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }); await delay(300);
-  assert(await evaluate('[...document.querySelectorAll(".chapter")].every(e=>getComputedStyle(e).transform==="none")'));
-  assert.equal(await evaluate('getComputedStyle(document.querySelector(".narrative-sticky")).position'), 'relative');
   await send('Emulation.setEmulatedMedia', { features: [] });
   for (const width of [320,390,1440,1920]) {
     await viewport(width); await navigate('/');

@@ -173,7 +173,7 @@ export default function CartDrawer({ open, setOpen, cart, setCart }) {
       {count > 0 && <div className="cart-bottom">
         {step === 'bag' && <>
           <div className="cart-summary-rows">
-            {savings > 0 && <div className="cart-saving-row"><span>Seasonal saving</span><strong>You save {formatPrice(savings)}</strong></div>}
+            {savings > 0 && <div className="cart-saving-row"><span>Seasonal saving</span><strong>You save {formatPrice(Math.floor(savings / 100) * 100)}</strong></div>}
             <div className="total-row"><span>Order total</span><strong>{formatPrice(total)}</strong></div>
             <div className="cart-advance-line"><span>Fixed order advance: <strong>{formatPrice(advancePayment)}</strong></span><span>Balance: {formatPrice(remainingBalance)}</span></div>
           </div>

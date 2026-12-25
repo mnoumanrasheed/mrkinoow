@@ -2,7 +2,7 @@
 import {useEffect} from 'react';
 import Link from 'next/link';
 import Icon from './Icons';
-import ScrollNarrative from './ScrollNarrative';
+import OrchardJourney from './OrchardJourney';
 import CartDrawer from './CartDrawer';
 import CollectionShowcase from './CollectionShowcase';
 import {useStorefrontCart} from './useStorefrontCart';
@@ -11,11 +11,30 @@ import {siteConfig} from '@/lib/siteConfig';
 import {portraitAttributes} from '@/lib/portraitAssets';
 
 // Mouse only: the photograph drifts gently against the pointer.
+let heroFrame=0;
 function handleHeroMove(event){
-  if(event.pointerType!=='mouse')return;
-  const rect=event.currentTarget.getBoundingClientRect();
-  event.currentTarget.style.setProperty('--hero-x',((event.clientX-rect.left)/rect.width-.5).toFixed(3));
-  event.currentTarget.style.setProperty('--hero-y',((event.clientY-rect.top)/rect.height-.5).toFixed(3));
+  if(event.pointerType!=='mouse'||heroFrame)return;
+  const el=event.currentTarget,x=event.clientX,y=event.clientY;
+  heroFrame=requestAnimationFrame(()=>{
+    heroFrame=0;
+    const rect=el.getBoundingClientRect();
+    el.style.setProperty('--hero-x',((x-rect.left)/rect.width-.5).toFixed(3));
+    el.style.setProperty('--hero-y',((y-rect.top)/rect.height-.5).toFixed(3));
+  });
+}
+
+// Sections that are off screen stop their looping animations, which keeps scrolling light.
+function usePauseOffscreen(){
+  useEffect(()=>{
+    if(!('IntersectionObserver' in window))return;
+    const sections=[...document.querySelectorAll('main > section, main > div > section')];
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting)entry.target.removeAttribute('data-offscreen');
+      else entry.target.setAttribute('data-offscreen','');
+    }),{rootMargin:'80px 0px'});
+    sections.forEach(section=>observer.observe(section));
+    return ()=>{observer.disconnect();sections.forEach(section=>section.removeAttribute('data-offscreen'));};
+  },[]);
 }
 
 function Hero(){
@@ -26,7 +45,7 @@ function Hero(){
     <div className="hero-light-sweep" aria-hidden="true"/>
     <div className="hero-live-orbit" aria-hidden="true"><i/><b/></div>
     <div className="hero-live-shimmer" aria-hidden="true"/>
-    <div className="hero-particles" aria-hidden="true">{Array.from({length:18},(_,i)=><span className="particle" key={i} style={{left:`${52+(i*7)%45}%`,top:`${12+(i*13)%67}%`,animationDelay:`${(i%9)*-.8}s`,animationDuration:`${5.5+(i%5)*.7}s`}}/>)}</div>
+    <div className="hero-particles" aria-hidden="true">{Array.from({length:9},(_,i)=><span className="particle" key={i} style={{left:`${52+(i*7)%45}%`,top:`${12+(i*13)%67}%`,animationDelay:`${(i%9)*-.8}s`,animationDuration:`${5.5+(i%5)*.7}s`}}/>)}</div>
     <div className="shell hero-inner"><div className="hero-content">
       <span className="eyebrow hero-eyebrow"><span className="eyebrow-stroke"/>FROM OUR ORCHARDS TO YOUR DOORSTEP</span>
       <h1><span className="hero-title-main">Mr. Kinoow</span><span className="hero-title-italic">A taste of sunshine.</span></h1>
@@ -65,10 +84,6 @@ function ValueCard({ feature, index }) {
   </article>;
 }
 
-function ArtSection(){
- return <section className="craft-section"><div className="craft-photo"><img src="/images/farm/kinnow-on-tree.webp" alt="Kinnow growing naturally on a tree at Mr. Kinoow's farm" width="1868" height="4000" loading="lazy" decoding="async"/><span>THE LAND THAT INSPIRES US</span></div><div className="craft-content"><span className="eyebrow">OUR ROOTS / 01</span><h2>Grown with care.<br/><em>Packed with purpose.</em></h2><p>Our Royal and Golden collections come from our own farm. Every box is selected and packed without artificial polishing or added preservatives.</p><Link href="/our-story" className="text-link">Read our story <Icon name="arrow" size={21}/></Link><div className="fine-mark">MK <small>EST. WITH PURPOSE</small></div></div></section>;
-}
-
 function StoryTeaser(){
  return <section className="story-teaser"><div className="shell story-teaser-layout"><div><span className="eyebrow">05 / THE PEOPLE</span><h2>Two minds.<br/><em>One vision.</em></h2><p>Every remarkable journey begins with people who believe in it. Meet the two founders shaping Mr. Kinoow from a simple idea into a meaningful experience.</p><Link className="btn btn-outline" href="/our-story#founders">Meet Founders</Link></div><div className="story-teaser-visual"><span className="story-ghost-text">OUR STORY</span><div className="founder-tiles">{siteConfig.founders.map((p,i)=><div className="founder-tile" key={i}><div className="founder-portrait">{p.image?<img src={p.image} alt={p.name} loading="lazy" decoding="async" {...portraitAttributes(p.image, "(max-width: 760px) 42vw, 24vw")}/>:<><span className="founder-monogram">{p.initials}</span><span className="founder-photo-label">PORTRAIT COMING SOON</span></>}</div><div className="founder-tile-caption"><span className="founder-tile-name">{p.name}</span><span className="founder-tile-role">{p.role}</span><a className="founder-tile-portfolio" href={p.portfolio} target="_blank" rel="noopener noreferrer">See Portfolio</a></div></div>)}</div></div></div></section>
 }
@@ -77,7 +92,7 @@ function Closing(){
  return <section className="closing-section"><div className="closing-photo"><img src="/images/editorial/citrus-splash.webp" alt="Citrus glowing in dramatic warm light" loading="lazy" decoding="async"/></div><div className="closing-shade"/><div className="shell closing-copy"><div className="closing-message"><span className="eyebrow">FROM OUR FARM TO YOUR DOORSTEP</span><h2>Bring home<br/><em>the harvest.</em></h2></div><div className="closing-action"><p className="closing-description">Selected on our own farm, thoughtfully packed, and delivered to your doorstep.</p><a href="#collection" className="btn btn-solid closing-button">Explore the collection <Icon name="arrow" size={18}/></a></div></div><div className="closing-watermark" aria-hidden="true">MR. KINOOW</div></section>
 }
 
-const revealSelector='.collection-section header>*,.collection-product,.collection-assurances,.craft-photo,.craft-content>*,.values-intro,.value-card,.story-teaser-layout>div:first-child>*,.founder-tile,.closing-message>*,.closing-action>*';
+const revealSelector='.collection-section header>*,.collection-product,.collection-assurances,.values-intro,.value-card,.story-teaser-layout>div:first-child>*,.founder-tile,.closing-message>*,.closing-action>*';
 
 // Fades each block up the first time it scrolls into view; siblings follow one another.
 function useScrollReveal(){
@@ -101,6 +116,7 @@ function useScrollReveal(){
 
 export default function HomeExperience(){
   useScrollReveal();
+  usePauseOffscreen();
   const cart=useStorefrontCart();
-  return <><Header count={cart.count} onOpenCart={()=>cart.setDrawerOpen(true)}/><main><Hero/><div id="the-experience"><ScrollNarrative/></div><ArtSection/><section className="values-section"><div className="shell values-row"><div className="values-intro"><span className="eyebrow">A LITTLE EXTRA CARE</span><h2>Nature is<br/><em>our luxury.</em></h2></div>{featureList.map((feature,index)=><ValueCard feature={feature} index={index} key={feature.title}/>)}</div></section><CollectionShowcase onAdd={cart.add}/><StoryTeaser/><Closing/></main><Footer/><CartDrawer open={cart.drawerOpen} setOpen={cart.setDrawerOpen} cart={cart.cart} setCart={cart.setCart}/><div className="sr-only" aria-live="polite">{cart.announcement}</div></>;
+  return <><Header count={cart.count} onOpenCart={()=>cart.setDrawerOpen(true)}/><main><Hero/><CollectionShowcase onAdd={cart.add}/><div id="the-experience"><OrchardJourney/></div><section className="values-section"><div className="shell values-row"><div className="values-intro"><span className="eyebrow">A LITTLE EXTRA CARE</span><h2>Nature is<br/><em>our luxury.</em></h2></div>{featureList.map((feature,index)=><ValueCard feature={feature} index={index} key={feature.title}/>)}</div></section><StoryTeaser/><Closing/></main><Footer/><CartDrawer open={cart.drawerOpen} setOpen={cart.setDrawerOpen} cart={cart.cart} setCart={cart.setCart}/><div className="sr-only" aria-live="polite">{cart.announcement}</div></>;
 }

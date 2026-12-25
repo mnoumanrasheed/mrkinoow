@@ -791,3 +791,68 @@ html,body{max-width:100%;overflow-x:clip}
   .craft-section .fine-mark{font-size:64px}
   .craft-section + .values-section{padding-top:48px}
 }
+
+/* Values: live premium finish. Cards stay aligned; light, borders and icons move instead. */
+@property --value-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
+.values-section{background:radial-gradient(ellipse at 60% 0%,rgba(221,184,118,.12),transparent 46%),radial-gradient(ellipse at 8% 100%,rgba(241,139,38,.08),transparent 50%),linear-gradient(150deg,#0b1d14,#06120b)}
+.values-section:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,226,160,.06) 50%,transparent 60%);background-size:260% 100%;animation:values-sweep 9s ease-in-out infinite}
+@keyframes values-sweep{0%{background-position:130% 0}100%{background-position:-130% 0}}
+.values-row{align-items:stretch}
+.values-intro h2 em{background:linear-gradient(100deg,#d9a85b 10%,#ffe9b8 40%,#e8b362 65%,#f7cf86 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em;animation:values-shimmer 6s ease-in-out infinite alternate}
+@keyframes values-shimmer{to{background-position:100% 0}}
+.value-card-inner{animation:none!important;display:flex;flex-direction:column}
+.value-card-inner:after{inset:0;border:1px solid transparent;border-radius:16px;background:conic-gradient(from var(--value-angle),transparent 0 62%,rgba(255,214,140,.0) 66%,#f3c577 84%,#ff9e38 92%,transparent 100%) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);opacity:.55;animation:value-ring 7s linear var(--card-delay) infinite}
+@keyframes value-ring{to{--value-angle:360deg}}
+.value-card:hover .value-card-inner:after{opacity:1}
+.value-card svg{padding:13px;box-sizing:content-box;margin:-13px 0 12px -13px;border-radius:50%;animation:value-icon-pulse 3.6s ease-in-out var(--card-delay) infinite}
+@keyframes value-icon-pulse{0%,100%{background:radial-gradient(circle,rgba(241,139,38,.0) 40%,transparent 70%)}50%{background:radial-gradient(circle,rgba(241,139,38,.22) 40%,transparent 72%)}}
+.value-card:hover svg{transform:translateZ(40px) scale(1.12) rotate(-6deg);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.value-card{transition:transform .25s ease}
+.value-card h3{font-size:15px;letter-spacing:.01em}
+.value-card p{font-size:12.5px}
+@media(prefers-reduced-motion:reduce){.values-section:after,.values-intro h2 em,.value-card-inner:after,.value-card svg{animation:none!important}}
+
+/* Cart drawer: premium finish */
+.cart-overlay{animation:cart-fade .5s ease both}
+@keyframes cart-fade{from{opacity:0}to{opacity:1}}
+.cart-drawer{transition:transform .75s cubic-bezier(.22,1,.36,1)!important;box-shadow:-50px 0 120px rgba(0,0,0,.7),inset 1px 0 0 rgba(255,232,180,.12)}
+.cart-drawer:before{content:'';position:absolute;z-index:2;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#f0c371 30%,#ff9e38 55%,#f0c371 80%,transparent);background-size:200% 100%;animation:cart-line 5s linear infinite;pointer-events:none}
+@keyframes cart-line{to{background-position:-200% 0}}
+.cart-drawer:after{content:'';position:absolute;z-index:0;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(241,139,38,.16),transparent 68%);pointer-events:none;animation:hero-glow-drift 14s ease-in-out infinite}
+.cart-drawer>*{position:relative;z-index:1}
+.cart-heading h2{font-weight:400;letter-spacing:-.03em;font-size:clamp(34px,3vw,42px)}
+.cart-heading h2 em{font-style:normal;font-size:.45em;vertical-align:super;color:#f0c371;letter-spacing:.05em}
+.cart-progress .active span{box-shadow:0 0 0 4px rgba(240,195,113,.16),0 0 18px rgba(240,195,113,.5);animation:cart-step 2.4s ease-in-out infinite}
+@keyframes cart-step{50%{box-shadow:0 0 0 7px rgba(240,195,113,.05),0 0 24px rgba(240,195,113,.65)}}
+.cart-item{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:14px 16px 14px 14px;margin-bottom:12px;border:1px solid rgba(240,195,113,.2)!important;border-radius:20px;background:linear-gradient(150deg,rgba(24,58,39,.7),rgba(6,19,12,.88));box-shadow:inset 0 1px 0 rgba(255,244,214,.08),0 18px 40px rgba(0,0,0,.28);transition:border-color .35s,transform .35s,box-shadow .35s}
+.cart-item:hover{border-color:rgba(240,195,113,.45)!important;transform:translateY(-2px)}
+.drawer-open .cart-item{animation:cart-item-in .8s cubic-bezier(.22,1,.36,1) .25s both}
+.drawer-open .cart-item:nth-child(2){animation-delay:.38s}
+@keyframes cart-item-in{from{opacity:0;transform:translateX(34px) scale(.97)}to{opacity:1;transform:none}}
+.cart-item-thumb{width:96px;height:84px;display:grid;place-items:center;border-radius:15px;border:1px solid rgba(240,195,113,.18);background:radial-gradient(circle at 50% 55%,rgba(241,139,38,.28),rgba(7,20,13,.9) 72%)}
+.cart-item-thumb img{width:84px;height:auto;max-height:72px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5));animation:box-float 5s ease-in-out infinite}
+@keyframes box-float{50%{transform:translateY(-3px)}}
+.cart-item-meta h3{font-weight:400;letter-spacing:-.01em;font-size:19px}
+.cart-item>strong{font-family:var(--font-serif);font-weight:400;font-size:22px;background:linear-gradient(180deg,#ffe9bd,#ddb876);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.stepper{display:inline-flex;align-items:center;gap:2px;margin-top:8px;padding:3px;border:1px solid rgba(240,195,113,.3);border-radius:999px;background:rgba(3,12,8,.55)}
+.stepper button{width:28px;height:28px;border-radius:50%;border:0;display:grid;place-items:center;background:transparent;color:#f0c371;transition:background .25s,transform .25s}
+.stepper button:hover{background:rgba(240,195,113,.16);transform:scale(1.1)}
+.stepper span{min-width:30px;text-align:center;font-weight:600}
+.cart-perks{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.cart-perks span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid rgba(240,195,113,.2);background:rgba(240,195,113,.06);font-size:12px;color:#e6dcc3}
+.cart-perks svg{color:#f0a64a}
+.cart-bottom{background:linear-gradient(180deg,rgba(3,12,8,.2),rgba(3,12,8,.85));backdrop-filter:blur(14px);border-top:1px solid rgba(240,195,113,.25)!important;box-shadow:0 -24px 50px rgba(0,0,0,.35)}
+.cart-saving-row strong{color:#9fd77f}
+.total-row strong{font-family:var(--font-serif);font-weight:400;font-size:38px;line-height:1;letter-spacing:-.02em;background:linear-gradient(180deg,#ffe9bd,#ddb876);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cart-bottom .checkout-btn{position:relative;overflow:hidden;border-radius:999px;min-height:56px;letter-spacing:.2em;box-shadow:0 14px 34px rgba(221,184,118,.25)}
+.cart-bottom .checkout-btn:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-130%);animation:cart-btn-shine 3.6s ease-in-out 1s infinite;pointer-events:none}
+@keyframes cart-btn-shine{55%,100%{transform:translateX(130%)}}
+.bill-badge,.bill-head strong{letter-spacing:.06em}
+@media(max-width:560px){.cart-item{grid-template-columns:auto 1fr;gap:12px}.cart-item>strong{grid-column:2;justify-self:end;margin-top:-6px}.cart-item-thumb{width:78px;height:72px}.cart-item-thumb img{width:68px}}
+@media(prefers-reduced-motion:reduce){.cart-drawer:before,.cart-drawer:after,.cart-item-thumb img,.cart-progress .active span,.cart-bottom .checkout-btn:after{animation:none!important}.drawer-open .cart-item{animation:none}}
+
+/* Performance: no animation work or painting for sections that are off screen. */
+[data-offscreen],[data-offscreen] *,[data-offscreen] *::before,[data-offscreen] *::after{animation-play-state:paused!important}
+.values-section,.story-teaser,.closing-section,.footer{content-visibility:auto;contain-intrinsic-size:auto 640px}
+.cart-drawer:not(.drawer-open):before,.cart-drawer:not(.drawer-open):after,.cart-drawer:not(.drawer-open) *{animation:none!important}
+.value-card,.collection-product{contain:layout style}
