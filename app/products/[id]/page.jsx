@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { siteConfig, generateWhatsAppOrderMessage, getWhatsAppOrderUrl } from '@/lib/siteConfig';
-import { productDetails } from '@/lib/seoContent';
+import { productDetails, productAnswers } from '@/lib/seoContent';
+import AnswerSections from '@/components/AnswerSections';
 import { absoluteUrl, pageMetadata, siteUrl } from '@/lib/seo.mjs';
 import { CitrusShell, Breadcrumbs, RelatedCitrus } from '@/components/CitrusPage';
 import JsonLd from '@/components/JsonLd';
@@ -23,27 +24,26 @@ export async function generateMetadata({ params }) {
 export default async function ProductPage({ params }) {
   const { id } = await params;
   const { product, details } = findProduct(id);
-  const guideName = 'Kinnow';
   const singleOrderText = generateWhatsAppOrderMessage([{ ...product, qty: 1 }], product.price);
   const waProductUrl = getWhatsAppOrderUrl(singleOrderText);
 
   const schema = siteUrl ? {
     '@context': 'https://schema.org', '@type': 'Product', '@id': absoluteUrl(`/products/${id}#product`),
     name: product.title, url: absoluteUrl(`/products/${id}`), description: product.description,
-    brand: { '@type': 'Brand', name: siteConfig.brand }, image: [absoluteUrl(product.image)], sku: product.id,
+    brand: { '@type': 'Brand', name: siteConfig.brand }, image: [absoluteUrl(product.image)], sku: product.id, category: 'Fresh kinnow (mandarin)', countryOfOrigin: { '@type': 'Country', name: 'Pakistan' },
     weight: { '@type': 'QuantitativeValue', value: 10, unitCode: 'KGM' },
-    offers: { '@type': 'Offer', url: absoluteUrl(`/products/${id}`), priceCurrency: 'PKR', price: String(product.price), itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: siteConfig.brand } },
+    offers: { '@type': 'Offer', url: absoluteUrl(`/products/${id}`), priceCurrency: 'PKR', price: String(product.price), itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: siteConfig.brand, url: absoluteUrl('/') }, shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'PKR' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'PK' } } },
   } : null;
 
   return <CitrusShell>
     <JsonLd data={schema}/>
-    <Breadcrumbs items={[["Home", '/'], ['Oranges', '/oranges'], [guideName, `/${details.guide}`], [product.title, `/products/${id}`]]}/>
+    <Breadcrumbs items={[['Home', '/'], ['Collection', '/oranges'], [product.title, `/products/${id}`]]}/>
     <article className={styles.productEditorial} data-analytics-product={product.id}>
       <section className={styles.productHero}>
         <figure className={styles.productVisual}>
           <span className={styles.productNumber} aria-hidden="true">{product.collectionNumber}</span>
           <span className={styles.productVisualLabel}>MR. KINOOW / ORCHARD KINNOW</span>
-          <img src={product.image} alt={`Illustration of Mr. Kinoow citrus box for ${product.title}`} width="700" height="530" decoding="async" fetchPriority="high"/>
+          <img src={product.image} alt={`Illustration of the ${product.title} 10 KG kinnow box`} width="700" height="530" decoding="async" fetchPriority="high"/>
           <figcaption>{details.imageNote}</figcaption>
         </figure>
         <div className={styles.productSummary}>
@@ -92,9 +92,10 @@ export default async function ProductPage({ params }) {
           <li><span>02</span>Share your name, city, full delivery address and contact number.</li>
           <li><span>03</span>Pay the compulsory Rs. {siteConfig.checkout.advancePayment.toLocaleString('en-PK')} advance before confirmation and dispatch.</li>
         </ol>
-        <Link className={styles.guideLink} href={`/${details.guide}`}>Read the {guideName.toLowerCase()} guide <Icon name="arrow" size={14}/></Link>
+        <Link className={styles.guideLink} href={`/${details.guide}`}>Compare Royal and Golden kinnow <Icon name="arrow" size={14}/></Link>
       </section>
     </article>
+    <AnswerSections id="product-answers" nested {...productAnswers(id)}/>
     <RelatedCitrus current={details.guide}/>
   </CitrusShell>;
 }

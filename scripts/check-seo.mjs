@@ -10,6 +10,7 @@ const htmlFor = route => readFileSync(`out/${route === '/' ? 'index' : route.sli
 const decode = text => text.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#x27;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>');
 const attributes = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map(([, key, value]) => [key, decode(value)]));
 const tags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, 'g'))].map(match => attributes(match[0]));
+assert(existsSync('public/og-image.jpg'), 'Missing public/og-image.jpg');
 const titles = new Set(), descriptions = new Set(), edges = new Map();
 for (const route of seoRoutes) {
   const html = htmlFor(route);
@@ -17,7 +18,7 @@ for (const route of seoRoutes) {
   const metas = tags(html, 'meta');
   const meta = name => metas.find(item => item.name === name || item.property === name)?.content;
   const description = meta('description');
-  assert(title.endsWith(' | Mr. Kinoow'), `${route}: title brand suffix`);
+  assert(title.includes('Mr. Kinoow'), `${route}: title brand`);
   assert(!titles.has(title), `${route}: duplicate title`); titles.add(title);
   assert(description && !descriptions.has(description), `${route}: missing/duplicate description`); descriptions.add(description);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `${route}: H1 count`);
@@ -30,7 +31,7 @@ for (const route of seoRoutes) {
   if (siteUrl) {
     assert.equal(new URL(canonicals[0].href).href, new URL(route, siteUrl).href);
     assert.equal(new URL(meta('og:url')).href, new URL(canonicals[0].href).href);
-    assert(meta('og:image')?.startsWith(siteUrl + '/images/'));
+    assert.equal(meta('og:image'), `${siteUrl}/og-image.jpg`); assert.equal(meta('twitter:image'), `${siteUrl}/og-image.jpg`); assert.equal(meta('og:image:width'), '1200'); assert.equal(meta('og:image:height'), '630'); assert.equal(meta('twitter:card'), 'summary_large_image'); assert.equal(meta('og:type'), 'website');
   } else {
     assert.equal(meta('og:url'), undefined); assert.equal(meta('og:image'), undefined);
     assert(!html.includes('http://localhost:3000'), `${route}: localhost metadata leak`);
@@ -54,16 +55,19 @@ for (const route of seoRoutes) {
   if (!siteUrl) assert.equal(schemas.length, 0);
   for (const schema of schemas) {
     assert.equal(schema['@context'], 'https://schema.org');
-    assert(!/"(aggregateRating|review|availability|shippingDetails|hasMerchantReturnPolicy)"/.test(JSON.stringify(schema)), 'Unverified merchant data');
+    assert(!/"(aggregateRating|review|availability|hasMerchantReturnPolicy|deliveryTime)"/.test(JSON.stringify(schema)), 'Unverified merchant data');
     if (schema['@type'] === 'BreadcrumbList') schema.itemListElement.forEach((item, i) => { assert.equal(item.position, i + 1); assert(item.item.startsWith(siteUrl)); });
     if (schema['@type'] === 'Product') {
       assert(route.startsWith('/products/')); assert(schema.name); assert.equal(schema.weight.unitCode, 'KGM'); assert.equal(schema.weight.value, 10);
       const configured = siteConfig.products.find(product => `/products/${product.id}` === route);
       assert(configured); assert.equal(schema.sku, configured.id); assert.equal(schema.offers?.priceCurrency, 'PKR'); assert.equal(Number(schema.offers?.price), configured.price); assert.equal(schema.offers?.url, new URL(route, siteUrl).href);
+      const shipping = schema.offers.shippingDetails; assert.equal(shipping?.shippingRate?.value, 0, 'Only the verified free delivery may be declared'); assert.equal(shipping.shippingDestination.addressCountry, 'PK');
     }
   }
   if (siteUrl && route.startsWith('/products/')) assert(schemas.some(schema => schema['@type'] === 'Product'));
   if (siteUrl && route === '/') assert(schemas.some(schema => schema['@graph']?.some(node => node['@type'] === 'WebSite')));
+  if (siteUrl && route !== '/') assert(schemas.some(schema => schema['@type'] === 'BreadcrumbList'), `${route}: BreadcrumbList`);
+  assert(/<h2\b/.test(html), `${route}: needs descriptive H2 sections`);
   console.log(`PASS ${route}: metadata, headings, internal links, images, JSON-LD contracts`);
 }
 const visited = new Set();

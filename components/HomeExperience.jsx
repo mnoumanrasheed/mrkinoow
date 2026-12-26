@@ -5,10 +5,12 @@ import Icon from './Icons';
 import OrchardJourney from './OrchardJourney';
 import CartDrawer from './CartDrawer';
 import CollectionShowcase from './CollectionShowcase';
+import AnswerSections from './AnswerSections';
 import {useStorefrontCart} from './useStorefrontCart';
 import {Header,Footer} from './BrandShell';
 import {siteConfig} from '@/lib/siteConfig';
 import {portraitAttributes} from '@/lib/portraitAssets';
+import {homeAnswers} from '@/lib/seoContent';
 
 // Mouse only: the photograph drifts gently against the pointer.
 let heroFrame=0;
@@ -49,7 +51,7 @@ function Hero(){
     <div className="shell hero-inner"><div className="hero-content">
       <span className="eyebrow hero-eyebrow"><span className="eyebrow-stroke"/>FROM OUR ORCHARDS TO YOUR DOORSTEP</span>
       <h1><span className="hero-title-main">Mr. Kinoow</span><span className="hero-title-italic">A taste of sunshine.</span></h1>
-      <p className="hero-description">Nature&apos;s most vibrant gift, beautifully brought to you.</p>
+      <p className="hero-description">Farm-fresh Royal and Golden kinnow from Sargodha, delivered free across Pakistan.</p>
       <div className="hero-buttons"><a className="btn btn-solid" href="#collection">Explore Collection <Icon name="arrow" size={20}/></a><Link className="btn btn-outline" href="/our-story">Our Story <Icon name="arrow" size={20}/></Link></div>
     </div></div>
     <a className="hero-scroll" href="#the-experience"><span className="scroll-circle"><Icon name="arrowDown" size={17}/></span><span>SCROLL TO EXPERIENCE</span><i/></a>
@@ -118,5 +120,5 @@ export default function HomeExperience(){
   useScrollReveal();
   usePauseOffscreen();
   const cart=useStorefrontCart();
-  return <><Header count={cart.count} onOpenCart={()=>cart.setDrawerOpen(true)}/><main><Hero/><CollectionShowcase onAdd={cart.add}/><div id="the-experience"><OrchardJourney/></div><section className="values-section"><div className="shell values-row"><div className="values-intro"><span className="eyebrow">A LITTLE EXTRA CARE</span><h2>Nature is<br/><em>our luxury.</em></h2></div>{featureList.map((feature,index)=><ValueCard feature={feature} index={index} key={feature.title}/>)}</div></section><StoryTeaser/><Closing/></main><Footer/><CartDrawer open={cart.drawerOpen} setOpen={cart.setDrawerOpen} cart={cart.cart} setCart={cart.setCart}/><div className="sr-only" aria-live="polite">{cart.announcement}</div></>;
+  return <><Header count={cart.count} onOpenCart={()=>cart.setDrawerOpen(true)}/><main><Hero/><CollectionShowcase onAdd={cart.add}/><div id="the-experience"><OrchardJourney/></div><section className="values-section"><div className="shell values-row"><div className="values-intro"><span className="eyebrow">A LITTLE EXTRA CARE</span><h2>Nature is<br/><em>our luxury.</em></h2></div>{featureList.map((feature,index)=><ValueCard feature={feature} index={index} key={feature.title}/>)}</div></section><AnswerSections id="quick-answers" {...homeAnswers}/><StoryTeaser/><Closing/></main><Footer/><CartDrawer open={cart.drawerOpen} setOpen={cart.setDrawerOpen} cart={cart.cart} setCart={cart.setCart}/><div className="sr-only" aria-live="polite">{cart.announcement}</div></>;
 }

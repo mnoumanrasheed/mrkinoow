@@ -5,6 +5,8 @@ import { Header, Footer } from './BrandShell';
 import CartDrawer from './CartDrawer';
 import CollectionShowcase from './CollectionShowcase';
 import Icon from './Icons';
+import AnswerSections from './AnswerSections';
+import { collectionAnswers } from '@/lib/seoContent';
 import { formatPrice, getWhatsAppOrderUrl, ORDER_ADVANCE_PAYMENT } from '@/lib/siteConfig';
 import { useStorefrontCart } from './useStorefrontCart';
 import styles from './Collection.module.css';
@@ -104,6 +106,7 @@ export default function CollectionStorefront() {
           </div>
         </div>
       </section>
+      <AnswerSections id="box-details" {...collectionAnswers}/>
     </main>
     <Footer />
     <CartDrawer open={cart.drawerOpen} setOpen={cart.setDrawerOpen} cart={cart.cart} setCart={cart.setCart} />

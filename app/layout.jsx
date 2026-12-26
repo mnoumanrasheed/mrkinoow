@@ -1,6 +1,6 @@
 import './globals.css';
 import { DM_Sans, Playfair_Display } from 'next/font/google';
-import { absoluteUrl, siteUrl, indexable, shareOrigin, shareUrl } from '@/lib/seo.mjs';
+import { absoluteUrl, siteUrl, indexable, shareOrigin, shareUrl, socialImage, socialImageAlt } from '@/lib/seo.mjs';
 import PremiumLoader from '@/components/PremiumLoader';
 import LazyConcierge from '@/components/LazyConcierge';
 import Analytics, { AnalyticsMetadata } from '@/components/Analytics';
@@ -35,11 +35,11 @@ export const metadata = {
   openGraph: {
     type: 'website', locale: 'en_PK', siteName: 'Mr. Kinoow',
     ...(siteUrl ? { url: absoluteUrl('/') } : {}),
-    ...(shareOrigin ? { images: [{ url: shareUrl('/images/brand/mr-kinoow-social-preview.png'), width: 1200, height: 630, alt: 'Mr. Kinoow' }] } : {}),
+    ...(shareOrigin ? { images: [{ url: shareUrl(socialImage), width: 1200, height: 630, type: 'image/jpeg', alt: socialImageAlt }] } : {}),
   },
   twitter: {
     card: 'summary_large_image',
-    ...(shareOrigin ? { images: [shareUrl('/images/brand/mr-kinoow-social-preview.png')] } : {}),
+    ...(shareOrigin ? { images: [shareUrl(socialImage)] } : {}),
   },
 };
 

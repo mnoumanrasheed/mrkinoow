@@ -5,7 +5,8 @@ import StoryCraftShowcase from '@/components/StoryCraftShowcase';
 import StoryJournalMotion from '@/components/StoryJournalMotion';
 import StoryReveal from '@/components/StoryReveal';
 import { portraitAttributes } from '@/lib/portraitAssets';
-import { pageMetadata } from '@/lib/seo.mjs';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbs, pageMetadata } from '@/lib/seo.mjs';
 import { getWhatsAppOrderUrl, siteConfig } from '@/lib/siteConfig';
 import styles from './StoryPage.module.css';
 
@@ -19,6 +20,7 @@ export default function StoryPage() {
   const whatsappUrl = getWhatsAppOrderUrl();
 
   return <>
+    <JsonLd data={breadcrumbs([['Home', '/'], ['Our Story', '/our-story']])}/>
     <Header story />
     <StoryJournalMotion className={`story-page ${styles.page}`}>
       {/* ── 1. EDITORIAL SPLIT HERO ── */}

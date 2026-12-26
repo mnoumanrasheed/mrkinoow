@@ -1,0 +1,12 @@
+.answers{padding:clamp(64px,9vw,130px) 0;background:radial-gradient(circle at 12% 0%,rgba(221,184,118,.08),transparent 30%),#07140e;border-top:1px solid rgba(221,184,118,.14)}
+.inner{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(32px,6vw,90px);align-items:start}
+.header h2{margin:14px 0 16px;color:#f7efd9;font-size:clamp(32px,4vw,56px);line-height:1.04}
+.header p{margin:0;color:#b6c0b6;font-size:16px;max-width:420px}
+.list{display:grid;gap:0}
+.list article{padding:22px 0;border-top:1px solid rgba(221,184,118,.2)}
+.list article:last-child{border-bottom:1px solid rgba(221,184,118,.2)}
+.list h3{margin:0 0 8px;color:#f4ead5;font-size:clamp(19px,1.8vw,24px);line-height:1.2}
+.list p{margin:0;color:#c3c8bf;font-size:15.5px;line-height:1.65;max-width:680px}
+.list a{display:inline-block;margin-top:10px;color:#e5ba73;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.list a:hover{color:#f7d9a0}
+@media(max-width:850px){.inner{grid-template-columns:1fr}.header p{max-width:none}}
