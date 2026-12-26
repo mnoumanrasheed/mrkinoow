@@ -142,7 +142,7 @@ export default function CartDrawer({ open, setOpen, cart, setCart }) {
           </div>
           <label><span>Delivery Address</span><textarea name="address" value={customer.address} onChange={updateCustomer} autoComplete="street-address" placeholder="House, street, area &amp; nearby landmark" rows="3" maxLength={CUSTOMER_FIELD_LIMITS.address} required /></label>
           <label><span>Order Note <small>Optional</small></span><textarea name="notes" value={customer.notes} onChange={updateCustomer} placeholder="Gift note or delivery instruction" rows="2" maxLength={CUSTOMER_FIELD_LIMITS.notes} /></label>
-          <div className="checkout-privacy"><Icon name="check" size={13} /><span>Details are formatted into your private WhatsApp order — nothing is stored online.</span></div>
+          <div className="checkout-privacy"><Icon name="check" size={13} /><span>Details are formatted into your private WhatsApp order. Nothing is stored online.</span></div>
         </form> : <div className="order-bill">
           <div className="bill-head">
             <div><small>DISPATCH REFERENCE</small><strong>{invoiceId}</strong></div>

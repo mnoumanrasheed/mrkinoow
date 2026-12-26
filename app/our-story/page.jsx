@@ -103,14 +103,14 @@ export default function StoryPage() {
             <StoryReveal tag="article" variant="right" className={`${styles.purposeCard} ${styles.missionCard}`}>
               <div className={styles.purposeCardTop}><span>OUR MISSION</span><i aria-hidden="true" /><span className={styles.purposeCardEmblem} aria-hidden="true"><Icon name="leaf" size={20} strokeWidth={1.25} /></span></div>
               <h3>Make the orchard <em>visible.</em></h3>
-              <p>To return trust to buying fruit online by keeping every box connected to our own Sargodha orchard—selected honestly, weighed transparently and prepared with nothing added merely for appearance.</p>
+              <p>To return trust to buying fruit online by keeping every box connected to our own Sargodha orchard, selected honestly, weighed transparently and prepared with nothing added merely for appearance.</p>
               <div className={styles.purposePrinciples}><span>Own-farm origin</span><span>Honest net weight</span><span>Visible preparation</span></div>
             </StoryReveal>
 
             <StoryReveal tag="article" variant="left" delay={100} className={`${styles.purposeCard} ${styles.visionCard}`}>
               <div className={styles.purposeCardTop}><span>OUR VISION</span><i aria-hidden="true" /><span className={styles.purposeCardEmblem} aria-hidden="true"><Icon name="sun" size={20} strokeWidth={1.15} /></span></div>
               <h3>Shorten the distance<br /><em>between grower and home.</em></h3>
-              <p>To become Pakistan&apos;s most trusted orchard-to-door citrus house—using thoughtful technology not to replace the human relationship with food, but to bring every family closer to its source.</p>
+              <p>To become Pakistan&apos;s most trusted orchard-to-door citrus house, using thoughtful technology not to replace the human relationship with food, but to bring every family closer to its source.</p>
               <div className={styles.purposeSignature}>Less distance. More truth in every box.</div>
             </StoryReveal>
           </div>
