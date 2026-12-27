@@ -856,3 +856,10 @@ html,body{max-width:100%;overflow-x:clip}
 .values-section,.story-teaser,.closing-section,.footer{content-visibility:auto;contain-intrinsic-size:auto 640px}
 .cart-drawer:not(.drawer-open):before,.cart-drawer:not(.drawer-open):after,.cart-drawer:not(.drawer-open) *{animation:none!important}
 .value-card,.collection-product{contain:layout style}
+
+/* New portrait logo (transparent background): sized by height so it never crops or distorts */
+.brand-logo-header{height:60px;width:auto}
+.site-header.is-scrolled .brand-logo-header{height:50px}
+.footer .brand-logo-footer{width:auto;height:112px;margin:0 0 18px}
+@media(max-width:760px){.brand-logo-header,.site-header.is-scrolled .brand-logo-header{height:46px;width:auto}}
+@media(max-width:600px){.footer .brand-logo-footer{width:auto;height:92px;margin:0 0 11px}}

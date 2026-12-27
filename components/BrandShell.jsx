@@ -39,7 +39,7 @@ export function Header({ count = 0, onOpenCart = () => {}, story = false, catalo
     </div>
     <div className="nav-inner shell">
       <Link href="/" aria-label="Mr. Kinoow home" className="wordmark">
-        <img src="/images/brand/mr-kinoow-logo-sm.webp" width="148" height="74" alt="Mr. Kinoow" className="brand-logo brand-logo-header" />
+        <img src="/images/brand/mr-kinoow-logo-sm.webp" width="190" height="240" alt="Mr. Kinoow" className="brand-logo brand-logo-header" />
       </Link>
       <nav id="primary-navigation" className={`nav-links ${mobileOpen ? 'mobile-active' : ''}`} aria-label="Primary navigation">
         <Link className={story ? 'nav-active' : ''} aria-current={story ? 'page' : undefined} href="/our-story" onClick={() => setMobileOpen(false)}>Our Story</Link>
@@ -87,7 +87,7 @@ export function Footer() {
       <div className="footer-main">
         <div className="footer-brand-col">
           <Link href="/" className="footer-brand" aria-label="Mr. Kinoow home">
-            <img src="/images/brand/mr-kinoow-logo.webp" width="960" height="640" alt="Mr. Kinoow" className="brand-logo brand-logo-footer" />
+            <img src="/images/brand/mr-kinoow-logo.webp" width="759" height="960" alt="Mr. Kinoow" className="brand-logo brand-logo-footer" />
           </Link>
           <p className="footer-tagline">Nature&apos;s brightest gift, kept close to its source.</p>
           <div className="footer-origin-seal"><Icon name="leaf" size={15} /><span>Sargodha Farms<br /><small>Thoughtfully selected &amp; packed</small></span></div>
