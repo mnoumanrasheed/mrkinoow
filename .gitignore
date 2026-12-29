@@ -36,3 +36,7 @@ Desktop.ini
 
 # Non-secret production SEO settings are committed on purpose
 !.env.production
+
+# Wrangler local state
+.wrangler/
+.dev.vars

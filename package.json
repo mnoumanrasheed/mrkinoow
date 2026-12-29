@@ -12,7 +12,8 @@
     "check:seo": "node scripts/check-seo.mjs",
     "check:browser": "node scripts/check-browser.mjs",
     "check:chatbot": "node scripts/check-chatbot.mjs",
-    "check:security": "node scripts/check-security.mjs"
+    "check:security": "node scripts/check-security.mjs",
+    "check:contact": "node scripts/check-contact.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
