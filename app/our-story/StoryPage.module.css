@@ -12,7 +12,7 @@
   --cream: #dfd6c1;
   --muted: #aab2a5;
   --gold: #ddb876;
-  --amber: #f18b26;
+  --amber: #fa6205;
   --hairline: rgba(221, 184, 118, 0.2);
   background: var(--emerald-base);
   color: var(--ivory);
@@ -65,7 +65,7 @@
   height: 440px;
   top: 0;
   left: 0;
-  background: radial-gradient(circle at 18% 18%, rgba(241, 139, 38, 0.16), transparent 70%);
+  background: radial-gradient(circle at 18% 18%, rgba(250,98,5, 0.16), transparent 70%);
 }
 .heroGlowSecondary {
   width: min(46vw, 480px);
@@ -241,7 +241,7 @@
   right: -18%;
   top: -48%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(241, 139, 38, 0.12), transparent 68%);
+  background: radial-gradient(circle, rgba(250,98,5, 0.12), transparent 68%);
   filter: blur(24px);
 }
 .purposeWatermark {
@@ -972,7 +972,7 @@
   padding: clamp(28px, 3.5vw, 44px) clamp(20px, 4vw, 56px);
   border-radius: 20px;
   border: 1px solid rgba(221, 184, 118, 0.22);
-  background: radial-gradient(ellipse at 50% 0%, rgba(241, 139, 38, 0.08), rgba(8, 22, 14, 0.9) 70%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(250,98,5, 0.08), rgba(8, 22, 14, 0.9) 70%);
   text-align: center;
 }
 .quoteEyebrow {

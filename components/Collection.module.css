@@ -11,7 +11,7 @@
   --cream: #dfd6c1;
   --muted: #aab2a5;
   --gold: #ddb876;
-  --amber: #f18b26;
+  --amber: #fa6205;
   --hairline: rgba(221, 184, 118, 0.2);
   background: var(--emerald-base);
   color: var(--ivory);
@@ -39,7 +39,7 @@
   top: 0;
   left: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 20% 20%, rgba(241, 139, 38, 0.16), transparent 70%);
+  background: radial-gradient(circle at 20% 20%, rgba(250,98,5, 0.16), transparent 70%);
   filter: blur(70px);
   pointer-events: none;
   z-index: -1;
@@ -183,7 +183,7 @@
   --cream: #dfd6c1;
   --muted: #aab2a5;
   --gold: #ddb876;
-  --amber: #f18b26;
+  --amber: #fa6205;
   position: relative;
   padding: clamp(42px, 4.5vw, 60px) 0;
   background: radial-gradient(ellipse at 50% 0%, rgba(28, 62, 42, 0.34), #07130e 65%);
@@ -296,7 +296,7 @@
   transition: transform 0.55s ease, opacity 0.45s ease;
 }
 .royal .stageAura {
-  background: radial-gradient(ellipse at center, rgba(241, 139, 38, 0.2) 0%, transparent 68%);
+  background: radial-gradient(ellipse at center, rgba(250,98,5, 0.2) 0%, transparent 68%);
 }
 .golden .stageAura {
   background: radial-gradient(ellipse at center, rgba(221, 184, 118, 0.18) 0%, transparent 68%);
@@ -606,7 +606,7 @@
   padding: clamp(56px, 6.5vw, 86px) 0;
   background:
     radial-gradient(ellipse at 20% 0%, rgba(221, 184, 118, 0.08), transparent 38%),
-    radial-gradient(ellipse at 82% 100%, rgba(241, 139, 38, 0.06), transparent 42%),
+    radial-gradient(ellipse at 82% 100%, rgba(250,98,5, 0.06), transparent 42%),
     linear-gradient(180deg, #091a12, #06130c);
   border-block: 1px solid var(--hairline);
 }
@@ -703,7 +703,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 22% 28%, rgba(241, 139, 38, 0.12), transparent 54%);
+  background: radial-gradient(circle at 22% 28%, rgba(250,98,5, 0.12), transparent 54%);
   opacity: 0.35;
   transition: opacity 0.45s ease;
   pointer-events: none;
@@ -787,7 +787,7 @@
 .orbRingInner {
   inset: 16px;
   border-style: solid;
-  border-color: rgba(241, 139, 38, 0.2);
+  border-color: rgba(250,98,5, 0.2);
   animation: orbitPulse 3.6s ease-in-out infinite;
 }
 .comparisonPanelActive .orbRingOuter {
@@ -795,15 +795,15 @@
   transform: scale(1.05);
 }
 .comparisonPanelActive .orbRingInner {
-  border-color: rgba(241, 139, 38, 0.44);
+  border-color: rgba(250,98,5, 0.44);
 }
 .fruitOrbLarge,
 .fruitOrbClassic {
   position: relative;
   display: inline-block;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #ffe18f, #f18b26 62%, #8e2f06 100%);
-  box-shadow: 0 12px 28px rgba(241, 139, 38, 0.35), inset -4px -6px 12px rgba(90, 24, 0, 0.45);
+  background: radial-gradient(circle at 32% 28%, #ffe18f, #fa6205 62%, #8e2f06 100%);
+  box-shadow: 0 12px 28px rgba(250,98,5, 0.35), inset -4px -6px 12px rgba(90, 24, 0, 0.45);
   animation: orbFloat 4.2s ease-in-out infinite;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1386,7 +1386,7 @@
   z-index: -1;
   inset: -20% -10%;
   background:
-    radial-gradient(34% 40% at 22% 38%, rgba(241, 139, 38, 0.13), transparent 70%),
+    radial-gradient(34% 40% at 22% 38%, rgba(250,98,5, 0.13), transparent 70%),
     radial-gradient(30% 36% at 80% 62%, rgba(221, 184, 118, 0.11), transparent 70%);
   animation: showcaseDrift 16s ease-in-out infinite alternate;
   pointer-events: none;
@@ -1505,3 +1505,80 @@
 .buyRow .buyBtn { min-height: 48px; font-size: 12px; }
 .subActions { margin-top: 10px; }
 .subActions a { font-size: 12px; padding: 4px 0; }
+
+/* ===== Premium assurance strip: separate glass cards, brand-orange accents, light "live" motion ===== */
+.assurances {
+  gap: clamp(12px, 1.6vw, 22px);
+  padding: clamp(16px, 2vw, 26px);
+  border: 1px solid rgba(250, 98, 5, 0.22);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(250, 98, 5, 0.12), transparent 42%),
+    linear-gradient(135deg, rgba(10, 33, 21, 0.9), rgba(4, 16, 10, 0.78));
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.3), inset 0 1px rgba(255, 244, 213, 0.06);
+}
+.assurances::before { background: linear-gradient(105deg, transparent 30%, rgba(255, 150, 70, 0.08) 48%, transparent 66%); }
+.assuranceGlow { filter: none; background: radial-gradient(circle, rgba(250, 98, 5, 0.16), transparent 70%); width: 40%; height: 220px; bottom: -120px; animation: none; }
+.assuranceVine { display: none !important; }
+
+.assuranceItem {
+  align-items: center;
+  gap: 14px;
+  min-height: 78px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 214, 160, 0.14);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(255, 244, 222, 0.07), rgba(255, 244, 222, 0.015));
+  overflow: hidden;
+  will-change: auto;
+  animation: none;
+  transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+}
+/* thin orange light that travels along the top edge of each card */
+.assuranceItem::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #fa6205, #ffb067, transparent);
+  transform: translateX(-120%);
+  animation: assuranceEdge 5.2s ease-in-out var(--item-delay) infinite;
+}
+.assuranceItem:hover { transform: translateY(-3px); border-color: rgba(250, 98, 5, 0.6); background: linear-gradient(160deg, rgba(250, 98, 5, 0.14), rgba(255, 244, 222, 0.02)); }
+
+.assuranceIcon {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(250, 98, 5, 0.55);
+  background: radial-gradient(circle at 34% 28%, #ff8a3a, #fa6205 62%, #c94800);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(250, 98, 5, 0.35), inset 0 1px rgba(255, 255, 255, 0.35);
+}
+.assuranceIcon::before { border-color: rgba(250, 98, 5, 0.55); inset: -3px; }
+.assuranceIcon i { background: #fff3e0; box-shadow: 0 0 8px rgba(255, 190, 120, 0.9); }
+.assuranceCopy strong { font-size: 15px; color: #fff3e2; }
+.assuranceCopy small { color: #b9c3bb; white-space: normal; overflow: visible; }
+
+@keyframes assuranceEdge { 0% { transform: translateX(-120%); } 45%, 100% { transform: translateX(260%); } }
+
+@media (max-width: 1100px) {
+  .assurances { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Mobile: compact 2x2 grid of stacked cards instead of a long single column */
+@media (max-width: 760px) {
+  .assurances { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px; border-radius: 18px; }
+  .assuranceVine { display: none !important; }
+  .assuranceItem { flex-direction: column; align-items: flex-start; gap: 10px; min-height: 0; padding: 14px 12px 14px; }
+  .assuranceIcon { flex-basis: 40px; width: 40px; height: 40px; }
+  .assuranceCopy { gap: 3px; padding-top: 0; }
+  .assuranceCopy strong { font-size: 13px; }
+  .assuranceCopy small { font-size: 11.5px; line-height: 1.4; }
+}
+@media (max-width: 360px) {
+  .assurances { grid-template-columns: minmax(0, 1fr); }
+  .assuranceItem { flex-direction: row; align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) { .assuranceItem::before { animation: none; } }

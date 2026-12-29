@@ -41,7 +41,7 @@
   aspect-ratio: 1;
   translate: -50% -50%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(241, 139, 38, 0.22), rgba(221, 184, 118, 0.06) 40%, transparent 66%);
+  background: radial-gradient(circle, rgba(250,98,5, 0.22), rgba(221, 184, 118, 0.06) 40%, transparent 66%);
   animation: breathe 3.6s ease-in-out infinite;
   pointer-events: none;
 }
@@ -110,7 +110,7 @@
   position: relative;
   width: 52%;
   height: auto;
-  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 22px rgba(241, 139, 38, 0.35));
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 22px rgba(250,98,5, 0.35));
   animation: markFloat 3.4s ease-in-out infinite;
 }
 
@@ -132,7 +132,7 @@
 }
 .gold {
   font-style: italic;
-  background: linear-gradient(100deg, #f7941d 15%, #ffe4ad 45%, #f4a63d 65%, #ffcf78 90%);
+  background: linear-gradient(100deg, #f7941d 15%, #ffe4ad 45%, #ff7a1f 65%, #ffcf78 90%);
   background-size: 240% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -178,7 +178,7 @@
   right: 0;
   z-index: 9999;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #ddb876 35%, #f18b26 70%, transparent);
+  background: linear-gradient(90deg, transparent, #ddb876 35%, #fa6205 70%, transparent);
   pointer-events: none;
   transform-origin: left center;
   animation: routeSweep 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;

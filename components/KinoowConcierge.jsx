@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import Icon from './Icons';
 import ConciergeMark from './ConciergeMark';
+import useDraggable from './useDraggable';
 import { getWhatsAppOrderUrl, siteConfig } from '@/lib/siteConfig';
 import { generateConciergeResponse, getWelcomeMessage } from '@/lib/chatbot/responseEngine';
 import styles from './KinoowConcierge.module.css';
@@ -14,7 +15,7 @@ const NUDGE_DELAY = 10000;
 const NUDGE_KEY = 'mrkinoow-concierge-nudge';
 
 function initialMessages() {
-  return [{ id: 'welcome', role: 'assistant', text: getWelcomeMessage(), suggestions: INITIAL_SUGGESTIONS }];
+  return [{ id: 'welcome', role: 'assistant', text: `Hi, I'm the Mr. Kinoow AI assistant. ${getWelcomeMessage()} You can type your question in English, Roman Urdu or Urdu.`, suggestions: INITIAL_SUGGESTIONS }];
 }
 
 function MessageText({ text }) {
@@ -39,8 +40,14 @@ function safeAction(action) {
   return { label, href, external: false };
 }
 
+const WA_MESSAGE = 'Assalam o Alaikum! I would like to order Mr. Kinoow kinnow.';
+
 export default function KinoowConcierge() {
   const panelId = useId();
+  const chatDrag = useDraggable('mrkinoow-fab-chat');
+  const waDrag = useDraggable('mrkinoow-fab-whatsapp');
+  const waUrl = getWhatsAppOrderUrl(WA_MESSAGE);
+  const whatsappFab = waUrl ? <a {...waDrag.bind} className={`${styles.waFab} ${waDrag.dragging ? styles.dragging : ''}`} href={waUrl} target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp" title="Order on WhatsApp"><Icon name="whatsapp" size={28} /></a> : null;
   const [view, setView] = useState('closed');
   const [messages, setMessages] = useState(initialMessages);
   const [input, setInput] = useState('');
@@ -132,31 +139,31 @@ export default function KinoowConcierge() {
   const submit = event => { event.preventDefault(); send(input); };
 
   if (view === 'closed') return <>
-    {nudge && <aside className={styles.nudge} aria-label="Message from the concierge">
+    {nudge && !chatDrag.shifted && <aside className={styles.nudge} aria-label="Message from the concierge">
       <button type="button" className={styles.nudgeClose} aria-label="Dismiss message" onClick={() => setNudge(false)}><Icon name="close" size={14} /></button>
       <button type="button" className={styles.nudgeBody} onClick={openChat}>
-        <small>MR. KINOOW CONCIERGE</small>
+        <small>MR. KINOOW AI ASSISTANT</small>
         <strong>Looking for the perfect box?</strong>
         <span>I can share prices, help you pick a size, or explain how to order.</span>
         <em>Chat with me <Icon name="arrow" size={13} /></em>
       </button>
     </aside>}
-    <button className={styles.launcher} type="button" aria-expanded="false" aria-controls={panelId} onClick={openChat}>
-    <span className={styles.launcherMark}><ConciergeMark size={46} /><i aria-hidden="true" /></span>
-    <span className={styles.launcherText}><strong>Ask Mr. Kinoow</strong><small>Concierge</small></span>
+    <button {...chatDrag.bind} className={`${styles.launcher} ${chatDrag.dragging ? styles.dragging : ''}`} type="button" aria-expanded="false" aria-controls={panelId} aria-label="Chat with the Mr. Kinoow AI assistant" title="Chat with our AI assistant" onClick={openChat}>
+    <span className={styles.launcherMark}><ConciergeMark size={54} /><i aria-hidden="true" /><b className={styles.aiTag}>AI</b></span>
   </button>
+  {whatsappFab}
   </>;
 
-  if (view === 'minimized') return <div className={styles.minimized}>
-    <button type="button" onClick={() => setView('open')}><ConciergeMark size={36} /><span><strong>Mr. Kinoow Concierge</strong><small>Continue conversation</small></span></button>
+  if (view === 'minimized') return <><div className={styles.minimized}>
+    <button type="button" onClick={() => setView('open')}><ConciergeMark size={36} /><span><strong>Mr. Kinoow AI Assistant</strong><small>Continue conversation</small></span></button>
     <button className={styles.miniClose} type="button" aria-label="Close concierge" onClick={() => setView('closed')}><Icon name="close" size={17} /></button>
-  </div>;
+  </div>{whatsappFab}</>;
 
-  return <section id={panelId} className={styles.panel} role="dialog" aria-label="Mr. Kinoow Concierge" aria-live="polite">
+  return <section id={panelId} className={styles.panel} role="dialog" aria-label="Mr. Kinoow AI Assistant" aria-live="polite">
     <header className={styles.header}>
       <div className={styles.identity}>
         <ConciergeMark size={44} />
-        <span><small>MR. KINOOW</small><strong>Orchard Concierge</strong></span>
+        <span><small>MR. KINOOW</small><strong>AI Assistant <b className={styles.aiBadge}>AI</b></strong></span>
       </div>
       <div className={styles.controls}>
         <button type="button" onClick={clearConversation} aria-label="Clear conversation">Clear</button>
@@ -165,7 +172,7 @@ export default function KinoowConcierge() {
       </div>
     </header>
 
-    <div className={styles.status}><span aria-hidden="true" /> Product guidance · Orders · Delivery</div>
+    <div className={styles.status}><span aria-hidden="true" /> AI assistant · Prices · Orders · Delivery</div>
 
     <div className={styles.messages} aria-label="Conversation">
       {messages.map(message => <article className={`${styles.message} ${message.role === 'user' ? styles.user : styles.assistant}`} key={message.id}>
@@ -185,11 +192,11 @@ export default function KinoowConcierge() {
 
     <form className={styles.composer} onSubmit={submit}>
       <label className="sr-only" htmlFor={`${panelId}-input`}>Ask about Mr. Kinoow</label>
-      <input ref={inputRef} id={`${panelId}-input`} value={input} onChange={event => setInput(event.target.value)} maxLength={400} autoComplete="off" placeholder="Ask about price, delivery or an order…" />
+      <input ref={inputRef} id={`${panelId}-input`} value={input} onChange={event => setInput(event.target.value)} maxLength={400} autoComplete="off" placeholder="Type your question to the AI assistant…" />
       <button type="submit" disabled={!input.trim()} aria-label="Send message"><Icon name="arrow" size={18} /></button>
     </form>
     <footer className={styles.footer}>
-      <span>Information only · Payments are not processed here</span>
+      <span>You are chatting with an AI assistant · Payments are not processed here</span>
       <a href={getWhatsAppOrderUrl()} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={14} /> Human support</a>
     </footer>
   </section>;
