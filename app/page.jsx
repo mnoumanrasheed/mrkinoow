@@ -1,10 +1,11 @@
 import { preload } from 'react-dom';
 import HomeExperience from '@/components/HomeExperience';
 import JsonLd from '@/components/JsonLd';
-import { siteConfig } from '@/lib/siteConfig';
+import { formatPrice, siteConfig } from '@/lib/siteConfig';
 import { absoluteUrl, pageMetadata, siteUrl } from '@/lib/seo.mjs';
 
-export const metadata = pageMetadata({ exactTitle: 'Mr. Kinoow | Premium Sargodha Kinnow Delivered Across Pakistan', description: 'Order premium Sargodha kinnow online from Mr. Kinoow. Explore Royal and Golden Kinnow collections with fresh farm-to-door delivery across Pakistan.', path: '/' });
+const lowestPrice = Math.min(...siteConfig.products.map(product => product.price));
+export const metadata = pageMetadata({ exactTitle: 'Buy Fresh Sargodha Kinnow Online in Pakistan | Mr. Kinoow', description: `Buy fresh kinnow online in Pakistan. Royal and Golden 10 KG boxes from our own Sargodha farm, from ${formatPrice(lowestPrice)}, with free delivery across Pakistan.`, path: '/' });
 
 export default function HomePage() {
   // The hero photo is the largest paint: start fetching it with the HTML.

@@ -50,8 +50,8 @@ function Hero(){
     <div className="hero-particles" aria-hidden="true">{Array.from({length:9},(_,i)=><span className="particle" key={i} style={{left:`${52+(i*7)%45}%`,top:`${12+(i*13)%67}%`,animationDelay:`${(i%9)*-.8}s`,animationDuration:`${5.5+(i%5)*.7}s`}}/>)}</div>
     <div className="shell hero-inner"><div className="hero-content">
       <span className="eyebrow hero-eyebrow"><span className="eyebrow-stroke"/>FROM OUR ORCHARDS TO YOUR DOORSTEP</span>
-      <h1><span className="hero-title-main">Mr. Kinoow</span><span className="hero-title-italic">A taste of sunshine.</span></h1>
-      <p className="hero-description">Farm-fresh Royal and Golden kinnow from Sargodha, delivered free across Pakistan.</p>
+      <h1><span className="hero-title-main">Mr. Kinoow</span><span className="hero-title-italic">Fresh Sargodha kinnow, delivered.</span></h1>
+      <p className="hero-description">Buy farm-fresh Royal and Golden kinnow online. 10 KG boxes from our own Sargodha farm, delivered free across Pakistan.</p>
       <div className="hero-buttons"><a className="btn btn-solid" href="#collection">Explore Collection <Icon name="arrow" size={20}/></a><Link className="btn btn-outline" href="/our-story">Our Story <Icon name="arrow" size={20}/></Link></div>
     </div></div>
     <a className="hero-scroll" href="#the-experience"><span className="scroll-circle"><Icon name="arrowDown" size={17}/></span><span>SCROLL TO EXPERIENCE</span><i/></a>

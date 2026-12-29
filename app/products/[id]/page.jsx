@@ -30,7 +30,7 @@ export default async function ProductPage({ params }) {
   const schema = siteUrl ? {
     '@context': 'https://schema.org', '@type': 'Product', '@id': absoluteUrl(`/products/${id}#product`),
     name: product.title, url: absoluteUrl(`/products/${id}`), description: product.description,
-    brand: { '@type': 'Brand', name: siteConfig.brand }, image: [absoluteUrl(product.image)], sku: product.id, category: 'Fresh kinnow (mandarin)', countryOfOrigin: { '@type': 'Country', name: 'Pakistan' },
+    brand: { '@type': 'Brand', name: siteConfig.brand }, image: [absoluteUrl(product.image.replace(/\.svg$/, '.png')), absoluteUrl(product.image)], sku: product.id, category: 'Fresh kinnow (mandarin)', countryOfOrigin: { '@type': 'Country', name: 'Pakistan' },
     weight: { '@type': 'QuantitativeValue', value: 10, unitCode: 'KGM' },
     offers: { '@type': 'Offer', url: absoluteUrl(`/products/${id}`), priceCurrency: 'PKR', price: String(product.price), itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: siteConfig.brand, url: absoluteUrl('/') }, shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'PKR' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'PK' } } },
   } : null;
@@ -48,7 +48,7 @@ export default async function ProductPage({ params }) {
         </figure>
         <div className={styles.productSummary}>
           <span className="eyebrow">{product.categoryEyebrow}</span>
-          <h1>{product.title}</h1>
+          <h1>{product.title}<span className={styles.h1Sub}>10 KG Sargodha kinnow box</span></h1>
           <p className={styles.productLead}>{product.description}</p>
           <div className={styles.productPrice}><del>Rs. {product.compareAtPrice.toLocaleString('en-PK')}</del><span>Rs. {product.price.toLocaleString('en-PK')}</span><small>seasonal price · per 10 KG box</small></div>
           <div className={styles.productHighlights}>

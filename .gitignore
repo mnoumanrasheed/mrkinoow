@@ -33,3 +33,6 @@ Desktop.ini
 *.tmp
 *.temp
 .seo-artifacts/
+
+# Non-secret production SEO settings are committed on purpose
+!.env.production
