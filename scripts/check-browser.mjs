@@ -104,7 +104,7 @@ try {
   assert((await evaluate('document.querySelector(".order-bill").textContent')).includes('Test Customer'));
   assert((await evaluate('document.querySelector(".order-bill").textContent')).includes('Rs. 499'));
   const waHref = await evaluate('document.querySelector(".whatsapp-checkout").getAttribute("href")');
-  assert(waHref && waHref.includes('wa.me/923130468211'), 'WhatsApp order link must contain 923130468211');
+  assert(waHref && waHref.includes('wa.me/923069188839'), 'WhatsApp order link must contain 923069188839');
   const waMessage = new URL(waHref).searchParams.get('text') || '';
   assert(waMessage.includes('Test Customer'), 'WhatsApp bill must contain customer details');
   assert(waMessage.includes('Advance Due Now: *Rs. 499 (fixed per order)*'), 'WhatsApp bill must contain the fixed per-order advance policy');
