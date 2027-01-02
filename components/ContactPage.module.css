@@ -1,4 +1,4 @@
-.page{padding:clamp(130px,14vw,190px) 0 clamp(76px,10vw,140px);background:radial-gradient(circle at 82% 5%,rgba(250,98,5,.1),transparent 30%),radial-gradient(circle at 8% 40%,rgba(221,184,118,.07),transparent 30%),#07140e}
+.page{padding:0 0 clamp(76px,10vw,140px);background:radial-gradient(circle at 82% 5%,rgba(250,98,5,.1),transparent 30%),radial-gradient(circle at 8% 40%,rgba(221,184,118,.07),transparent 30%),#07140e}
 .hero{max-width:900px}
 .hero h1{margin:22px 0 18px}
 .hero p{max-width:620px;color:#b6c0b6}

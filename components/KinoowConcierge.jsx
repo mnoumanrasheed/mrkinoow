@@ -149,7 +149,7 @@ export default function KinoowConcierge() {
       </button>
     </aside>}
     <button {...chatDrag.bind} className={`${styles.launcher} ${chatDrag.dragging ? styles.dragging : ''}`} type="button" aria-expanded="false" aria-controls={panelId} aria-label="Chat with the Mr. Kinoow AI assistant" title="Chat with our AI assistant" onClick={openChat}>
-    <span className={styles.launcherMark}><ConciergeMark size={54} /><i aria-hidden="true" /><b className={styles.aiTag}>AI</b></span>
+    <span className={styles.launcherMark}><ConciergeMark size={52} /><i aria-hidden="true" /><b className={styles.aiTag}>AI</b></span>
   </button>
   {whatsappFab}
   </>;
@@ -162,8 +162,8 @@ export default function KinoowConcierge() {
   return <section id={panelId} className={styles.panel} role="dialog" aria-label="Mr. Kinoow AI Assistant" aria-live="polite">
     <header className={styles.header}>
       <div className={styles.identity}>
-        <ConciergeMark size={44} />
-        <span><small>MR. KINOOW</small><strong>AI Assistant <b className={styles.aiBadge}>AI</b></strong></span>
+        <span className={styles.logoRing}><ConciergeMark size={48} /><i aria-hidden="true" /></span>
+        <span><small>MR. KINOOW</small><strong>AI Assistant <b className={styles.aiBadge}>AI</b></strong><em className={styles.online}>Online now</em></span>
       </div>
       <div className={styles.controls}>
         <button type="button" onClick={clearConversation} aria-label="Clear conversation">Clear</button>
@@ -172,11 +172,14 @@ export default function KinoowConcierge() {
       </div>
     </header>
 
-    <div className={styles.status}><span aria-hidden="true" /> AI assistant · Prices · Orders · Delivery</div>
+    <div className={styles.status}><span aria-hidden="true" /> Prices · Orders · Delivery · Roman Urdu</div>
 
     <div className={styles.messages} aria-label="Conversation">
       {messages.map(message => <article className={`${styles.message} ${message.role === 'user' ? styles.user : styles.assistant}`} key={message.id}>
-        <div className={styles.bubble}><MessageText text={message.text} /></div>
+        <div className={styles.row}>
+          {message.role === 'assistant' && <ConciergeMark size={28} className={styles.avatar} />}
+          <div className={styles.bubble}><MessageText text={message.text} /></div>
+        </div>
         {message.actions?.map(safeAction).filter(Boolean).length > 0 && <div className={styles.actions}>
           {message.actions.map(safeAction).filter(Boolean).map(action => action.external
             ? <a key={action.label} href={action.href} target="_blank" rel="noopener noreferrer">{action.label}</a>
@@ -186,7 +189,7 @@ export default function KinoowConcierge() {
           {message.suggestions.slice(0, 3).map(suggestion => <button type="button" key={suggestion} onClick={() => send(suggestion)}>{suggestion}</button>)}
         </div>}
       </article>)}
-      {pending > 0 && <div className={styles.typing} role="status" aria-label="Concierge is typing"><i /><i /><i /></div>}
+      {pending > 0 && <div className={styles.typingRow}><ConciergeMark size={28} className={styles.avatar} /><div className={styles.typing} role="status" aria-label="Concierge is typing"><i /><i /><i /></div></div>}
       <div ref={endRef} />
     </div>
 
